@@ -1111,6 +1111,14 @@
   .rv-mastery { font-size: 1rem; font-weight: 700; color: #7A4700; background: #FFF1CF; border: 2px solid #F1D99A; border-radius: 12px; padding: 8px 12px; display: inline-block; margin: 4px 0 6px; }
   .rv-mastery-sub { font-size: 0.82rem; color: var(--ink-soft); margin: 0 0 6px; }
   .ui-dark .rv-mastery { background: #4A3A10; color: #FFE3A0; border-color: #8A6E2A; }
+  /* 6 décembre : heure de fin facultative */
+  .time .time-end { display: block; font-size: 0.74rem; font-weight: 600; opacity: 0.8; margin-top: 2px; white-space: nowrap; }
+  .side-time .time-end { display: block; font-size: 0.72rem; opacity: 0.85; }
+  .step-end { margin: 0 0 12px; font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); line-height: 1.4; }
+  .step-end-now { color: var(--ink); }
+  .edit-opt { font-weight: 500; opacity: 0.75; }
+  /* 6 décembre (2) : « Rendre l'appareil » pendant une visite des parents */
+  .p-visit { margin: 12px 0; }
 </style>
 </head>
 <body>
@@ -1347,6 +1355,11 @@
   /* Appareil déjà utilisé avant l'arrivée des profils : il reste sur le premier enfant, sans rien demander */
   if (!ACTIVE_PROFILE) { try { if (localStorage.getItem('schedule-cache') || (localStorage.getItem('fb-auth') && localStorage.getItem('fb-auth').indexOf('"uid"') === -1)) { ACTIVE_PROFILE = ROOT_PROFILE; localStorage.setItem('active-profile', ROOT_PROFILE); } } catch (e) {} }
   if (ACTIVE_PROFILE && ACTIVE_PROFILE !== 'parent' && !/^p[0-9]{1,3}$/.test(ACTIVE_PROFILE)) ACTIVE_PROFILE = null;
+  /* Visite des parents sur l'appareil d'un enfant (« Réservé aux parents » + code) : le profil Parents, pour cette session
+     seulement ; l'appareil reste celui de l'enfant (voir openParentProfileFromChild) */
+  let PARENT_VISIT = null; try { PARENT_VISIT = sessionStorage.getItem('parent-visit'); } catch (e) {}
+  if (!PARENT_VISIT || PARENT_VISIT !== ACTIVE_PROFILE || !/^p[0-9]{1,3}$/.test(PARENT_VISIT)) PARENT_VISIT = null;
+  if (PARENT_VISIT) ACTIVE_PROFILE = 'parent';
   /* Vue parent (« Voir l'écran de … ») : retenue pour la session seulement ; rien n'est écrit pendant cette vue */
   let MIRROR_OF = null; try { MIRROR_OF = sessionStorage.getItem('mirror-of'); } catch (e) {}
   if (ACTIVE_PROFILE !== 'parent' || !/^p[0-9]{1,3}$/.test(MIRROR_OF || '')) MIRROR_OF = null;
@@ -2021,7 +2034,7 @@
     return '<div class="home-progress"><div class="np-col"><i class="np-bar cur"></i><span class="np-when cur">En cours</span></div><div class="np-col next"><i class="np-bar"></i>' + nextHtml + '</div></div>';
   }
   function nowTopHtml(row, chipText) {
-    return '<div class="now-top"><span class="now-chip">' + chipText + '</span><span class="now-time">vers ' + esc(row.time) + '</span><span class="now-tools">' +
+    return '<div class="now-top"><span class="now-chip">' + chipText + '</span><span class="now-time">' + (row.end ? esc(row.time) + ' → ' + esc(row.end) : 'vers ' + esc(row.time)) + '</span><span class="now-tools">' +
       (ttsOk() ? '<button class="icon-btn" data-action="speak-now" aria-label="Écouter">' + icon('volume', 20) + '</button>' : '') +
       '<button class="icon-btn" data-action="home-more" aria-label="Autres options">' + icon('more', 20) + '</button></span></div>';
   }
@@ -2057,7 +2070,7 @@
     rows.forEach(function (r) {
       const ov = overrides[r.id]; if (ov && ov.type === 'cancelled') return;
       const label = (ov && ov.type === 'replaced') ? (ov.icon + ' ' + ov.label) : r.items.map(function (itm) { return itm.icon + ' ' + itm.label; }).join(r.choice ? ' / ' : ' → ');
-      html += '<div class="side-row' + (checks[r.id] ? ' done' : '') + (cur && cur.id === r.id ? ' cur' : '') + '"><span class="side-time">' + esc(r.time) + '</span><span class="side-label">' + esc(label) + '</span>' + (checks[r.id] ? '<span class="side-check">✓</span>' : '') + '</div>';
+      html += '<div class="side-row' + (checks[r.id] ? ' done' : '') + (cur && cur.id === r.id ? ' cur' : '') + '"><span class="side-time">' + esc(r.time) + (r.end ? '<span class="time-end">→ ' + esc(r.end) + '</span>' : '') + '</span><span class="side-label">' + esc(label) + '</span>' + (checks[r.id] ? '<span class="side-check">✓</span>' : '') + '</div>';
     });
     html += '<button class="soft-btn" data-action="home-planning" style="margin-top:12px;">Voir toute la semaine</button>';
     if (el.innerHTML !== html) el.innerHTML = html;
@@ -2359,7 +2372,7 @@
   }
   function afterFamilyLoaded(ok) {
     if (!ok) return;
-    applyProfileTheme();
+    applyProfileTheme(); applyAgeTexts();
     /* Le profil de cet appareil a été retiré de la famille : on redemande qui utilise l'appareil */
     if (ACTIVE_PROFILE && ACTIVE_PROFILE !== 'parent' && ACTIVE_PROFILE !== ROOT_PROFILE && profileIds().indexOf(ACTIVE_PROFILE) === -1) {
       localStorage.removeItem('active-profile'); location.reload(); return;
@@ -2393,7 +2406,7 @@
     renderProfileList(); el.style.display = 'flex';
   }
   function setActiveProfile(id, keepReturn) {
-    try { localStorage.setItem('active-profile', id); if (!keepReturn) localStorage.removeItem('return-parent'); } catch (e) {}
+    try { localStorage.setItem('active-profile', id); if (!keepReturn) localStorage.removeItem('return-parent'); sessionStorage.removeItem('parent-visit'); } catch (e) {}
     location.reload();
   }
 
@@ -2514,6 +2527,7 @@
           const n = { id: 'row' + _rid + '-' + Date.now().toString(36) + i, time: r.time, items: (r.items || []).map(function (x) { return Object.assign({}, x); }), choice: !!r.choice, alert: !!r.alert, note: r.note || '' };
           if (r.preAlert === true || r.preAlert === false) n.preAlert = r.preAlert;
           if (r.info === true || r.info === false) n.info = r.info;
+          if (r.end) n.end = r.end;
           return n;
         });
       };
@@ -2545,7 +2559,7 @@
     }
     else if (action === 'profile-cancel') document.getElementById('profile-screen').style.display = 'none';
     else if (action === 'profile-switch') requireParent(function () { openProfilePicker(false); });
-    else if (action === 'profile-back-parent') requireParent(function () { try { localStorage.setItem('parent-child', DATA_PROFILE); } catch (e) {} setActiveProfile('parent'); });
+    else if (action === 'profile-back-parent') requireParent(openParentProfileFromChild);
     else if (action === 'parent-child') { if (btn.dataset.id !== DATA_PROFILE) { try { localStorage.setItem('parent-child', btn.dataset.id); } catch (e) {} location.reload(); } }
     else if (action === 'parent-open-child') { try { localStorage.setItem('return-parent', '1'); } catch (e) {} setActiveProfile(DATA_PROFILE, true); }
     else if (action === 'parent-help') openHelpAlert();
@@ -3232,7 +3246,7 @@
   }
   function rvLoadPhotos(cid) {
     if (rvPhotoCache[cid]) return Promise.resolve(rvPhotoCache[cid]);
-    return fbGetStrict('revphotos/' + cid + '.json', 30000).then(function (d) {
+    return rvMediaGet('revphotos/' + cid + '.json').then(function (d) {
       if (d === FAIL) return null;
       const list = rvArr(d).filter(function (x) { return typeof x === 'string' && x.indexOf('data:image/') === 0; });
       rvPhotoCache[cid] = list; return list;
@@ -3489,7 +3503,7 @@
   }
 
   /* ---- Réglages : l'enfant voit des petits carrés ; les parents, des thèmes qui s'ouvrent chacun sur leur liste ---- */
-  var settingsView = null;   /* null = réglages de l'enfant ; 'home' = thèmes des parents ; sinon l'identifiant d'un thème */
+  var settingsView = null;   /* null = réglages de l'enfant (ou, pour le profil Parents, son écran) ; sinon l'identifiant d'un thème */
   const PTHEMES = [
     { id: 'aujourdhui', ic: 'sun', t: 'Aujourd\'hui', s: 'Coup d\'œil, fierté, mot, voix', c: 'th-yellow' },
     { id: 'suivi', ic: 'chart', t: 'Suivi', s: 'Tableau de bord, bilan', c: 'th-blue' },
@@ -3532,12 +3546,11 @@
       sRow('upload', 'Importer un planning complet', 'Format technique', 'data-action="settings-schedule-import"')]);
     else if (id === 'profils') {
       const rows = [];
-      if (IS_PARENT_PROFILE) rows.push(sRow('phone', 'Ouvrir le profil de ' + who + ' sur cet appareil', 'Pour lui prêter ce téléphone ou cette tablette. Retour par ⚙️ puis « Revenir à l\'espace parents »', 'data-action="parent-open-child"'));
+      if (IS_PARENT_PROFILE && PARENT_VISIT) rows.push(sRow('home', 'Rendre l\'appareil à ' + esc(profileLabel(PARENT_VISIT)), 'L\'appli revient sur son profil', 'data-action="parent-visit-end"'));
+      else if (IS_PARENT_PROFILE) rows.push(sRow('phone', 'Ouvrir le profil de ' + who + ' sur cet appareil', 'Pour lui prêter ce téléphone ou cette tablette. Retour par ⚙️ puis « Réservé aux parents »', 'data-action="parent-open-child"'));
       else rows.push(sRow('user', 'Profil de ' + who, 'Prénom, pseudo, âge', 'data-action="settings-child-name"'));
       rows.push(sRow('users', 'Gérer les profils', 'Prénom, pseudo, âge, ajouter un enfant', 'data-action="profiles-manage"'));
       rows.push(sRow('image', 'Image de l\'accueil de ' + who, 'Une photo ou un dessin, posé sur le paysage', 'data-action="perso-image"'));
-      let viaParent = false; try { viaParent = !!localStorage.getItem('return-parent'); } catch (e) {}
-      if (!IS_PARENT_PROFILE && viaParent) rows.push(sRow('home', 'Revenir à l\'espace parents', '', 'data-action="profile-back-parent"'));
       rows.push(sRow('swap', 'Changer le profil de cet appareil', '', 'data-action="profile-switch"'));
       h = sCard(rows);
     }
@@ -3554,7 +3567,7 @@
     else if (id === 'securite') {
       const rows = [sRow('key', 'Changer le code parent', '', 'data-action="settings-change-code"'),
         sRow('shield', isGuestFamily() ? 'Compte de la famille' : 'Protection des données', '', 'data-action="settings-family-auth"', !authConfigured() ? 'Non configurée' : (authToken ? 'Connecté' : 'Non connecté')),
-        sRow('flask', 'Mode test', '', 'data-action="settings-testmode"', !!testMode)];
+        sRow('flask', 'Mode test', testMode ? 'Copie du vrai planning et des vrais cours. Ce qui est coché ici ne compte pas.' : 'Repart du planning et des cours actuels', 'data-action="settings-testmode"', !!testMode)];
       if (testMode) rows.push(sRow('refresh', 'Relancer la routine du soir (test)', '', 'data-action="settings-restart-evening"'));
       rows.push(sRow('trash', '<span class="srow-danger">Réinitialiser les données de cet appareil</span>', '', 'data-action="settings-reset"'));
       h = sCard(rows) + '<p class="settings-disclaimer">Cette application est un outil d\'accompagnement complémentaire. Elle ne remplace pas un suivi médical, thérapeutique (TCC) ou pédopsychiatrique.</p>';
@@ -3594,7 +3607,7 @@
     tiles.forEach(function (t) { h += '<button class="tl ' + t[4] + '" data-action="' + t[0] + '">' + sic(t[1], 26) + '<span class="tl-t">' + t[2] + '</span>' + (t[3] ? '<span class="tl-v">' + t[3] + '</span>' : '') + '</button>'; });
     h += '</div><p class="s-status">' + esc(syncStatusText()) + '</p>';
     h += sLabel('Pour les parents');
-    h += sCard([sRow(parentMode ? 'unlock' : 'lock', 'Réservé aux parents', parentMode ? 'Ouvert' : 'Avec le code parent', 'data-action="settings-parents-open"')]);
+    h += sCard([sRow('lock', 'Réservé aux parents', 'Ouvre l\'espace parents, avec le code parent', 'data-action="settings-parents-open"')]);
     if (parentMode) h += '<button class="btn-quiet" data-action="settings-parent">Quitter le mode parent</button>';
     h += '<button data-action="close-overlay" class="planb-close">Fermer</button></div>';
     return h;
@@ -3602,23 +3615,17 @@
   function openSettingsNew() {
     if (MIRROR) return;
     if (settingsView && !parentMode && !IS_PARENT_PROFILE) settingsView = null;
-    if (IS_PARENT_PROFILE && (!settingsView || settingsView === 'home')) { settingsView = null; closeOverlay(); showScreen('parents'); return; }
+    if (IS_PARENT_PROFILE && !settingsView) { closeOverlay(); showScreen('parents'); return; }
     if (!settingsView) { openOverlay(childSettingsHtml()); return; }
-    let h;
-    if (settingsView === 'home') {
-      h = '<div class="planb-card" data-sv="home"><p class="planb-title">Réservé aux parents</p><p class="subtitle-soft s-sub">Pour ' + esc(profileLabel(DATA_PROFILE)) + ' et pour cet appareil.</p>' + themesGridHtml();
-      h += '<button class="btn-quiet" data-action="settings-parent">Quitter le mode parent</button>';
-      h += '<button data-action="close-overlay" class="planb-close">Fermer</button></div>';
-    } else {
-      const sub = themeSub(settingsView);
-      h = '<div class="planb-card" data-sv="' + settingsView + '"><p class="planb-title">' + themeTitle(settingsView) + '</p>' + (sub ? '<p class="subtitle-soft s-sub">' + sub + '</p>' : '') + themeHtml(settingsView);
-      h += '<button data-action="close-overlay" class="planb-close">Fermer</button></div>';
-    }
+    const sub = themeSub(settingsView);
+    let h = '<div class="planb-card" data-sv="' + settingsView + '"><p class="planb-title">' + themeTitle(settingsView) + '</p>' + (sub ? '<p class="subtitle-soft s-sub">' + sub + '</p>' : '') + themeHtml(settingsView);
+    h += '<button data-action="close-overlay" class="planb-close">Fermer</button></div>';
     openOverlay(h);
   }
   function handleSettingsTree(action, btn) {
-    if (action === 'settings-theme') { settingsView = btn.dataset.theme; if (IS_PARENT_PROFILE) openSettingsNew(); else requireParent(openSettingsNew); }
-    else if (action === 'settings-parents-open') requireParent(function () { settingsView = 'home'; openSettingsNew(); });
+    if (action === 'settings-theme') { settingsView = btn.dataset.theme; requireParent(openSettingsNew); }
+    else if (action === 'settings-parents-open') requireParent(openParentProfileFromChild);
+    else if (action === 'parent-visit-end') parentVisitEnd();
     else return false;
     return true;
   }
@@ -3628,6 +3635,7 @@
     const root = document.getElementById('parents-root'); if (!root) return;
     const who = esc(profileLabel(DATA_PROFILE)); const ids = profileIds();
     let html = '<div class="rv-head"><h2>Espace parents</h2><p class="subtitle-soft">Suivi, encouragements et réglages.</p></div>';
+    if (PARENT_VISIT) html += '<div class="p-visit">' + parentVisitRowHtml() + '</div>';
     html += '<div class="parents-tabs">' + ids.map(function (id) { return '<button class="variant-btn' + (id === DATA_PROFILE ? ' active' : '') + '" data-action="parent-child" data-id="' + id + '">' + esc(profileLabel(id)) + '</button>'; }).join('') + '</div>';
     if (typeof startGuideHtml === 'function') html += startGuideHtml();
     const nHelp = unseenHelpKeys().length;
@@ -4117,7 +4125,7 @@
     if (rvImgMem[key]) return Promise.resolve(rvImgMem[key]);
     return rvIdbGet(key).then(function (v) {
       if (Array.isArray(v) && v.length) { rvImgMem[key] = v; return v; }
-      return fbGetStrict('revimages/' + cid + '.json', 30000).then(function (d) {
+      return rvMediaGet('revimages/' + cid + '.json').then(function (d) {
         if (d === FAIL) return null;
         const list = rvArr(d).map(function (x) { return (typeof x === 'string' && x.indexOf('data:image/') === 0) ? x : ''; });
         rvImgMem[key] = list; rvIdbPut(key, list);
@@ -4205,29 +4213,29 @@
   function openDevoirsRefus(step, cause) {
     let html = '<div class="planb-card">';
     if (!step) {
-      html += '<p class="planb-title">📚 Je t\'entends</p><p class="chasseur-message">Je t\'entends. Ton cerveau est à sec après ta journée et il freine des quatre fers, parce que cette tâche lui demande un effort énorme sans aucun plaisir tout de suite. On ne va pas débattre de si tu en as envie : personne n\'a envie de faire des devoirs.</p>';
+      html += '<p class="planb-title">📚 Je t\'entends</p><p class="chasseur-message">' + ageJ('Je t\'entends. Ton cerveau est à sec après ta journée et il freine des quatre fers, parce que cette tâche lui demande un effort énorme sans aucun plaisir tout de suite. On ne va pas débattre de si tu en as envie : personne n\'a envie de faire des devoirs.', 'Je t\'entends. Après l\'école, ton cerveau est fatigué et il n\'a pas envie de travailler. C\'est normal : personne n\'a très envie de faire ses devoirs.') + '</p>';
       html += '<button class="planb-btn btn-primary centered" data-action="dr-step" data-step="1">Continuer</button>';
     } else if (step === 1) {
-      html += '<p class="planb-title">🔎 Qu\'est-ce qui bloque ?</p><p class="subtitle-soft" style="text-align:center;">Qu\'est-ce qui bloque ton cerveau, là, tout de suite ?</p>';
-      html += '<button class="planb-btn" data-action="dr-cause" data-c="sature">🤯 Je suis trop saturé pour réfléchir</button>';
-      html += '<button class="planb-btn" data-action="dr-cause" data-c="debut">🤷 Je ne sais pas par quel bout commencer</button>';
-      html += '<button class="planb-btn" data-action="dr-cause" data-c="pile">📚 La pile me paraît trop grosse</button>';
+      html += '<p class="planb-title">🔎 Qu\'est-ce qui bloque ?</p><p class="subtitle-soft" style="text-align:center;">' + ageJ('Qu\'est-ce qui bloque ton cerveau, là, tout de suite ?', 'Qu\'est-ce qui t\'embête le plus ?') + '</p>';
+      html += '<button class="planb-btn" data-action="dr-cause" data-c="sature">' + ageJ('🤯 Je suis trop saturé pour réfléchir', '🤯 Ma tête est trop pleine') + '</button>';
+      html += '<button class="planb-btn" data-action="dr-cause" data-c="debut">' + ageJ('🤷 Je ne sais pas par quel bout commencer', '🤷 Je ne sais pas comment commencer') + '</button>';
+      html += '<button class="planb-btn" data-action="dr-cause" data-c="pile">' + ageJ('📚 La pile me paraît trop grosse', '📚 Il y en a trop') + '</button>';
     } else if (step === 2) {
       const row = drCurrentRow();
       if (cause === 'sature') {
-        html += '<p class="planb-title">🤯 Trop saturé</p><p class="chasseur-message">Ton cerveau est plein. On commence par lui donner une minute pour se calmer.</p>';
+        html += '<p class="planb-title">' + ageJ('🤯 Trop saturé', '🤯 La tête trop pleine') + '</p><p class="chasseur-message">Ton cerveau est plein. On commence par lui donner une minute pour se calmer.</p>';
         html += '<button class="planb-btn centered" data-action="dr-relax">🌬️ Besoin de calme (1 min)</button>';
       } else if (cause === 'debut') {
         html += '<p class="planb-title">🤷 Par où commencer ?</p><p class="chasseur-message">Pas besoin de savoir tout faire. On demande de l\'aide juste pour le début.</p>';
         html += '<button class="planb-btn centered" data-action="dr-help">🙋 J\'ai besoin d\'aide</button>';
       } else {
-        html += '<p class="planb-title">📚 La pile est trop grosse</p><p class="chasseur-message">On la coupe en petits morceaux. Tu ne regardes que le premier.</p>';
+        html += '<p class="planb-title">' + ageJ('📚 La pile est trop grosse', '📚 Il y en a trop') + '</p><p class="chasseur-message">On la coupe en petits morceaux. Tu ne regardes que le premier.</p>';
         if (row) html += '<button class="planb-btn centered" data-action="dr-split" data-row="' + esc(row.id) + '">✂️ Découper mes devoirs</button>';
       }
       html += '<button class="planb-btn btn-primary centered" data-action="dr-step" data-step="3">Ensuite : juste la première ligne</button>';
     } else {
       const row = drCurrentRow();
-      html += '<p class="planb-title">🎯 Juste la première ligne</p><p class="chasseur-message">On laisse tomber l\'idée de finir les devoirs. On sort juste le cahier, on lit l\'énoncé ensemble et tu fais uniquement la première ligne pendant 3 minutes. Après 3 minutes, on fait le point.</p>';
+      html += '<p class="planb-title">🎯 Juste la première ligne</p><p class="chasseur-message">' + ageJ('On laisse tomber l\'idée de finir les devoirs. On sort juste le cahier, on lit l\'énoncé ensemble et tu fais uniquement la première ligne pendant 3 minutes. Après 3 minutes, on fait le point.', 'Pas besoin de tout finir. On sort le cahier, on lit la consigne avec un adulte, et tu fais juste la première ligne. Dans 3 minutes, on regarde où tu en es.') + '</p>';
       if (row) html += '<button class="planb-btn btn-primary centered" data-action="dr-start" data-row="' + esc(row.id) + '">⏱️ Lancer 3 minutes</button>';
       else html += '<p class="dash-sub" style="text-align:center;">Le minuteur se lance depuis ta routine, pendant une étape en cours.</p>';
     }
@@ -4277,6 +4285,161 @@
     const els = [rvEl('p', { class: 'rv-mastery' }, '⭐ ' + ms.ok + ' / ' + ms.tot + ' questions maîtrisées')];
     if (!ms.ok) els.push(rvEl('p', { class: 'rv-mastery-sub' }, 'Une question est maîtrisée quand tu l\'as réussie 3 fois, à des jours différents.'));
     return els;
+  }
+
+  /* ================== 6 DÉCEMBRE : HEURE DE FIN FACULTATIVE, MODE TEST RECOPIÉ DU RÉEL ================== */
+  /* Heure de fin (facultative) : elle accompagne, elle n'impose pas. L'étape reste affichée jusqu'au « C'est fait »
+     de l'enfant ; on lui dit seulement combien de temps il reste, puis que c'est l'heure d'arrêter. */
+  function durTxt(d) { return d >= 60 ? Math.floor(d / 60) + ' h' + (d % 60 ? ' ' + String(d % 60).padStart(2, '0') : '') : d + ' min'; }
+  function stepEndHtml(row) {
+    if (!row || !row.end || isInfoRow(row)) return '';
+    const left = parseTime(row.end) - (new Date().getHours() * 60 + new Date().getMinutes());
+    if (left <= 0) return '<p class="step-end step-end-now">⏰ C\'est l\'heure d\'arrêter. Quand c\'est fini, touche « C\'est fait ».</p>';
+    if (left <= 5) return '<p class="step-end">⏳ Plus que ' + left + ' minute' + (left > 1 ? 's' : '') + '. Tu as le temps de finir tranquillement.</p>';
+    return '<p class="step-end">⏳ Jusqu\'à ' + esc(row.end) + ' · encore ' + durTxt(left) + '</p>';
+  }
+  function fireEndAlert(row, mins) {
+    const ov = getRowOverrides()[row.id];
+    const label = (ov && ov.type === 'replaced') ? (ov.icon + ' ' + ov.label) : (row.choice ? 'Temps libre' : row.items.map(function (itm) { return itm.icon + ' ' + itm.label; }).join(' · '));
+    const text = mins > 0
+      ? ('Plus que ' + mins + ' minute' + (mins > 1 ? 's' : '') + ' pour ' + label + '. Tu as le temps de finir tranquillement.')
+      : (label + ' : c\'est l\'heure d\'arrêter. Quand c\'est fini, touche « C\'est fait ».');
+    showStepOverlay(text);
+    playChime(true); afterAlertSound(null, text);
+    if ('serviceWorker' in navigator && 'Notification' in window && Notification.permission === 'granted') {
+      navigator.serviceWorker.ready.then(function (reg) { reg.showNotification(appTitle(), { body: (mins > 0 ? '⏳ ' : '⏰ ') + text, icon: 'icon-192.png', tag: (mins > 0 ? 'endpre-' : 'end-') + row.id + '-' + todayDateStr() }); });
+    }
+  }
+  /* Appelée pour chaque étape du jour par checkStepAlerts : « plus que 5 minutes » (même réglage que la pré-alerte),
+     puis l'heure de fin (rattrapée jusqu'à 10 minutes après). Rien si l'étape est faite ou annulée. */
+  function checkEndAlerts(row, i, nowMin, fired, checks, cancelled) {
+    if (!row.end || isInfoRow(row) || checks[row.id] || cancelled) return;
+    const e = parseTime(row.end);
+    if (settings.preAlertAll !== false && rowPreAlertOn(row, i === 0) && nowMin >= e - 5 && nowMin < e && fired.ids.indexOf('endpre-' + row.id) === -1) { fireEndAlert(row, e - nowMin); fired.ids.push('endpre-' + row.id); }
+    if (nowMin >= e && nowMin - e <= 10 && fired.ids.indexOf('end-' + row.id) === -1) { fireEndAlert(row, 0); fired.ids.push('end-' + row.id); }
+  }
+
+  /* Mode test : à chaque activation, on repart d'une copie du vrai planning, des vrais réglages et des vrais cours.
+     Ce qui est coché pendant le test (étapes, humeurs, fiertés, quiz, jeux) reste à part, dans « test/ ».
+     Sans réseau, on prend les copies du vrai planning gardées sur l'appareil. */
+  function testCopyFromReal() {
+    const realGet = function (p) {
+      return fbRequest('GET', PROFILE_PATH + p, undefined, 15000).then(function (r) { return r.ok ? r.json() : FAIL; }).catch(function () { return FAIL; });
+    };
+    const realLs = function (k) { try { return JSON.parse(localStorage.getItem(PROFILE_LS + k) || 'null'); } catch (e) { return null; } };
+    return Promise.all([realGet('schedule.json'), realGet('settings.json'), realGet('revisions/cours.json')]).then(function (res) {
+      const sch = sanitizeSchedule(res[0] === FAIL ? realLs('schedule-cache') : res[0]);
+      const st = res[1] === FAIL ? realLs('settings-cache') : res[1];
+      let cours = res[2];
+      if (cours === FAIL) { const rc = realLs('rv-cache'); cours = (rc && rc.cours && typeof rc.cours === 'object') ? rc.cours : FAIL; }
+      const jobs = [];
+      if (sch && scheduleRowCount(sch)) { SCHEDULE = sch; jobs.push(fbPut('schedule.json', sch)); }
+      if (st && typeof st === 'object') { settings = st; jobs.push(fbPut('settings.json', st)); }
+      cacheSchedule();
+      if (cours !== FAIL) {
+        const c = (cours && typeof cours === 'object') ? cours : {};
+        rvCheckKey(); rvData.cours = c; rvSaveCache();
+        jobs.push(fbPut('revisions/cours.json', Object.keys(c).length ? c : null));
+      }
+      return Promise.all(jobs);
+    }).catch(function () {});
+  }
+  /* Images et photos des cours : pas recopiées (elles peuvent être lourdes). En mode test, tant que le test n'a pas
+     les siennes, elles sont lues dans les vrais cours, sans jamais y écrire. */
+  function rvMediaGet(p) {
+    return fbGetStrict(p, 30000).then(function (d) {
+      if (!testMode || d) return d;
+      return fbRequest('GET', PROFILE_PATH + p, undefined, 30000).then(function (r) { return r.ok ? r.json() : FAIL; }).catch(function () { return FAIL; });
+    });
+  }
+
+  /* ================== 6 DÉCEMBRE (2) : TEXTES 5-8 ANS, « RÉSERVÉ AUX PARENTS » = PROFIL PARENTS ================== */
+  /* Textes adaptés aux 5-8 ans : même démarche TCC (le corps d'abord, puis la pensée, puis une petite action),
+     phrases plus courtes et situations d'école primaire. Choisis selon l'âge de l'enfant affiché (pas selon l'appareil),
+     pour que le parent lise dans son suivi les mêmes mots que l'enfant. Rien ne change pour les 10-15 ans. */
+  function ageJ(ado, junior) { return profileIsJunior(DATA_PROFILE) ? junior : ado; }
+  /* Chasseur de pensées : seuls les champs qui changent ; les autres restent ceux des grands */
+  const CHASSEUR_JUNIOR = {
+    college: { label: 'École', sit: [
+      { label: '📝 Une évaluation, une dictée', pense: "Je vais rater, ça va être nul.", sais: "Je ne connais pas encore le résultat. Tout le monde fait des erreurs.", peux: "Je fais une question à la fois. Je peux lever le doigt pour demander.", bouclier: "Un résultat ne dit pas qui je suis." },
+      { label: '📚 Les devoirs, les oublis', pense: "Je n'y arriverai jamais. J'ai oublié quelque chose.", sais: "Pas besoin de tout faire d'un coup. Si j'ai oublié, on trouvera une solution.", peux: "Je commence par une toute petite partie.", bouclier: "Une petite étape à la fois." },
+      { label: '🙋 En classe (lire à voix haute, réciter une poésie, répondre)', sais: "Tout le monde se trompe, même les grands.", peux: "J'essaie, même si je ne suis pas sûr. Je peux demander de l'aide à la maîtresse ou au maître.", bouclier: "J'ai le droit de me tromper." },
+    ]},
+    maison: { sit: [
+      { label: '😟 Peur de me faire gronder', pense: "Je vais me faire gronder. Papa ou maman va être déçu.", sais: "Se faire gronder pour une bêtise, ça ne veut pas dire que je suis nul." },
+      { peux: "Je me calme un moment. Après, je peux aller voir papa ou maman." },
+      { label: '🌙 Le soir, quand j\'ai plein de pensées', peux: "Je les dis à papa ou maman, ou je les écris. Puis je respire doucement.", bouclier: "La nuit, c'est pour dormir. Demain, on verra." },
+    ]},
+    autres: { sit: [
+      { label: '👀 Quand on se moque de moi', pense: "Ils vont se moquer de moi.", sais: "Je ne sais pas ce que les autres pensent dans leur tête.", peux: "Si quelqu'un se moque vraiment, je m'éloigne et je le dis à un adulte.", bouclier: "Je ne peux pas deviner ce que les autres pensent." },
+      { label: '🤝 À la récré, avec les copains', pense: "Il ne voudra plus être mon copain.", sais: "Une dispute, ça ne veut pas dire que c'est fini.", peux: "Je lui reparle quand je suis calme, ou je joue avec quelqu'un d'autre.", bouclier: "Je ne sais pas encore ce qui va se passer." },
+      { pense: "C'est trop fort, je n'en peux plus.", peux: "Je peux m'éloigner, mettre mes mains sur mes oreilles ou demander de l'aide." },
+    ]},
+    etsi: { sit: [
+      { label: '🔮 J\'ai peur qu\'il arrive quelque chose de grave', sais: "Penser à quelque chose, ça ne le fait pas arriver.", peux: "Je le dis à un adulte, ou je l'écris pour le poser.", bouclier: "C'est juste une pensée." },
+      { label: '🔀 Ce n\'était pas prévu' },
+      { peux: "Je fais juste la première chose.", bouclier: "J'ai le droit d'essayer." },
+    ]},
+  };
+  const MICRO_VICTOIRES_JUNIOR = [
+    "J'ai préparé mon cartable.",
+    "J'ai essayé quelque chose de nouveau.",
+    "J'ai respiré pour me calmer.",
+    "J'ai dit ce que je ressentais.",
+    "J'ai parlé à d'autres enfants.",
+    "J'ai joué avec de nouveaux copains.",
+  ];
+  const BODY_MAP_JUNIOR = { peur: '🌀 Dans le ventre, comme un nœud', fatigue: '🪨 Tout mon corps est lourd et fatigué' };
+  let AGE_ADO = null;   /* textes d'origine des grands, gardés pour pouvoir revenir en arrière */
+  function applyAgeTexts() {
+    if (!AGE_ADO) AGE_ADO = { chasseur: JSON.parse(JSON.stringify(CHASSEUR_DATA)), victoires: MICRO_VICTOIRES.slice(), body: BODY_MAP.map(function (b) { return b.label; }) };
+    const j = profileIsJunior(DATA_PROFILE);
+    Object.keys(AGE_ADO.chasseur).forEach(function (k) {
+      const ado = AGE_ADO.chasseur[k]; const jr = j ? CHASSEUR_JUNIOR[k] : null;
+      CHASSEUR_DATA[k].label = (jr && jr.label) || ado.label;
+      CHASSEUR_DATA[k].situations = ado.situations.map(function (s, i) { return Object.assign({}, s, (jr && jr.sit[i]) || {}); });
+    });
+    MICRO_VICTOIRES.splice(0, MICRO_VICTOIRES.length); (j ? MICRO_VICTOIRES_JUNIOR : AGE_ADO.victoires).forEach(function (v) { MICRO_VICTOIRES.push(v); });
+    BODY_MAP.forEach(function (b, i) { b.label = (j && BODY_MAP_JUNIOR[b.emotion]) || AGE_ADO.body[i]; });
+    /* Météo : « Nerveux » devient « Pas tranquille » ; légende du planning : « Trajet / école » */
+    const t4 = document.querySelector('.thermo-btn[data-value="4"]');
+    if (t4 && t4.lastChild && t4.lastChild.nodeType === 3) t4.lastChild.nodeValue = j ? 'Pas tranquille' : 'Nerveux';
+    document.querySelectorAll('.legend-item').forEach(function (el) {
+      if (el.querySelector('.cat-trajet') && el.lastChild && el.lastChild.nodeType === 3) el.lastChild.nodeValue = j ? 'Trajet / école' : 'Trajet / collège';
+    });
+  }
+
+  /* « Réservé aux parents » depuis le profil d'un enfant : plus d'espace parent dans le profil de l'enfant, le code ouvre
+     directement le profil Parents, sur l'onglet de cet enfant.
+     - Appareil des parents prêté à l'enfant (« Ouvrir le profil de … sur cet appareil ») : on y revient pour de bon.
+     - Appareil de l'enfant : le profil Parents s'ouvre le temps de la visite. L'appareil reste celui de l'enfant ; il y
+       revient quand le parent le rend, quand l'appli est rouverte, ou après 10 minutes sans y toucher. */
+  var PARENT_VISIT_MAX_IDLE = 10 * 60000;
+  function openParentProfileFromChild() {
+    let viaParent = false; try { viaParent = !!localStorage.getItem('return-parent'); } catch (e) {}
+    try { localStorage.setItem('parent-child', DATA_PROFILE); } catch (e) {}
+    if (viaParent) { setActiveProfile('parent'); return; }
+    try {
+      if (!localStorage.getItem('active-profile')) localStorage.setItem('active-profile', DATA_PROFILE);
+      sessionStorage.setItem('parent-visit', DATA_PROFILE); sessionStorage.removeItem('screen');
+    } catch (e) {}
+    location.reload();
+  }
+  function parentVisitEnd() {
+    try { sessionStorage.removeItem('parent-visit'); sessionStorage.removeItem('mirror-of'); sessionStorage.removeItem('screen'); } catch (e) {}
+    location.reload();
+  }
+  function parentVisitRowHtml() {
+    return sCard([sRow('home', 'Rendre l\'appareil à ' + esc(profileLabel(PARENT_VISIT)), 'Sinon, l\'appli revient seule sur son profil après 10 minutes sans utilisation.', 'data-action="parent-visit-end"')]);
+  }
+  function setupParentVisit() {
+    if (!PARENT_VISIT) return;
+    let last = Date.now();
+    const touch = function () { last = Date.now(); };
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { document.addEventListener(ev, touch, true); });
+    const check = function () { if (Date.now() - last > PARENT_VISIT_MAX_IDLE) parentVisitEnd(); };
+    setInterval(check, 30000);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
   }
 
   function bellSvg(on) {
@@ -4368,6 +4531,7 @@
           const row = { id: id, time: str(r.time, 5), items: items, choice: !!r.choice, alert: !!r.alert, note: str(r.note, 1000) };
           if (r.preAlert === true || r.preAlert === false) row.preAlert = r.preAlert;
           if (r.info === true || r.info === false) row.info = r.info;
+          { const e = str(r.end, 5); if (/^([01]?\d|2[0-3]):[0-5]\d$/.test(e)) row.end = e; }
           return row;
         });
       });
@@ -4440,9 +4604,13 @@
     const idx = rows.findIndex(function (r) { return !checks[r.id] && !isInfoRow(r); });
     if (idx === -1) { return { current: null, next: section === 'morning' ? firstAfternoon : null, sectionDone: true, section: section }; }
     /* Matin passé depuis plus d'une heure : une étape du matin non cochée n'est plus affichée comme « maintenant » */
-    if (section === 'morning' && nowMin > parseTime(rows[rows.length - 1].time) + SECTION_GRACE_MIN) {
+    if (section === 'morning' && nowMin > parseTime(rows[rows.length - 1].end || rows[rows.length - 1].time) + SECTION_GRACE_MIN) {
       return { current: null, next: firstAfternoon, sectionPast: true, section: section };
     }
+    /* Créneau : si l'étape d'avant a une heure de fin et que la suivante commence plus tard, c'est du temps libre
+       jusque-là (sans heure de fin, rien ne change : l'étape suivante s'affiche dès que la précédente est faite) */
+    const prevRow = idx > 0 ? rows[idx - 1] : null;
+    if (prevRow && prevRow.end && parseTime(rows[idx].time) > nowMin) return { current: null, next: rows[idx], freeTime: true, section: section };
     const after = rows.slice(idx + 1).find(function (r) { return !checks[r.id]; });
     return { current: rows[idx], next: after || (section === 'morning' ? firstAfternoon : null), section: section };
   }
@@ -5367,7 +5535,7 @@
     { id: 'peur', emoji: '😨', label: "J'ai peur / je m'inquiète" },
     { id: 'colere', emoji: '😡', label: 'Je suis en colère' },
     { id: 'tristesse', emoji: '😢', label: 'Je suis triste' },
-    { id: 'stress', emoji: '😣', label: 'Je suis stressé (trop de choses, sous pression)' },
+    { id: 'stress', emoji: '😣', label: 'Je suis stressé' },
     { id: 'inconnu', emoji: '🤷', label: 'Je ne sais pas' },
     { id: 'fatigue', emoji: '😴', label: 'Je suis fatigué', hidden: true },   /* plus proposé : repéré par le corps (« Je ne sais pas ») */
   ];
@@ -5410,13 +5578,13 @@
   /* 😨 Peur : l'alarme du corps d'abord, la pensée ensuite */
   function openPeurPath(intro) {
     let html = '<div class="planb-card" style="text-align:center;">' + introHtml(intro) + retryLine();
-    html += '<p class="planb-title">Ton corps sonne l\'alarme.<br><span style="font-weight:600; font-size:0.85rem; color:var(--ink-soft);">C\'est normal quand on a peur. On le calme d\'abord.</span></p>';
+    html += '<p class="planb-title">' + ageJ('Ton corps sonne l\'alarme.', 'Ton corps a peur.') + '<br><span style="font-weight:600; font-size:0.85rem; color:var(--ink-soft);">' + ageJ('C\'est normal quand on a peur. On le calme d\'abord.', 'C\'est normal. On le calme d\'abord.') + '</span></p>';
     html += '<button class="planb-btn planb-main" data-action="emo-calm">🌬️ Calmer mon corps (1 min)</button>';
     html += adultLinkHtml() + '</div>';
     openOverlay(html);
   }
   function openPeurThought() {
-    let html = '<div class="planb-card" style="text-align:center;"><p class="planb-title">Ton corps a un peu ralenti.<br><span style="font-weight:600; font-size:0.85rem; color:var(--ink-soft);">Et la pensée qui fait peur, tu veux t\'en occuper ?</span></p>';
+    let html = '<div class="planb-card" style="text-align:center;"><p class="planb-title">' + ageJ('Ton corps a un peu ralenti.', 'Ton corps est plus calme.') + '<br><span style="font-weight:600; font-size:0.85rem; color:var(--ink-soft);">' + ageJ('Et la pensée qui fait peur, tu veux t\'en occuper ?', 'Tu veux chasser la pensée qui fait peur ?') + '</span></p>';
     html += '<button class="planb-btn planb-main" data-action="emo-chasseur">🎯 Chasser ma pensée</button>';
     html += '<button class="planb-btn centered" data-action="emo-write">✍️ L\'écrire pour la poser</button>';
     html += '<button class="planb-btn centered" data-action="emo-better" style="font-size:0.85rem;">🙂 Ça va, j\'arrête là</button>';
@@ -5446,7 +5614,7 @@
   /* 😣 Stress : trop de choses en même temps. Le corps d'abord, puis une seule chose à la fois */
   function openStressPath(intro) {
     let html = '<div class="planb-card" style="text-align:center;">' + introHtml(intro) + retryLine();
-    html += '<p class="planb-title">Trop de choses en même temps.<br><span style="font-weight:600; font-size:0.85rem; color:var(--ink-soft);">C\'est normal de se sentir sous pression. On calme d\'abord le corps.</span></p>';
+    html += '<p class="planb-title">Trop de choses en même temps.<br><span style="font-weight:600; font-size:0.85rem; color:var(--ink-soft);">' + ageJ('C\'est normal de se sentir sous pression. On calme d\'abord le corps.', 'C\'est normal d\'être stressé. On calme d\'abord ton corps.') + '</span></p>';
     html += '<button class="planb-btn planb-main" data-action="emo-calm">🌬️ Calmer mon corps (1 min)</button>';
     html += adultLinkHtml() + '</div>';
     openOverlay(html);
@@ -5456,7 +5624,7 @@
     const devoirs = cur && cur.items && cur.items[0] && cur.items[0].category === 'devoirs';
     let html = '<div class="planb-card" style="text-align:center;"><p class="planb-title">Ton corps a un peu ralenti.<br><span style="font-weight:600; font-size:0.85rem; color:var(--ink-soft);">Maintenant, une seule chose à la fois.</span></p>';
     if (devoirs) html += '<button class="planb-btn planb-main" data-action="emo-stress-split" data-row="' + esc(cur.id) + '">✂️ Découper mes devoirs</button>';
-    html += '<button class="planb-btn ' + (devoirs ? 'centered' : 'planb-main') + '" data-action="emo-write">✍️ Écrire ce qui pèse</button>';
+    html += '<button class="planb-btn ' + (devoirs ? 'centered' : 'planb-main') + '" data-action="emo-write">' + ageJ('✍️ Écrire ce qui pèse', '✍️ J\'écris ce qui m\'embête') + '</button>';
     html += '<button class="planb-btn centered" data-action="emo-chasseur">🎯 Une pensée revient ? Chasser ma pensée</button>';
     html += '<button class="planb-btn centered" data-action="emo-better" style="font-size:0.85rem;">🙂 Ça va, j\'arrête là</button>';
     html += adultLinkHtml() + '</div>';
@@ -5464,7 +5632,7 @@
   }
   function openFatiguePath(intro) {
     let html = '<div class="planb-card" style="text-align:center;">' + introHtml(intro) + retryLine();
-    html += '<p class="planb-title">Ton cerveau est à plat.<br><span style="font-weight:600; font-size:0.85rem; color:var(--ink-soft);">Il a besoin de recharger, c\'est normal.</span></p>';
+    html += '<p class="planb-title">' + ageJ('Ton cerveau est à plat.', 'Ton corps est fatigué.') + '<br><span style="font-weight:600; font-size:0.85rem; color:var(--ink-soft);">' + ageJ('Il a besoin de recharger, c\'est normal.', 'Il a besoin de se reposer, c\'est normal.') + '</span></p>';
     html += '<button class="planb-btn planb-main" data-action="emo-recharge">🔋 Pause recharge (10 min)</button>';
     html += '<button class="planb-btn centered" data-action="emo-small-step">⏱️ Juste 5 minutes, puis je vois<span>Je commence ce que j\'ai à faire. Après 5 minutes, j\'ai le droit d\'arrêter.</span></button>';
     html += adultLinkHtml() + '</div>';
@@ -5506,7 +5674,7 @@
   function openStillThere() {
     emotionFlow = null;
     openOverlay('<div class="planb-card" style="text-align:center;"><p class="planb-title">C\'est OK. Tu as essayé, c\'est courageux.</p>' +
-      '<p class="chasseur-message">Parfois, une émotion met du temps à redescendre. Tu n\'as pas besoin qu\'elle disparaisse pour continuer.<br><br>Si tu as besoin d\'un adulte, le bouton <strong>🙋 J\'ai besoin d\'aide</strong> est sur Mes Routines.</p>' +
+      '<p class="chasseur-message">' + ageJ('Parfois, une émotion met du temps à redescendre. Tu n\'as pas besoin qu\'elle disparaisse pour continuer.', 'Parfois, une émotion met du temps à partir. Tu peux continuer, même si elle est encore un peu là.') + '<br><br>Si tu as besoin d\'un adulte, le bouton <strong>🙋 J\'ai besoin d\'aide</strong> est sur Mes Routines.</p>' +
       '<button class="planb-btn planb-main" data-action="go-routines">🏃 Aller sur Mes Routines</button>' +
       '<button data-action="close-overlay" class="planb-close" style="margin-top:8px;">Fermer</button></div>', { final: true });
   }
@@ -5526,7 +5694,7 @@
     if (colereFromChasseur) {
       html += '<button class="planb-btn centered" data-action="colere-continue-chasseur" style="font-size:0.85rem;">✔️ C\'est déjà redescendu → continuer le Chasseur</button>';
     } else {
-      html += '<p class="planb-footer">🎯 Le Chasseur de pensées, ce sera pour après, quand ça sera redescendu.</p>';
+      html += '<p class="planb-footer">' + ageJ('🎯 Le Chasseur de pensées, ce sera pour après, quand ça sera redescendu.', '🎯 On s\'occupera de la pensée après, quand tu seras calme.') + '</p>';
     }
     html += adultLinkHtml() + '</div>';
     openOverlay(html);
@@ -5643,7 +5811,7 @@
     openChasseurIntensity('avant');
   }
   function openChasseurIntensity(phase) {
-    const title = phase === 'avant' ? 'À combien est ton inquiétude, là ?' : 'Et maintenant, elle est à combien ?';
+    const title = phase === 'avant' ? ageJ('À combien est ton inquiétude, là ?', 'Ton inquiétude est grosse comment ?') : 'Et maintenant, elle est à combien ?';
     let html = '<div class="planb-card" style="text-align:center;"><p class="planb-title">' + title + '</p><p class="dash-sub" style="margin-bottom:10px;">0 = pas du tout · 10 = énorme</p><div class="scale-grid">';
     for (let v = 0; v <= 10; v++) { html += '<button class="scale-btn" data-action="chasseur-scale" data-phase="' + phase + '" data-value="' + v + '">' + v + '</button>'; }
     html += '</div>';
@@ -5696,7 +5864,7 @@
       const cur = CHASSEUR_STEPS[step];
       html += '<p class="settings-status" style="text-align:center;">Étape ' + (step + 1) + ' / 4</p>';
       html += '<p class="chasseur-step-title">' + cur.title + '</p>';
-      html += '<p class="field-hint">' + esc(CUSTOM_HINTS[cur.key]) + '</p>';
+      html += '<p class="field-hint">' + esc(cur.key === 'sais' ? ageJ(CUSTOM_HINTS.sais, 'Qu\'est-ce qui est vrai pour de vrai ?') : CUSTOM_HINTS[cur.key]) + '</p>';
       html += '<textarea class="field-input" id="chasseur-custom-input" placeholder="Écris ici…">' + esc(sess.custom[cur.key] || '') + '</textarea>';
       const nextLabel = step < 3 ? CHASSEUR_NEXT_LABELS[step] : '🛡️ Activer mon bouclier';
       html += '<button class="planb-btn btn-primary" data-action="chasseur-next" data-cat="perso" data-idx="0" data-step="' + (step + 1) + '" style="text-align:center;">' + nextLabel + '</button>';
@@ -5807,6 +5975,7 @@
   function renderRowEditForm(day, section, row) {
     let html = '<div class="edit-row-form" data-row-id="' + row.id + '">';
     html += '<label class="edit-label">Heure</label><input type="text" id="edit-time-' + row.id + '" class="edit-input" value="' + esc(row.time) + '" placeholder="ex. 18:30">';
+    html += '<label class="edit-label">Fin <span class="edit-opt">(facultatif)</span></label><input type="text" id="edit-end-' + row.id + '" class="edit-input" value="' + esc(row.end || '') + '" placeholder="ex. 19:15 (ou vide)">';
     html += '<label class="edit-checkbox-row"><input type="checkbox" id="edit-choice-' + row.id + '"' + (row.choice ? ' checked' : '') + '> 🎲 Étape à choix libre</label>';
     html += '<label class="edit-checkbox-row"><input type="checkbox" id="edit-info-' + row.id + '"' + (isInfoRow(row) ? ' checked' : '') + '> 📍 Simple repère (une heure à connaître, sans case à cocher)</label>';
     draftItems.forEach(function (itm, idx) {
@@ -5867,7 +6036,7 @@
       if (row.choice) { contentHtml = '<div class="choice-pill-group"><span class="choice-tag">🎲 Au choix</span>' + row.items.map(function (itm) { return '<span class="pill cat-' + itm.category + '"><span class="icon">' + esc(itm.icon) + '</span>' + esc(itm.label) + '</span>'; }).join('') + '</div>'; }
       else if (row.items.length === 1) { contentHtml = '<div class="pill cat-' + row.items[0].category + '"><span class="icon">' + esc(row.items[0].icon) + '</span>' + esc(row.items[0].label) + '</div>'; }
       else { contentHtml = '<div class="pill-group">' + row.items.map(function (itm) { return '<span class="pill cat-' + itm.category + '"><span class="icon">' + esc(itm.icon) + '</span>' + esc(itm.label) + '</span>'; }).join('') + '</div>'; }
-      html += '<div class="' + rowClass + '" data-row-id="' + row.id + '"><div class="time">' + esc(row.time) + '</div><div class="row-main">' + contentHtml + ovTag + '</div>' + checkBtn + moreBtn + '</div>';
+      html += '<div class="' + rowClass + '" data-row-id="' + row.id + '"><div class="time">' + esc(row.time) + (row.end ? '<span class="time-end">→ ' + esc(row.end) + '</span>' : '') + '</div><div class="row-main">' + contentHtml + ovTag + '</div>' + checkBtn + moreBtn + '</div>';
     }
     if (openToolsRowId === row.id) { html += renderTools(day, section, row); }
     if (openNotes[row.id]) { html += '<div class="step-note-wrap"><textarea class="step-note-textarea" data-day="' + day + '" data-section="' + section + '" data-row="' + row.id + '" placeholder="Une précision pour cette étape…">' + esc(row.note || '') + '</textarea></div>'; }
@@ -6287,7 +6456,7 @@
     return days[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()];
   }
   function openDashboard() {
-    const moodLabel5 = { 1: '😄 Super', 2: '🙂 Tranquille', 3: '😐 Moyen', 4: '😬 Nerveux', 5: '🤯 Débordé' };
+    const moodLabel5 = { 1: '😄 Super', 2: '🙂 Tranquille', 3: '😐 Moyen', 4: ageJ('😬 Nerveux', '😬 Pas tranquille'), 5: '🤯 Débordé' };
     const evLabel = { annule: '🚫 annulé', change: '🔁 changé', pause: '⏸️ pause', report: '⏱️ 5 min de plus' };
     const dashTitle = '📊 Tableau de bord'; const since = dateStrDaysAgo(7);
     openOverlay(loadingCard(dashTitle)); const dashKey = currentOverlayKey;
@@ -6706,6 +6875,13 @@
       let tm = String(vals.time || '').replace(/\s/g, '').replace(/[hH]/, ':'); if (/:$/.test(tm)) tm += '00';
       if (!/^([01]?\d|2[0-3]):[0-5]\d$/.test(tm)) { alert('L\'heure est à écrire comme 18:30 (ou 18h30).'); return; }
       vals.time = tm;
+      /* Heure de fin : facultative ; même écriture que l'heure ; forcément après l'heure de début */
+      const endInput = document.getElementById('edit-end-' + rowId);
+      let en = endInput ? String(endInput.value || '').replace(/\s/g, '').replace(/[hH]/, ':') : (local.end || '');
+      if (/:$/.test(en)) en += '00';
+      if (en && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(en)) { alert('L\'heure de fin est à écrire comme 19:15 (ou 19h15), ou à laisser vide.'); return; }
+      if (en && parseTime(en) <= parseTime(tm)) { alert('L\'heure de fin doit être après l\'heure de début (' + tm + ').'); return; }
+      vals.end = en;
       const infoInput = document.getElementById('edit-info-' + rowId); vals.info = infoInput ? infoInput.checked : !!local.info;
       vals.items = draftItems.map(function (x, idx) {
         const catEl = document.getElementById('item-cat-' + rowId + '-' + idx); const iconEl = document.getElementById('item-icon-' + rowId + '-' + idx); const labelEl = document.getElementById('item-label-' + rowId + '-' + idx);
@@ -6717,6 +6893,7 @@
         let row = findRow(day, section, rowId);
         if (!row) { row = { id: rowId, alert: !!local.alert, note: local.note || '' }; getRows(day, section).push(row); }
         row.time = vals.time; row.items = vals.items; row.choice = vals.choice; row.info = vals.choice ? false : vals.info;
+        if (vals.end) row.end = vals.end; else delete row.end;
         saveSchedule(); renderAllDayPanels();
       });
     }
@@ -7068,7 +7245,9 @@
       requireParent(function () {
         testMode = !testMode;
         updateTestBanner();
-        loadScheduleAndSettings().then(pullSharedProgress).then(function () { fridayVariant = currentWeekVariant(); syncFridayButtons(); renderAllDayPanels(); renderBadges(); if (currentScreen === 'routines') renderHome(); openSettings(); });
+        const tsub = document.querySelector('[data-action="settings-testmode"] .srow-s');
+        if (testMode && tsub) tsub.textContent = 'Copie du planning et des cours actuels…';
+        (testMode ? testCopyFromReal() : Promise.resolve()).then(loadScheduleAndSettings).then(pullSharedProgress).then(function () { fridayVariant = currentWeekVariant(); syncFridayButtons(); renderAllDayPanels(); renderBadges(); if (currentScreen === 'routines') renderHome(); openSettings(); });
       });
     }
     else if (action === 'settings-restart-evening') {
@@ -7208,10 +7387,11 @@
         ? '<div class="home-empty">☀️ Routine du matin terminée, bravo !<br>La suite, ce sera plus tard dans la journée.</div>'
         : '<div class="home-empty">🌙 Routine du soir terminée.<br>Bonne nuit, à demain !</div>';
     }
+    else if (!current && res.freeTime) { nowCard.innerHTML = '<div class="home-empty">🌿 Temps libre<br>Profite, la suite arrive plus tard.</div>'; }
     else if (!current && res.sectionPast) { nowCard.innerHTML = '<div class="home-empty">☀️ La routine du matin est passée.<br>La suite, ce sera plus tard dans la journée.</div>'; }
     else if (!current) { nowCard.innerHTML = '<div class="home-empty">🌅 La journée n\'a pas encore commencé.<br>Profite du calme !</div>'; }
     else if (current.choice) {
-      nowCard.innerHTML = '<div class="now-card c-loisirs">' + nowTopHtml(current, 'Tu choisis') + homeProgressHtml(res) + '<div class="choice-buttons" id="home-choice-buttons">' +
+      nowCard.innerHTML = '<div class="now-card c-loisirs">' + nowTopHtml(current, 'Tu choisis') + stepEndHtml(current) + homeProgressHtml(res) + '<div class="choice-buttons" id="home-choice-buttons">' +
         current.items.map(function (itm, idx) { return '<button class="choice-option-btn" data-idx="' + idx + '"><span class="choice-emoji">' + esc(itm.icon) + '</span>' + esc(itm.label) + '</button>'; }).join('') + '</div></div>';
       document.querySelectorAll('.choice-option-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -7246,7 +7426,7 @@
         if (steps.length) devoirsHtml += '<p class="devoirs-next">✂️ ' + (nextStep ? ('Prochaine petite étape : ' + esc(nextStep.label)) : 'Toutes les petites étapes sont faites !') + ' (' + doneN + '/' + steps.length + ')</p>';
         timerHtml += '<button class="soft-btn" data-action="devoirs-open" data-row="' + esc(current.id) + '" style="margin-bottom:10px;">✂️ ' + (steps.length ? 'Mes petites étapes' : 'Découper mes devoirs') + '</button>';
       }
-      nowCard.innerHTML = '<div class="now-card c-' + nowCat(current, ov) + '">' + nowTopHtml(current, 'Maintenant') + nowBodyHtml(current, ov, changedTag) + homeProgressHtml(res) + devoirsHtml + timerHtml +
+      nowCard.innerHTML = '<div class="now-card c-' + nowCat(current, ov) + '">' + nowTopHtml(current, 'Maintenant') + nowBodyHtml(current, ov, changedTag) + stepEndHtml(current) + homeProgressHtml(res) + devoirsHtml + timerHtml +
         '<button id="home-done-btn" class="now-done-btn">' + icon('check') + 'C\'est fait !</button>' + badgeHtml + '</div>';
       document.getElementById('home-done-btn').addEventListener('click', function () { onStepValidated(current.id); });
     }
@@ -7342,6 +7522,7 @@
       if (settings.preAlertAll !== false && rowPreAlertOn(row, i === 0) && !checks[row.id] && !cancelled && nowMin >= t - 5 && nowMin < t && fired.ids.indexOf('pre-' + row.id) === -1) { firePreAlert(row, t - nowMin); fired.ids.push('pre-' + row.id); }
       /* Alerte de l'étape (cloche activée) : rattrapée jusqu'à 10 minutes après l'heure. Une étape annulée ne sonne pas. */
       if (row.alert && !cancelled && nowMin >= t && nowMin - t <= 10 && fired.ids.indexOf(row.id) === -1) { fireStepAlert(row); fired.ids.push(row.id); }
+      checkEndAlerts(row, i, nowMin, fired, checks, cancelled);
     });
     /* Rendez-vous « boîte à soucis » : rappel à l'heure choisie par les parents, s'il y a des soucis à regarder */
     if (settings.soucisTime && nowMin >= parseTime(settings.soucisTime) && nowMin - parseTime(settings.soucisTime) <= 10 && fired.ids.indexOf('soucis') === -1) {
@@ -7384,7 +7565,7 @@
   /* ---- Mise à jour automatique : une appli laissée ouverte des jours finit quand même par prendre la nouvelle version.
      Au retour sur l'appli (au plus toutes les 30 minutes), on regarde si le site contient une version plus récente ;
      si oui, on recharge quand rien n'est en cours (ni fenêtre, ni jeu, ni saisie). ---- */
-  const APP_VERSION = '2026-12-05-stress';
+  const APP_VERSION = '2026-12-06-age-parents';
   let swReg = null, lastVersionCheck = Date.now(), updateTarget = null;
   function appIdle() {
     const a = document.activeElement; const typing = !!a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT');
@@ -7435,6 +7616,7 @@
     motivationMessage = pick(MOTIVATION_MESSAGES);
     applyChildName(); updateTheme();
     setupMirror();
+    applyAgeTexts(); setupParentVisit();
     if (IS_PARENT_PROFILE) { parentMode = true; showScreen('parents'); }
     if (IS_PARENT_PROFILE && localStorage.getItem('family-tour') === '1') openTour(0);
     if (!ACTIVE_PROFILE && authConfigured() && !getStoredAuth()) { openWelcome('home'); return; }   /* appareil relié à aucune famille */
