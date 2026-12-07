@@ -1119,6 +1119,9 @@
   .edit-opt { font-weight: 500; opacity: 0.75; }
   /* 6 décembre (3) : bandeau du mode test, avec « Quitter » */
   .testmode-banner .tm-exit { margin-left: 8px; padding: 2px 10px; border: 1.5px solid #5C3D00; border-radius: 999px; background: transparent; color: #5C3D00; font: inherit; font-weight: 800; cursor: pointer; }
+  /* 7 décembre : minuteur d'étape */
+  .step-timer-btn { margin-bottom: 10px; }
+  .step-timer-end { margin-bottom: 12px; }
 </style>
 </head>
 <body>
@@ -2527,6 +2530,7 @@
           if (r.preAlert === true || r.preAlert === false) n.preAlert = r.preAlert;
           if (r.info === true || r.info === false) n.info = r.info;
           if (r.end) n.end = r.end;
+          if (r.minuteur) { n.minuteur = r.minuteur; if (r.minuteurSignal) n.minuteurSignal = true; }
           return n;
         });
       };
@@ -4434,6 +4438,50 @@
     location.reload();
   }
 
+  /* ================== 7 DÉCEMBRE : MINUTEUR D'ÉTAPE, RÉGLÉ PAR LE PARENT ==================
+     Le parent fixe une durée sur une étape (ex. brossage des dents : 2 minutes) ; c'est l'enfant qui lance le minuteur
+     quand il commence. Le disque rouge rend le temps visible ; il dit quand c'est fini, il ne presse pas. À la fin : un
+     carillon et « bravo » ; l'étape n'est jamais validée à sa place. Au choix du parent : un petit son toutes les
+     30 secondes (pour changer de côté en se brossant les dents). L'écran reste allumé pendant le minuteur. */
+  function stepTimerHtml(row, ov, t) {
+    const m = parseInt(row.minuteur, 10);
+    if (!m || isInfoRow(row) || (ov && ov.type === 'replaced')) return '';
+    if (t && t.rowId === row.id && t.kind !== 'step') return '';   /* un autre minuteur (« Je bloque », devoirs) tourne déjà sur cette étape */
+    if (t && t.rowId === row.id) {
+      if (!t.ended) { ensureTimerTick(); stepWakeUpdate(); return timerBlockHtml(t, 'Tu peux t\'arrêter quand le disque est vide.' + (t.signal ? ' Toutes les 30 secondes, un petit son : tu changes de côté.' : '')); }
+      return '<div class="status-badge step-timer-end"><span>⏰ ' + t.minutes + ' minute' + (t.minutes > 1 ? 's' : '') + ', c\'est fini. Bravo !</span></div>';
+    }
+    return '<button class="soft-btn step-timer-btn" data-action="step-timer" data-row="' + esc(row.id) + '">⏱️ Lancer ' + m + ' minute' + (m > 1 ? 's' : '') + '</button>';
+  }
+  function startStepTimer(rowId) {
+    const cur = getHomeDisplayRows().current;
+    const m = cur ? parseInt(cur.minuteur, 10) : 0;
+    if (!cur || cur.id !== rowId || !m) return;
+    saveVisualTimer({ date: todayDateStr(), kind: 'step', minutes: m, rowId: rowId, label: '', endAt: Date.now() + m * 60000, ended: false, signal: !!cur.minuteurSignal });
+    ensureTimerTick(); stepWakeUpdate(); renderHome();
+  }
+  /* Petit son toutes les 30 secondes (pas de rattrapage des sons passés si l'appli est rouverte en cours de route) */
+  let stepSigDone = { endAt: 0, n: 0 };
+  function stepTimerSignal(t) {
+    if (t.kind !== 'step' || !t.signal) return;
+    const n = Math.floor((Date.now() - (t.endAt - t.minutes * 60000)) / 30000);
+    if (stepSigDone.endAt !== t.endAt) { stepSigDone = { endAt: t.endAt, n: n }; return; }
+    if (n > stepSigDone.n && t.endAt - Date.now() > 1500) { stepSigDone.n = n; playChime(true); tryVibrate(); }
+  }
+  /* L'écran reste allumé pendant le minuteur d'une étape (sinon le téléphone se met en veille et le carillon attend le réveil) */
+  let stepWake = null, stepWakePending = false;
+  function stepWakeUpdate() {
+    const t = getVisualTimer();
+    const want = !!(t && t.kind === 'step' && !t.ended && Date.now() < t.endAt) && document.visibilityState === 'visible' && !MIRROR;
+    try {
+      if (want && !stepWake && !stepWakePending && navigator.wakeLock) {
+        stepWakePending = true;
+        navigator.wakeLock.request('screen').then(function (l) { stepWakePending = false; stepWake = l; l.addEventListener('release', function () { stepWake = null; }); }).catch(function () { stepWakePending = false; });
+      } else if (!want && stepWake) { stepWake.release(); stepWake = null; }
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', stepWakeUpdate);
+
   function bellSvg(on) {
     return '<svg viewBox="0 0 24 24" fill="' + (on ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M12 3a5 5 0 0 0-5 5v3.2c0 .6-.24 1.18-.66 1.6L5 14.2c-.5.5-.15 1.35.55 1.35h13c.7 0 1.05-.85.55-1.35l-1.34-1.4a2.27 2.27 0 0 1-.66-1.6V8a5 5 0 0 0-5-5z"/>' +
@@ -4524,6 +4572,7 @@
           if (r.preAlert === true || r.preAlert === false) row.preAlert = r.preAlert;
           if (r.info === true || r.info === false) row.info = r.info;
           { const e = str(r.end, 5); if (/^([01]?\d|2[0-3]):[0-5]\d$/.test(e)) row.end = e; }
+          { const m = parseInt(r.minuteur, 10); if (m >= 1 && m <= 60) { row.minuteur = m; if (r.minuteurSignal === true) row.minuteurSignal = true; } }
           return row;
         });
       });
@@ -5237,9 +5286,10 @@
     if (timerTick) return;
     timerTick = setInterval(function () {
       const t = getVisualTimer();
-      if (!t || t.ended) { clearInterval(timerTick); timerTick = null; return; }
+      if (!t || t.ended) { clearInterval(timerTick); timerTick = null; stepWakeUpdate(); return; }
+      stepTimerSignal(t);
       if (Date.now() >= t.endAt) {
-        t.ended = true; saveVisualTimer(t);
+        t.ended = true; saveVisualTimer(t); stepWakeUpdate();
         playChime(); tryVibrate();
         clearInterval(timerTick); timerTick = null;
         if (currentScreen !== 'routines') showScreen('routines'); else renderHome();
@@ -5968,6 +6018,8 @@
     let html = '<div class="edit-row-form" data-row-id="' + row.id + '">';
     html += '<label class="edit-label">Heure</label><input type="text" id="edit-time-' + row.id + '" class="edit-input" value="' + esc(row.time) + '" placeholder="ex. 18:30">';
     html += '<label class="edit-label">Fin <span class="edit-opt">(facultatif)</span></label><input type="text" id="edit-end-' + row.id + '" class="edit-input" value="' + esc(row.end || '') + '" placeholder="ex. 19:15 (ou vide)">';
+    html += '<label class="edit-label">Minuteur <span class="edit-opt">(facultatif, en minutes)</span></label><input type="text" inputmode="numeric" id="edit-timer-' + row.id + '" class="edit-input" value="' + (row.minuteur || '') + '" placeholder="ex. 2 (ou vide)">';
+    html += '<label class="edit-checkbox-row"><input type="checkbox" id="edit-timersig-' + row.id + '"' + (row.minuteurSignal ? ' checked' : '') + '> 🔔 Petit son toutes les 30 secondes (pour changer de côté, au brossage des dents)</label>';
     html += '<label class="edit-checkbox-row"><input type="checkbox" id="edit-choice-' + row.id + '"' + (row.choice ? ' checked' : '') + '> 🎲 Étape à choix libre</label>';
     html += '<label class="edit-checkbox-row"><input type="checkbox" id="edit-info-' + row.id + '"' + (isInfoRow(row) ? ' checked' : '') + '> 📍 Simple repère (une heure à connaître, sans case à cocher)</label>';
     draftItems.forEach(function (itm, idx) {
@@ -6019,6 +6071,7 @@
     if (ov && ov.type === 'cancelled') ovTag = '<span class="row-tag cancelled">🚫 Annulé aujourd\'hui</span>';
     else if (ov && ov.type === 'replaced') ovTag = '<span class="row-tag replaced">🔁 Remplacé : ' + esc(ov.icon) + ' ' + esc(ov.label) + '</span>';
     if (info) ovTag += '<span class="info-tag">📍 Repère : pas besoin de cocher</span>';
+    else if (row.minuteur) ovTag += '<span class="info-tag">⏱️ Minuteur ' + row.minuteur + ' min' + (row.minuteurSignal ? ' · petit son toutes les 30 s' : '') + '</span>';
     let html = '';
     if (isBedtime) {
       const itx = row.items[0];
@@ -6874,6 +6927,13 @@
       if (en && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(en)) { alert('L\'heure de fin est à écrire comme 19:15 (ou 19h15), ou à laisser vide.'); return; }
       if (en && parseTime(en) <= parseTime(tm)) { alert('L\'heure de fin doit être après l\'heure de début (' + tm + ').'); return; }
       vals.end = en;
+      /* Minuteur : facultatif, de 1 à 60 minutes ; petit son toutes les 30 secondes au choix */
+      const tmrInput = document.getElementById('edit-timer-' + rowId);
+      const tmrRaw = tmrInput ? String(tmrInput.value || '').replace(/\s/g, '').replace(/min$/i, '') : String(local.minuteur || '');
+      const tmr = tmrRaw ? parseInt(tmrRaw, 10) : 0;
+      if (tmrRaw && !(/^\d+$/.test(tmrRaw) && tmr >= 1 && tmr <= 60)) { alert('Le minuteur est un nombre de minutes, de 1 à 60, ou à laisser vide.'); return; }
+      vals.minuteur = tmr;
+      const sigInput = document.getElementById('edit-timersig-' + rowId); vals.minuteurSignal = !!(tmr && (sigInput ? sigInput.checked : local.minuteurSignal));
       const infoInput = document.getElementById('edit-info-' + rowId); vals.info = infoInput ? infoInput.checked : !!local.info;
       vals.items = draftItems.map(function (x, idx) {
         const catEl = document.getElementById('item-cat-' + rowId + '-' + idx); const iconEl = document.getElementById('item-icon-' + rowId + '-' + idx); const labelEl = document.getElementById('item-label-' + rowId + '-' + idx);
@@ -6886,6 +6946,8 @@
         if (!row) { row = { id: rowId, alert: !!local.alert, note: local.note || '' }; getRows(day, section).push(row); }
         row.time = vals.time; row.items = vals.items; row.choice = vals.choice; row.info = vals.choice ? false : vals.info;
         if (vals.end) row.end = vals.end; else delete row.end;
+        if (vals.minuteur) row.minuteur = vals.minuteur; else delete row.minuteur;
+        if (vals.minuteurSignal) row.minuteurSignal = true; else delete row.minuteurSignal;
         saveSchedule(); renderAllDayPanels();
       });
     }
@@ -6968,6 +7030,7 @@
       });
     }
     else if (action === 'timer-stop' || action === 'timer-continue') { clearVisualTimer(); renderHome(); }
+    else if (action === 'step-timer') startStepTimer(btn.dataset.row);
     else if (action === 'timer-pause5') { const t = getVisualTimer(); clearVisualTimer(); startVisualTimer('pause', 5, t ? t.rowId : null, ''); renderHome(); }
     else if (action === 'devoirs-open') { openDevoirsSteps(rowId); }
     else if (action === 'devoirs-add') {
@@ -7399,6 +7462,8 @@
         else if (timer.label === 'la première ligne') { timerHtml = '<div class="status-badge" style="flex-direction:column; align-items:stretch; margin-bottom:12px;"><span>⏰ 3 minutes faites ! On fait le point : tu continues avec le minuteur ?</span><div class="timer-actions"><button class="soft-btn" data-action="dr-timer" data-min="10">⏱️ 10 minutes</button><button class="soft-btn" data-action="dr-timer" data-min="15">⏱️ 15 minutes</button><button class="soft-btn" data-action="timer-pause5">⏸️ Pause 5 min</button></div></div>'; }
         else { timerHtml = '<div class="status-badge" style="flex-direction:column; align-items:stretch; margin-bottom:12px;"><span>⏰ ' + (parseInt(timer.minutes, 10) || 0) + ' minutes faites, bravo ! Tu continues ou tu fais une petite pause ?</span><div class="timer-actions"><button class="soft-btn" data-action="timer-continue">▶️ Je continue</button><button class="soft-btn" data-action="timer-pause5">⏸️ Pause 5 min</button></div></div>'; }
       }
+      /* Minuteur de l'étape, réglé par le parent ; c'est l'enfant qui le lance */
+      timerHtml += stepTimerHtml(current, ov, timer);
       /* Devoirs découpés en petites étapes */
       let devoirsHtml = '';
       const isDevoirs = !(ov && ov.type === 'replaced') && current.items[0] && current.items[0].category === 'devoirs';
@@ -7548,7 +7613,7 @@
   /* ---- Mise à jour automatique : une appli laissée ouverte des jours finit quand même par prendre la nouvelle version.
      Au retour sur l'appli (au plus toutes les 30 minutes), on regarde si le site contient une version plus récente ;
      si oui, on recharge quand rien n'est en cours (ni fenêtre, ni jeu, ni saisie). ---- */
-  const APP_VERSION = '2026-12-06-mode-test';
+  const APP_VERSION = '2026-12-07-minuteur';
   let swReg = null, lastVersionCheck = Date.now(), updateTarget = null;
   function appIdle() {
     const a = document.activeElement; const typing = !!a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT');
