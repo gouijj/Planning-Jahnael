@@ -1122,6 +1122,10 @@
   /* 7 décembre : minuteur d'étape */
   .step-timer-btn { margin-bottom: 10px; }
   .step-timer-end { margin-bottom: 12px; }
+  /* 18 décembre : vacances, étapes « à ton rythme », idées de jeux */
+  .time .time-free { display: block; font-size: 0.7rem; font-weight: 700; line-height: 1.2; opacity: 0.75; white-space: normal; }
+  .vac-hint { margin: 0 0 12px; }
+  .idees-card .planb-btn { font-size: 1.05rem; }
 </style>
 </head>
 <body>
@@ -1197,6 +1201,7 @@
         <button class="tab-btn" data-tab="ven">Ven</button>
         <button class="tab-btn" data-tab="sam">Sam</button>
         <button class="tab-btn" data-tab="dim">Dim</button>
+        <button class="tab-btn" data-tab="vac">🏖️ Vacances</button>
       </div>
       <div id="planning-parent-bar" class="no-print"></div>
       <div id="friday-subtoggle" class="subtoggle no-print">
@@ -1212,6 +1217,7 @@
       <section class="block day-panel" data-day="ven"><h3>Vendredi</h3><div class="panel-body"></div></section>
       <section class="block day-panel" data-day="sam"><h3>Samedi</h3><div class="panel-body"></div></section>
       <section class="block day-panel" data-day="dim"><h3>Dimanche</h3><div class="panel-body"></div></section>
+      <section class="block day-panel" data-day="vac"><h3>🏖️ Vacances</h3><div class="panel-body"></div></section>
     </section>
 
     <!-- ============ MON ESPACE ============ -->
@@ -2029,14 +2035,14 @@
       if (next.choice) label = 'Un temps libre (' + next.items.map(function (i) { return i.label; }).join(' / ') + ')';
       else if (ov && ov.type === 'replaced') label = ov.icon + ' ' + ov.label;
       else label = next.items.map(function (itm) { return itm.icon + ' ' + itm.label; }).join(' → ');
-      nextHtml = '<span class="np-when">Ensuite · vers ' + esc(next.time) + '</span><span class="np-name">' + esc(label) + '</span>';
+      nextHtml = '<span class="np-when">Ensuite · ' + whenTxt(next) + '</span><span class="np-name">' + esc(label) + '</span>';
     } else {
       nextHtml = '<span class="np-when">Ensuite</span><span class="np-name">' + (res.section === 'morning' ? 'La routine du matin est finie' : 'La journée est finie') + '</span>';
     }
     return '<div class="home-progress"><div class="np-col"><i class="np-bar cur"></i><span class="np-when cur">En cours</span></div><div class="np-col next"><i class="np-bar"></i>' + nextHtml + '</div></div>';
   }
   function nowTopHtml(row, chipText) {
-    return '<div class="now-top"><span class="now-chip">' + chipText + '</span><span class="now-time">' + (row.end ? esc(row.time) + ' → ' + esc(row.end) : 'vers ' + esc(row.time)) + '</span><span class="now-tools">' +
+    return '<div class="now-top"><span class="now-chip">' + chipText + '</span><span class="now-time">' + (row.end && row.time ? esc(row.time) + ' → ' + esc(row.end) : whenTxt(row)) + '</span><span class="now-tools">' +
       (ttsOk() ? '<button class="icon-btn" data-action="speak-now" aria-label="Écouter">' + icon('volume', 20) + '</button>' : '') +
       '<button class="icon-btn" data-action="home-more" aria-label="Autres options">' + icon('more', 20) + '</button></span></div>';
   }
@@ -2503,7 +2509,7 @@
   }
 
   /* ---- Planning modifiable dans l'appli (mode parent) : rappel de la marche à suivre + copie d'un jour sur un autre ---- */
-  const DAY_NAMES = { lun: 'Lundi', mar: 'Mardi', mer: 'Mercredi', jeu: 'Jeudi', ven: 'Vendredi', sam: 'Samedi', dim: 'Dimanche' };
+  const DAY_NAMES = { lun: 'Lundi', mar: 'Mardi', mer: 'Mercredi', jeu: 'Jeudi', ven: 'Vendredi', sam: 'Samedi', dim: 'Dimanche', vac: 'Vacances' };
   function dayRowCount(d) { const o = SCHEDULE[d] || {}; return Object.keys(o).reduce(function (n, sec) { return n + ((o[sec] || []).length || 0); }, 0); }
   function renderPlanningParentBar() {
     const el = document.getElementById('planning-parent-bar'); if (!el) return;
@@ -2531,6 +2537,9 @@
           if (r.info === true || r.info === false) n.info = r.info;
           if (r.end) n.end = r.end;
           if (r.minuteur) { n.minuteur = r.minuteur; if (r.minuteurSignal) n.minuteurSignal = true; }
+          if (r.jeux === true || r.jeux === false) n.jeux = r.jeux;
+          if (r.idees) n.idees = true;
+          if (r.endAlert === false) n.endAlert = false;
           return n;
         });
       };
@@ -3534,7 +3543,9 @@
       sRow('clip', 'Aujourd\'hui en un coup d\'œil', 'Routine, humeurs, demandes d\'aide, fiertés', 'data-action="settings-today-glance"'),
       sRow('star', 'Ajouter une fierté remarquée', 'Elle s\'affiche aussi en fenêtre chez ' + who, 'data-action="settings-parent-fierte"'),
       sRow('heart', 'Écrire un mot de la maison', 'En fenêtre à l\'ouverture de son appli, puis sur son accueil pendant 7 jours', 'data-action="settings-mot-maison"'),
-      sRow('mic', 'Messages vocaux', 'Votre voix pour le bravo et le mot du soir', 'data-action="settings-voix"')]);
+      sRow('mic', 'Messages vocaux', 'Votre voix pour le bravo et le mot du soir', 'data-action="settings-voix"')]) +
+      sCard([sRow('sun', 'Planning de vacances aujourd\'hui', (isVacationToday() ? 'Oui' : 'Non') + ' · ' + esc(vacStatusTxt()) + '. Toucher pour changer, pour aujourd\'hui seulement.', 'data-action="vac-today-toggle"', isVacationToday()),
+        sRow('moon', 'Ce soir : film', 'Pour ' + who + ', ce soir seulement : l\'étape « 🎬 Film » avant le coucher, avec « Après le film, au lit ». Pas d\'alerte de coucher ce soir.', 'data-action="film-toggle"', filmTonight())]);
     else if (id === 'suivi') h = sCard([
       sRow('bars', 'Tableau de bord', 'Les 7 derniers jours, jour par jour', 'data-action="settings-dashboard"'),
       sRow('chart', 'Le Bilan', 'Humeurs, moments de la journée, changements', 'data-action="settings-bilan"')]);
@@ -3546,7 +3557,10 @@
     else if (id === 'planning') h = sCard([
       sRow('calendar', 'Modifier le planning', 'Ajouter, changer ou copier des étapes, week-end compris', 'data-action="settings-planning-edit"'),
       sRow('week', 'Semaines A/B', abConfigured() ? 'Cette semaine = semaine ' + currentWeekVariant().toUpperCase() + ' (automatique). Toucher pour inverser.' : 'Non réglées. Toucher si cette semaine est une semaine A.', 'data-action="settings-ab"'),
-      sRow('upload', 'Importer un planning complet', 'Format technique', 'data-action="settings-schedule-import"')]);
+      sRow('upload', 'Importer un planning complet', 'Format technique', 'data-action="settings-schedule-import"')]) +
+      sCard([sRow('sun', 'Planning des vacances', 'Du lundi au vendredi pendant les vacances (zone C) et les jours sans école', 'data-action="vac-edit"'),
+        sRow('calendar', 'Bascule automatique (zone C)', esc(vacStatusTxt()), 'data-action="vac-auto-toggle"', settings.vacAuto !== false),
+        sRow('puzzle', 'Idées de jeux après la télé', ideesList().length + ' idées · 3 au hasard à la fin d\'une étape « 💡 »', 'data-action="idees-edit"')]);
     else if (id === 'profils') {
       const rows = [];
       if (IS_PARENT_PROFILE) rows.push(sRow('phone', 'Ouvrir le profil de ' + who + ' sur cet appareil', 'Pour lui prêter ce téléphone ou cette tablette, ou le lui rendre. Retour par ⚙️ puis « Réservé aux parents »', 'data-action="parent-open-child"'));
@@ -3780,7 +3794,7 @@
       else { lv = Math.min(GAME_MAX_LEVEL, (prog[g.id] || 0) + 1); tot = GAME_MAX_LEVEL; lab = 'Niveau ' + lv; }
       html += '<button class="g-pick-card" data-action="choose-game" data-game="' + g.id + '" style="border-color:' + col + '66;">' + (G_ART[g.id] || g.icon) + '<span class="g-pick-name">' + esc(g.label) + '</span><span class="g-pick-lv">' + lab + '</span>' + gDots(lv, tot, col) + '</button>';
     });
-    html += '</div><button class="g-keep" data-action="reward-save-rest">' + sic('moon', 20) + 'Je les garde pour demain soir</button></div>';
+    html += '</div></div>';
     openOverlay(html, { final: true });
   }
 
@@ -4296,6 +4310,7 @@
   function stepEndHtml(row) {
     if (!row || !row.end || isInfoRow(row)) return '';
     const left = parseTime(row.end) - (new Date().getHours() * 60 + new Date().getMinutes());
+    if (left <= 0 && row.endAlert === false) return '';
     if (left <= 0) return '<p class="step-end step-end-now">⏰ C\'est l\'heure d\'arrêter. Quand c\'est fini, touche « C\'est fait ».</p>';
     if (left <= 5) return '<p class="step-end">⏳ Plus que ' + left + ' minute' + (left > 1 ? 's' : '') + '. Tu as le temps de finir tranquillement.</p>';
     return '<p class="step-end">⏳ Jusqu\'à ' + esc(row.end) + ' · encore ' + durTxt(left) + '</p>';
@@ -4318,7 +4333,7 @@
     if (!row.end || isInfoRow(row) || checks[row.id] || cancelled) return;
     const e = parseTime(row.end);
     if (settings.preAlertAll !== false && rowPreAlertOn(row, i === 0) && nowMin >= e - 5 && nowMin < e && fired.ids.indexOf('endpre-' + row.id) === -1) { fireEndAlert(row, e - nowMin); fired.ids.push('endpre-' + row.id); }
-    if (nowMin >= e && nowMin - e <= 10 && fired.ids.indexOf('end-' + row.id) === -1) { fireEndAlert(row, 0); fired.ids.push('end-' + row.id); }
+    if (row.endAlert !== false && nowMin >= e && nowMin - e <= 10 && fired.ids.indexOf('end-' + row.id) === -1) { fireEndAlert(row, 0); fired.ids.push('end-' + row.id); }
   }
 
   /* Mode test : à chaque activation, on repart d'une copie du vrai planning, des vrais réglages et des vrais cours.
@@ -4482,6 +4497,205 @@
   }
   document.addEventListener('visibilitychange', stepWakeUpdate);
 
+  /* ================== 18 DÉCEMBRE : VACANCES, MINI-JEUX, IDÉES APRÈS LA TÉLÉ, SOIR DE FILM ================== */
+
+  /* ---- Vacances scolaires, zone C. Calendriers officiels : arrêté du 22 octobre 2025 (2026-2027) et arrêté du
+     21 juillet 2026 (2027-2028). Pour chaque période : [dernier jour de classe (départ après la classe), jour de la
+     reprise (le matin), nom]. Le planning « Vacances » s'applique du lundi au vendredi entre les deux dates, et les jours
+     sans école en semaine listés ensuite (jours fériés, pont de l'Ascension).
+     Été 2028 : la date de reprise n'est pas encore publiée (calendrier 2028-2029) → à ajouter à sa publication.
+     (Des fonctions, et non des constantes, pour être utilisables dès le démarrage de l'appli.) ---- */
+  function vacPeriods() {
+    return [
+      ['2026-10-17', '2026-11-02', 'vacances de la Toussaint'], ['2026-12-19', '2027-01-04', 'vacances de Noël'],
+      ['2027-02-06', '2027-02-22', 'vacances d\'hiver'], ['2027-04-03', '2027-04-19', 'vacances de printemps'],
+      ['2027-07-03', '2027-09-02', 'vacances d\'été'],
+      ['2027-10-23', '2027-11-08', 'vacances de la Toussaint'], ['2027-12-18', '2028-01-03', 'vacances de Noël'],
+      ['2028-02-12', '2028-02-28', 'vacances d\'hiver'], ['2028-04-15', '2028-05-02', 'vacances de printemps'],
+    ];
+  }
+  function joursSansEcole() {
+    return ['2027-03-29', '2027-05-06', '2027-05-07', '2027-05-17', '2027-11-11', '2028-05-08', '2028-05-25', '2028-05-26', '2028-06-05'];
+  }
+  function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function vacAuto(d) {
+    if (settings.vacAuto === false) return false;
+    const wd = d.getDay(); if (wd === 0 || wd === 6) return false;
+    const s = ymd(d);
+    if (joursSansEcole().indexOf(s) > -1) return true;
+    return vacPeriods().some(function (p) { return s > p[0] && s < p[1]; });
+  }
+  /* Un parent peut forcer ou arrêter le planning de vacances pour aujourd'hui seulement (centre de loisirs, sortie…) */
+  function isVacationToday() {
+    const o = settings.vacJour;
+    if (o && o.date === todayDateStr() && (o.on === true || o.on === false)) return o.on;
+    return vacAuto(new Date());
+  }
+  function frDate(s) {
+    const d = new Date(s + 'T12:00:00');
+    const days = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    const months = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    return days[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()];
+  }
+  function vacStatusTxt() {
+    if (settings.vacAuto === false) return 'Arrêtée : le planning de vacances ne s\'enclenche plus tout seul';
+    const t = todayDateStr();
+    const p = vacPeriods().find(function (x) { return t < x[1]; });
+    if (!p) return 'Zone C · prochaines dates à ajouter';
+    if (t > p[0]) return 'En ce moment : ' + p[2] + ' (reprise ' + frDate(p[1]) + ')';
+    const first = new Date(p[0] + 'T12:00:00'); do { first.setDate(first.getDate() + 1); } while (first.getDay() === 0 || first.getDay() === 6);
+    return 'Prochaines : ' + p[2] + ', dès le ' + frDate(ymd(first));
+  }
+  /* Journée de vacances proposée (validée le 18 décembre), à modifier comme n'importe quel jour du planning */
+  function defaultVacDay() {
+    const r = function (id, time, cat, icon, label, extra) { return Object.assign({ id: id, time: time, items: [{ category: cat, icon: icon, label: label }], choice: false, alert: false, note: '' }, extra || {}); };
+    return {
+      morning: [
+        r('vac-dej', '', 'repas', '🥣', 'Petit déjeuner'),
+        r('vac-habits', '', 'hygiene', '👕', 'S\'habiller'),
+        r('vac-dents-matin', '', 'hygiene', '🪥', 'Brossage des dents', { minuteur: 2, minuteurSignal: true }),
+        r('vac-tele-matin', '10:00', 'loisirs', '📺', 'Télé', { end: '11:00', idees: true }),
+        r('vac-dejeuner', '12:30', 'repas', '🍽️', 'Déjeuner'),
+      ],
+      afternoon: [
+        r('vac-calme', '13:15', 'loisirs', '😌', 'Temps calme : lecture, puzzle, musique', { end: '14:00', endAlert: false }),
+        Object.assign(r('vac-choix', '14:00', 'loisirs', '🚶', 'Sortie', { end: '16:00', endAlert: false, choice: true }),
+          { items: [{ category: 'loisirs', icon: '🚶', label: 'Sortie' }, { category: 'loisirs', icon: '🚲', label: 'Vélo' }, { category: 'loisirs', icon: '🌳', label: 'Parc' }, { category: 'loisirs', icon: '🎲', label: 'Jeu de société' }] }),
+        r('vac-gouter', '16:00', 'repas', '🍪', 'Goûter'),
+        r('vac-tele-aprem', '16:30', 'loisirs', '📺', 'Télé', { end: '18:00', endAlert: false, idees: true }),
+        r('vac-douche', '19:00', 'hygiene', '🚿', 'Douche + pyjama'),
+        r('vac-diner', '19:30', 'repas', '🍽️', 'Dîner'),
+        r('vac-dents-soir', '20:00', 'hygiene', '🪥', 'Brossage des dents', { minuteur: 2, minuteurSignal: true }),
+        Object.assign(r('vac-coucher', '21:00', 'dodo', '🌙', 'Au lit, lumière éteinte. Tu peux lire avec ta veilleuse.'), { alert: true }),
+      ],
+    };
+  }
+  function vacPanelHintHtml() {
+    return '<p class="field-hint vac-hint">🏖️ Ce planning remplace celui du lundi au vendredi pendant les vacances scolaires (zone C) et les jours sans école. ' + esc(vacStatusTxt()) + '.</p>';
+  }
+  /* Étape « à ton rythme » : pas d'heure (le soir de film : « ce soir ») */
+  function whenTxt(row) {
+    if (row && row.id === 'soir-film') return 'ce soir';
+    return (row && row.time) ? 'vers ' + esc(row.time) : 'à ton rythme';
+  }
+
+  /* ---- Mini-jeux : 2 parties par soir, sans réserve. Ils se débloquent quand les étapes qui « comptent » sont faites.
+     Le parent coche ou décoche chaque étape (« 🎮 Compte pour les mini-jeux »). Sans choix du parent, comptent : les
+     devoirs, la douche (ou toilette) + pyjama et le brossage des dents, sur la partie après-midi / soir. ---- */
+  function rowCountsForGames(row, evening) {
+    if (!row || row.choice || isInfoRow(row) || isBedtimeRow(row)) return false;
+    if (row.jeux === true || row.jeux === false) return row.jeux;
+    if (!evening) return false;
+    return (row.items || []).some(function (i) { return i.category === 'devoirs' || /douche|pyjama|\bdents?\b/i.test(i.label || ''); });
+  }
+
+  /* ---- Soir de film : activé par un parent, pour ce soir seulement. L'étape « 🎬 Film » s'ajoute avant le coucher ;
+     en y arrivant, l'enfant lit « Après le film, au lit ». Pas d'alerte du coucher ce soir-là. Sans lien avec les mini-jeux. ---- */
+  function filmTonight() { return settings.soirFilm === todayDateStr(); }
+  function withFilm(afternoon) {
+    if (!filmTonight()) return afternoon;
+    const out = afternoon.slice(); const b = out.findIndex(isBedtimeRow);
+    out.splice(b === -1 ? out.length : b, 0, { id: 'soir-film', time: '', items: [{ category: 'loisirs', icon: '🎬', label: 'Film' }], choice: false, alert: false, note: '', jeux: false });
+    return out;
+  }
+  const FILM_APRES = 'Après le film, au lit : lumière éteinte. Tu peux lire avec ta veilleuse.';
+  function filmNoteHtml(row) { return (row && row.id === 'soir-film') ? '<p class="step-end">🌙 ' + FILM_APRES + '</p>' : ''; }
+  function filmAnnounce(row) {
+    if (!row || row.id !== 'soir-film' || MIRROR) return;
+    if (localStorage.getItem(lsKey('film-annonce')) === todayDateStr()) return;
+    setTimeout(function () {
+      if (overlayVisible()) return;
+      localStorage.setItem(lsKey('film-annonce'), todayDateStr());
+      openOverlay('<div class="planb-card" style="text-align:center;"><p class="planb-title">🎬 C\'est l\'heure du film !</p><p class="chasseur-message">' + FILM_APRES + '</p><button data-action="close-overlay" class="planb-close">Fermer</button></div>');
+    }, 300);
+  }
+
+  /* ---- Idées de jeux à la fin d'une étape (la télé) : 3 idées au hasard dans la liste de l'enfant (réglée par un parent),
+     jamais les mêmes que la fois d'avant si la liste le permet, et « Autre idée » pour garder la main. ---- */
+  function ideesDefaut() { return ['🚗 Voitures', '⚔️ Jouer au Jedi', '🧱 Lego', '🌀 Toupies', '🎯 Nerf', '🃏 Cartes', '👾 Dessiner des monstres', '🎹 Composer de la musique', '🎵 Mettre de la musique']; }
+  function ideesList() { const l = Array.isArray(settings.idees) ? settings.idees.filter(function (x) { return typeof x === 'string' && x.trim(); }) : null; return (l && l.length) ? l : ideesDefaut(); }
+  function maybeOpenIdees(rowId) {
+    if (MIRROR || IS_PARENT_PROFILE) return;
+    const row = getTodaysRows().find(function (r) { return r.id === rowId; });
+    if (!row || !row.idees || overlayVisible()) return;
+    const all = ideesList();
+    let last = []; try { last = JSON.parse(localStorage.getItem(lsKey('idees-dernieres')) || '[]'); } catch (e) {}
+    let pool = all.filter(function (x) { return last.indexOf(x) === -1; });
+    if (pool.length < 3) pool = all.slice();
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+    const picked = pool.slice(0, 3);
+    localStorage.setItem(lsKey('idees-dernieres'), JSON.stringify(picked));
+    const tele = row.items.some(function (i) { return /t[ée]l[ée]|\btv\b/i.test(i.label || ''); });
+    let html = '<div class="planb-card idees-card"><p class="planb-title">' + (tele ? 'Bravo, tu as éteint la télé ! 🎉' : 'Bravo, c\'est fait ! 🎉') + '</p><p class="subtitle-soft">Et maintenant, tu joues à quoi ?</p>';
+    picked.forEach(function (x) { html += '<button class="planb-btn centered" data-action="idee-pick" data-idee="' + esc(x) + '">' + esc(x) + '</button>'; });
+    html += '<button class="btn-quiet" data-action="idee-autre">✏️ Autre idée</button></div>';
+    openOverlay(html);
+  }
+  function ideeChoisie() {
+    let o = null; try { o = JSON.parse(localStorage.getItem(lsKey('idee-choisie')) || 'null'); } catch (e) {}
+    return (o && o.date === todayDateStr() && Date.now() - o.at < 3 * 3600000) ? o.label : '';
+  }
+  function setIdeeChoisie(label) { localStorage.setItem(lsKey('idee-choisie'), JSON.stringify({ date: todayDateStr(), at: Date.now(), label: String(label).slice(0, 60) })); }
+  function freeTimeHtml() {
+    const idee = ideeChoisie();
+    return '<div class="home-empty">🌿 Temps libre' + (idee ? '<br><b>Tu joues à : ' + esc(idee) + '</b>' : '') + '<br>Profite, la suite arrive plus tard.</div>';
+  }
+
+  /* ---- Actions (enfant : idées ; parent : vacances, film, idées, bascule automatique) ---- */
+  function handleVacAction(action, btn) {
+    if (action === 'idee-pick') { setIdeeChoisie(btn.dataset.idee || ''); closeOverlay(); renderHome(); return true; }
+    if (action === 'idee-autre') {
+      openOverlay('<div class="planb-card"><p class="planb-title">✏️ Ton idée</p><input type="text" id="idee-libre" class="edit-input" maxlength="60" placeholder="À quoi tu veux jouer ?"><button class="planb-btn centered" data-action="idee-libre-ok">C\'est parti !</button></div>');
+      setTimeout(function () { const i = document.getElementById('idee-libre'); if (i) i.focus(); }, 50);
+      return true;
+    }
+    if (action === 'idee-libre-ok') {
+      const v = (document.getElementById('idee-libre') || {}).value || '';
+      if (!v.trim()) return true;
+      setIdeeChoisie(v.trim()); closeOverlay(); renderHome(); return true;
+    }
+    if (action === 'vac-today-toggle') {
+      requireParent(function () {
+        const want = !isVacationToday(); const auto = vacAuto(new Date());
+        settings.vacJour = (want === auto) ? null : { date: todayDateStr(), on: want };
+        saveSettings(['vacJour']); afterVacChange();
+      });
+      return true;
+    }
+    if (action === 'vac-auto-toggle') {
+      requireParent(function () { settings.vacAuto = settings.vacAuto === false ? true : false; saveSettings(['vacAuto']); afterVacChange(); });
+      return true;
+    }
+    if (action === 'film-toggle') {
+      requireParent(function () { settings.soirFilm = filmTonight() ? null : todayDateStr(); saveSettings(['soirFilm']); afterVacChange(); });
+      return true;
+    }
+    if (action === 'vac-edit') { requireParent(function () { if (overlayVisible()) closeOverlay(); showScreen('planning'); setActiveTab('vac'); }); return true; }
+    if (action === 'idees-edit') {
+      requireParent(function () {
+        openOverlay('<div class="planb-card"><p class="planb-title">💡 Idées de jeux après la télé</p><p class="field-hint">Une idée par ligne, avec un emoji si tu veux. À la fin d\'une télé, l\'appli en propose 3 au hasard à ' + esc(profileLabel(DATA_PROFILE)) + '. Mets ce qu\'il peut faire seul, à la maison.</p><textarea id="idees-input" class="notes-textarea" rows="10">' + esc(ideesList().join('\n')) + '</textarea><button class="planb-btn centered" data-action="idees-save">Enregistrer</button><button data-action="close-overlay" class="planb-close">Fermer</button></div>');
+      });
+      return true;
+    }
+    if (action === 'idees-save') {
+      const v = (document.getElementById('idees-input') || {}).value || '';
+      const l = v.split('\n').map(function (x) { return x.trim().slice(0, 60); }).filter(Boolean).slice(0, 30);
+      settings.idees = l.length ? l : null; saveSettings(['idees']);
+      closeOverlay(); if (settingsView) openSettingsNew();
+      return true;
+    }
+    if (action === 'reward-skip') {
+      const rd = getRewardDay(); if (rd) { rd.remaining = 0; setRewardState(0, rd); }
+      closeOverlay(); renderHome(); return true;
+    }
+    return false;
+  }
+  function afterVacChange() {
+    renderAllDayPanels(); setActiveTab(activeTab || todayKey());
+    if (currentScreen === 'routines') renderHome();
+    if (settingsView) openSettingsNew();
+  }
+
   function bellSvg(on) {
     return '<svg viewBox="0 0 24 24" fill="' + (on ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M12 3a5 5 0 0 0-5 5v3.2c0 .6-.24 1.18-.66 1.6L5 14.2c-.5.5-.15 1.35.55 1.35h13c.7 0 1.05-.85.55-1.35l-1.34-1.4a2.27 2.27 0 0 1-.66-1.6V8a5 5 0 0 0-5-5z"/>' +
@@ -4492,8 +4706,9 @@
   function mkChoiceRow(time, items) { const r = mkRow(time, items, false); r.choice = true; return r; }
   function parseTime(t) { const p = String(t).split(':'); return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0); }
   const DAY_KEYS = { 0: 'dim', 1: 'lun', 2: 'mar', 3: 'mer', 4: 'jeu', 5: 'ven', 6: 'sam' };
-  const ALL_DAYS = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'];
-  function todayKey() { return DAY_KEYS[new Date().getDay()]; }
+  const ALL_DAYS = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim', 'vac'];
+  /* Jour de vacances (du lundi au vendredi pendant les vacances scolaires, ou forcé par un parent) : planning « Vacances » */
+  function todayKey() { return isVacationToday() ? 'vac' : DAY_KEYS[new Date().getDay()]; }
   function isWeekendKey(k) { return k === 'sam' || k === 'dim'; }
   function isBedtimeRow(row) { return !!row && !row.choice && row.items && row.items.length === 1 && row.items[0].category === 'dodo'; }
   function rowLabel(row) { return row ? row.items.map(function (i) { return i.label; }).join(' / ') : ''; }
@@ -4540,6 +4755,7 @@
     const s = {};
     ['lun', 'mar', 'mer', 'jeu'].forEach(function (d) { s[d] = { morning: morning(), afternoon: evening() }; });
     s.ven = { morningA: morning(), morningB: morning(), afternoon: evening() };
+    s.vac = defaultVacDay();
     return s;
   }
 
@@ -4573,20 +4789,25 @@
           if (r.info === true || r.info === false) row.info = r.info;
           { const e = str(r.end, 5); if (/^([01]?\d|2[0-3]):[0-5]\d$/.test(e)) row.end = e; }
           { const m = parseInt(r.minuteur, 10); if (m >= 1 && m <= 60) { row.minuteur = m; if (r.minuteurSignal === true) row.minuteurSignal = true; } }
+          if (r.jeux === true || r.jeux === false) row.jeux = r.jeux;
+          if (r.idees === true) row.idees = true;
+          if (r.endAlert === false) row.endAlert = false;
           return row;
         });
       });
     });
+    /* Pas encore de planning de vacances : la journée proposée (modifiable dans l'onglet « Vacances ») */
+    if (!out.vac) out.vac = defaultVacDay();
     return out;
   }
-  function scheduleRowCount(s) { let n = 0; Object.keys(s || {}).forEach(function (d) { Object.keys(s[d] || {}).forEach(function (sec) { n += (s[d][sec] || []).length; }); }); return n; }
+  function scheduleRowCount(s) { let n = 0; Object.keys(s || {}).forEach(function (d) { if (d === 'vac') return; Object.keys(s[d] || {}).forEach(function (sec) { n += (s[d][sec] || []).length; }); }); return n; }
   function getRows(day, section) { if (!SCHEDULE[day]) SCHEDULE[day] = {}; if (!SCHEDULE[day][section]) SCHEDULE[day][section] = []; return SCHEDULE[day][section]; }
   function findRow(day, section, rowId) { return getRows(day, section).find(function (r) { return r.id === rowId; }); }
   function getTodaysRows() {
     const day = todayKey();
     if (!day || !SCHEDULE[day]) return [];
-    if (day === 'ven') { const m = currentWeekVariant() === 'a' ? (SCHEDULE.ven.morningA || []) : (SCHEDULE.ven.morningB || []); return m.concat(SCHEDULE.ven.afternoon || []); }
-    return (SCHEDULE[day].morning || []).concat(SCHEDULE[day].afternoon || []);
+    if (day === 'ven') { const m = currentWeekVariant() === 'a' ? (SCHEDULE.ven.morningA || []) : (SCHEDULE.ven.morningB || []); return m.concat(withFilm(SCHEDULE.ven.afternoon || [])); }
+    return (SCHEDULE[day].morning || []).concat(withFilm(SCHEDULE[day].afternoon || []));
   }
 
   /* ---- États locaux du jour (par appareil) ---- */
@@ -4625,7 +4846,7 @@
     const keep = function (r) { return !(overrides[r.id] && overrides[r.id].type === 'cancelled'); };
     if (!day || !SCHEDULE[day]) return { morning: [], afternoon: [] };
     const morning = day === 'ven' ? (currentWeekVariant() === 'a' ? (SCHEDULE.ven.morningA || []) : (SCHEDULE.ven.morningB || [])) : (SCHEDULE[day].morning || []);
-    return { morning: morning.filter(keep), afternoon: (SCHEDULE[day].afternoon || []).filter(keep) };
+    return { morning: morning.filter(keep), afternoon: withFilm(SCHEDULE[day].afternoon || []).filter(keep) };
   }
   /* Accueil : les horaires sont indicatifs. L'étape affichée est la première étape NON VALIDÉE de la partie de journée en cours
      (matin, puis après-midi/soir à partir de l'heure de la première étape de l'après-midi). On ne passe jamais à l'étape suivante
@@ -4634,7 +4855,9 @@
   function getHomeDisplayRows() {
     const secs = getSectionRows(); const checks = getChecks();
     const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
-    const aStart = secs.afternoon.length ? parseTime(secs.afternoon[0].time) : Infinity;
+    /* L'après-midi commence à la première étape qui a une heure (une étape « à ton rythme » n'en a pas) */
+    const aTimed = secs.afternoon.find(function (r) { return r.time; });
+    const aStart = aTimed ? parseTime(aTimed.time) : Infinity;
     const mStart = secs.morning.length ? parseTime(secs.morning[0].time) : aStart;
     const firstAfternoon = secs.afternoon[0] || null;
     let rows, section;
@@ -4645,13 +4868,16 @@
     const idx = rows.findIndex(function (r) { return !checks[r.id] && !isInfoRow(r); });
     if (idx === -1) { return { current: null, next: section === 'morning' ? firstAfternoon : null, sectionDone: true, section: section }; }
     /* Matin passé depuis plus d'une heure : une étape du matin non cochée n'est plus affichée comme « maintenant » */
-    if (section === 'morning' && nowMin > parseTime(rows[rows.length - 1].end || rows[rows.length - 1].time) + SECTION_GRACE_MIN) {
+    const lastTimed = rows.slice().reverse().find(function (r) { return r.time; });
+    if (section === 'morning' && lastTimed && nowMin > parseTime(lastTimed.end || lastTimed.time) + SECTION_GRACE_MIN) {
       return { current: null, next: firstAfternoon, sectionPast: true, section: section };
     }
     /* Créneau : si l'étape d'avant a une heure de fin et que la suivante commence plus tard, c'est du temps libre
        jusque-là (sans heure de fin, rien ne change : l'étape suivante s'affiche dès que la précédente est faite) */
     const prevRow = idx > 0 ? rows[idx - 1] : null;
     if (prevRow && prevRow.end && parseTime(rows[idx].time) > nowMin) return { current: null, next: rows[idx], freeTime: true, section: section };
+    /* Une étape avec créneau (début → fin, ex. la télé de 10:00 à 11:00) n'arrive pas avant son heure : temps libre jusque-là */
+    if (rows[idx].end && rows[idx].time && parseTime(rows[idx].time) > nowMin) return { current: null, next: rows[idx], freeTime: true, section: section };
     const after = rows.slice(idx + 1).find(function (r) { return !checks[r.id]; });
     return { current: rows[idx], next: after || (section === 'morning' ? firstAfternoon : null), section: section };
   }
@@ -4801,12 +5027,11 @@
   function saveGameProgress(p) { lwwSave('game-progress', 'shared/gameProgress.json', p); }
   /* ================== RÉCOMPENSE DU SOIR ==================
      - Débloquée quand toutes les étapes du soir AVANT le coucher sont validées.
-     - 2 parties gagnées chaque soir + jusqu'à 2 parties gardées en réserve (4 maximum par soir).
+     - 2 parties chaque soir, sans réserve (18 décembre) : les parties non jouées ne sont pas reportées.
      - L'enfant choisit son jeu AVANT CHAQUE PARTIE (il peut changer de jeu).
-     - Rien n'est jamais perdu : parties non jouées à l'heure du coucher = gardées pour le lendemain soir ;
-       fenêtre fermée par erreur = bouton « 🎮 Mes mini-jeux » sur l'accueil.
+     - Fenêtre fermée par erreur = bouton « 🎮 Mes mini-jeux » sur l'accueil, jusqu'à l'heure du coucher.
      - Tout est enregistré dans la base (rewards/) : visible sur tous les appareils. */
-  const GAMES_PER_EVENING = 2, GAMES_MAX_PER_EVENING = 4;
+  const GAMES_PER_EVENING = 2;
   function getRewardBank() { const n = parseInt(localStorage.getItem(lsKey('reward-bank')) || '0', 10); return isNaN(n) ? 0 : Math.max(0, n); }
   function setRewardBank(n) { n = Math.max(0, n); localStorage.setItem(lsKey('reward-bank'), String(n)); fbPut('rewards/bank.json', n); }
   function getRewardDay() {
@@ -4840,26 +5065,25 @@
       const rd = getRewardDay(); if (rd) setRewardDay(rd);
       return;
     }
-    let bank = parseInt(r.bank, 10) || 0;
     const days = r.days || {};
-    /* Parties d'un soir précédent pas jouées → ajoutées à la réserve */
+    /* Plus de réserve : les parties d'un soir précédent pas jouées ne sont pas reportées (et l'ancienne réserve est vidée) */
     const patch = {};
     Object.keys(days).forEach(function (d) {
-      if (d < today && days[d] && days[d].remaining > 0) {
-        bank += days[d].remaining;
-        patch['days/' + d + '/remaining'] = 0; patch['days/' + d + '/kept'] = (days[d].kept || 0) + days[d].remaining;
-        days[d].remaining = 0;
-      }
+      if (d < today && days[d] && days[d].remaining > 0) { patch['days/' + d + '/remaining'] = 0; days[d].remaining = 0; }
     });
-    localStorage.setItem(lsKey('reward-bank'), String(bank));
-    if (bank !== (parseInt(r.bank, 10) || 0)) { patch.bank = bank; fbPatch('rewards.json', patch); }
+    localStorage.setItem(lsKey('reward-bank'), '0');
+    if ((parseInt(r.bank, 10) || 0) !== 0) patch.bank = 0;
+    if (Object.keys(patch).length) fbPatch('rewards.json', patch);
     if (days[today]) localStorage.setItem(lsKey('reward-day'), JSON.stringify(Object.assign({ date: today }, days[today])));
     else if (!getRewardDay()) localStorage.removeItem(lsKey('reward-day'));
   }
   function getEveningBedtimeRow() { const secs = getSectionRows(); return secs.afternoon.find(isBedtimeRow) || null; }
   function eveningRewardReady() {
     const secs = getSectionRows(); if (!getEveningBedtimeRow()) return false;
-    const rows = secs.afternoon.filter(function (r) { return !isBedtimeRow(r) && !isInfoRow(r); });
+    /* Les étapes qui comptent (cochées par le parent, ou par défaut devoirs, douche + pyjama, dents) ; si aucune ne compte,
+       l'ancienne règle : toutes les étapes du soir avant le coucher */
+    const counted = secs.morning.filter(function (r) { return rowCountsForGames(r, false); }).concat(secs.afternoon.filter(function (r) { return rowCountsForGames(r, true); }));
+    const rows = counted.length ? counted : secs.afternoon.filter(function (r) { return !isBedtimeRow(r) && !isInfoRow(r); });
     if (!rows.length) return false;
     const checks = getChecks();
     return rows.every(function (r) { return checks[r.id]; });
@@ -4869,46 +5093,24 @@
     unlockEveningReward(getEveningBedtimeRow());
     return true;
   }
-  function nextEveningTotal(bank) { return GAMES_PER_EVENING + Math.min(bank, GAMES_MAX_PER_EVENING - GAMES_PER_EVENING); }
   function partiesTxt(n) { return n + ' partie' + (n > 1 ? 's' : ''); }
   function unlockEveningReward(bedtimeRow) {
     if (getRewardClaimedToday()) { renderHome(); return; }
-    const bank = getRewardBank();
-    const fromBank = Math.min(bank, GAMES_MAX_PER_EVENING - GAMES_PER_EVENING);
-    const total = GAMES_PER_EVENING + fromBank;
     const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
     fireConfetti();
     if (bedtimeRow && parseTime(bedtimeRow.time) - nowMin < 10) {
-      /* Bientôt l'heure du coucher : par défaut, tout est gardé pour demain (même si la fenêtre est fermée) */
-      setRewardState(bank + GAMES_PER_EVENING, { total: total, remaining: 0, kept: total });
+      /* Bientôt l'heure du coucher : le temps d'une seule partie */
+      setRewardState(0, { total: 1, remaining: 1, kept: 0 });
       let html = '<div class="planb-card" style="text-align:center;"><p class="planb-title">🎮 Routine du soir terminée, bravo !</p>';
-      html += '<p class="subtitle-soft">Tu as ' + partiesTxt(total) + '. C\'est bientôt l\'heure du coucher, alors tu choisis :</p>';
-      html += '<button class="planb-btn centered" data-action="reward-one-now">🎮 Je joue 1 partie maintenant' + (total > 1 ? '<span>et je garde ' + partiesTxt(total - 1) + ' pour demain soir</span>' : '') + '</button>';
-      html += '<button class="planb-btn centered" data-action="reward-keep">🌙 Je garde mes ' + partiesTxt(total) + ' pour demain soir</button>';
+      html += '<p class="subtitle-soft">C\'est bientôt l\'heure du coucher : tu as le temps pour 1 partie.</p>';
+      html += '<button class="planb-btn centered" data-action="reward-one-now">🎮 Je joue ma partie</button>';
+      html += '<button class="planb-btn centered" data-action="reward-skip">🌙 Pas ce soir</button>';
       html += '</div>';
       openOverlay(html, { final: true });
       return;
     }
-    setRewardState(bank - fromBank, { total: total, remaining: total, kept: 0 });
+    setRewardState(0, { total: GAMES_PER_EVENING, remaining: GAMES_PER_EVENING, kept: 0 });
     openRewardPicker(true);
-  }
-  /* Choix du jeu, avant CHAQUE partie */
-  function openRewardPickerLegacy(first) {
-    const rd = getRewardDay(); const n = rd ? (rd.remaining || 0) : 0;
-    if (!n) { closeOverlay(); renderHome(); return; }
-    let html = '<div class="planb-card" style="text-align:center;">';
-    if (first) {
-      html += '<p class="planb-title">🎮 Mini-jeux débloqués !</p><p class="subtitle-soft">Ta routine du soir est presque finie. Tu as ' + partiesTxt(n) + ' avant d\'aller te coucher !</p>';
-    } else {
-      html += '<p class="planb-title">🎮 Il te reste ' + partiesTxt(n) + '</p>';
-    }
-    html += '<p class="dash-sub" style="margin-bottom:10px;">' + (n > 1 ? 'Tu peux changer de jeu à chaque partie. ' : '') + 'À quoi tu joues ?</p>';
-    html += '<div class="cat-grid" style="margin-bottom:8px;">';
-    GAMES_CATALOG.forEach(function (g) { html += '<button class="cat-btn" data-action="choose-game" data-game="' + g.id + '" style="background:var(--bg); min-height:80px;">' + g.icon + '<span style="color:var(--ink);">' + g.label + '</span></button>'; });
-    html += '</div>';
-    html += '<button class="planb-btn centered" data-action="reward-save-rest" style="font-size:0.85rem; margin-top:6px;">🌙 Je les garde pour demain soir</button>';
-    html += '</div>';
-    openOverlay(html, { final: true });
   }
   function startGameSession(gameId) {
     const progress = getGameProgress();
@@ -4938,15 +5140,14 @@
     rd.remaining = Math.max(0, (rd.remaining || 0) - 1); setRewardDay(rd);
     return rd.remaining;
   }
-  /* À l'heure du coucher, les parties non jouées sont gardées pour le lendemain soir */
+  /* À l'heure du coucher, les parties non jouées s'arrêtent là (plus de réserve) */
   function checkRewardBedtime() {
     if (rewardSession) return;
     const rd = getRewardDay(); const bed = getEveningBedtimeRow();
     if (!rd || !(rd.remaining > 0) || !bed) return;
     const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
     if (nowMin >= parseTime(bed.time)) {
-      const bankNow = getRewardBank() + rd.remaining;
-      rd.kept = (rd.kept || 0) + rd.remaining; rd.remaining = 0; setRewardState(bankNow, rd);
+      rd.remaining = 0; setRewardState(0, rd);
       if (currentScreen === 'routines') renderHome();
     }
   }
@@ -6016,10 +6217,13 @@
   /* ---- Rendu Planning ---- */
   function renderRowEditForm(day, section, row) {
     let html = '<div class="edit-row-form" data-row-id="' + row.id + '">';
-    html += '<label class="edit-label">Heure</label><input type="text" id="edit-time-' + row.id + '" class="edit-input" value="' + esc(row.time) + '" placeholder="ex. 18:30">';
+    html += '<label class="edit-label">Heure</label><input type="text" id="edit-time-' + row.id + '" class="edit-input" value="' + esc(row.time) + '" placeholder="ex. 18:30 (vide = à ton rythme)">';
     html += '<label class="edit-label">Fin <span class="edit-opt">(facultatif)</span></label><input type="text" id="edit-end-' + row.id + '" class="edit-input" value="' + esc(row.end || '') + '" placeholder="ex. 19:15 (ou vide)">';
     html += '<label class="edit-label">Minuteur <span class="edit-opt">(facultatif, en minutes)</span></label><input type="text" inputmode="numeric" id="edit-timer-' + row.id + '" class="edit-input" value="' + (row.minuteur || '') + '" placeholder="ex. 2 (ou vide)">';
     html += '<label class="edit-checkbox-row"><input type="checkbox" id="edit-timersig-' + row.id + '"' + (row.minuteurSignal ? ' checked' : '') + '> 🔔 Petit son toutes les 30 secondes (pour changer de côté, au brossage des dents)</label>';
+    html += '<label class="edit-checkbox-row"><input type="checkbox" id="edit-endalert-' + row.id + '"' + (row.endAlert === false ? '' : ' checked') + '> ⏰ À l\'heure de fin, l\'alerte « C\'est l\'heure d\'arrêter »</label>';
+    html += '<label class="edit-checkbox-row"><input type="checkbox" id="edit-idees-' + row.id + '"' + (row.idees ? ' checked' : '') + '> 💡 À la fin, proposer 3 idées de jeux au hasard</label>';
+    { const cg = rowCountsForGames(row, section === 'afternoon'); html += '<label class="edit-checkbox-row"><input type="checkbox" id="edit-jeux-' + row.id + '" data-init="' + (cg ? '1' : '0') + '"' + (cg ? ' checked' : '') + '> 🎮 Compte pour débloquer les mini-jeux</label>'; }
     html += '<label class="edit-checkbox-row"><input type="checkbox" id="edit-choice-' + row.id + '"' + (row.choice ? ' checked' : '') + '> 🎲 Étape à choix libre</label>';
     html += '<label class="edit-checkbox-row"><input type="checkbox" id="edit-info-' + row.id + '"' + (isInfoRow(row) ? ' checked' : '') + '> 📍 Simple repère (une heure à connaître, sans case à cocher)</label>';
     draftItems.forEach(function (itm, idx) {
@@ -6072,6 +6276,8 @@
     else if (ov && ov.type === 'replaced') ovTag = '<span class="row-tag replaced">🔁 Remplacé : ' + esc(ov.icon) + ' ' + esc(ov.label) + '</span>';
     if (info) ovTag += '<span class="info-tag">📍 Repère : pas besoin de cocher</span>';
     else if (row.minuteur) ovTag += '<span class="info-tag">⏱️ Minuteur ' + row.minuteur + ' min' + (row.minuteurSignal ? ' · petit son toutes les 30 s' : '') + '</span>';
+    if (!info && rowCountsForGames(row, section === 'afternoon')) ovTag += '<span class="info-tag">🎮 Compte pour les mini-jeux</span>';
+    if (!info && row.idees) ovTag += '<span class="info-tag">💡 Idées de jeux à la fin</span>';
     let html = '';
     if (isBedtime) {
       const itx = row.items[0];
@@ -6081,7 +6287,7 @@
       if (row.choice) { contentHtml = '<div class="choice-pill-group"><span class="choice-tag">🎲 Au choix</span>' + row.items.map(function (itm) { return '<span class="pill cat-' + itm.category + '"><span class="icon">' + esc(itm.icon) + '</span>' + esc(itm.label) + '</span>'; }).join('') + '</div>'; }
       else if (row.items.length === 1) { contentHtml = '<div class="pill cat-' + row.items[0].category + '"><span class="icon">' + esc(row.items[0].icon) + '</span>' + esc(row.items[0].label) + '</div>'; }
       else { contentHtml = '<div class="pill-group">' + row.items.map(function (itm) { return '<span class="pill cat-' + itm.category + '"><span class="icon">' + esc(itm.icon) + '</span>' + esc(itm.label) + '</span>'; }).join('') + '</div>'; }
-      html += '<div class="' + rowClass + '" data-row-id="' + row.id + '"><div class="time">' + esc(row.time) + (row.end ? '<span class="time-end">→ ' + esc(row.end) + '</span>' : '') + '</div><div class="row-main">' + contentHtml + ovTag + '</div>' + checkBtn + moreBtn + '</div>';
+      html += '<div class="' + rowClass + '" data-row-id="' + row.id + '"><div class="time">' + (row.time ? esc(row.time) : '<span class="time-free">à ton rythme</span>') + (row.end ? '<span class="time-end">→ ' + esc(row.end) + '</span>' : '') + '</div><div class="row-main">' + contentHtml + ovTag + '</div>' + checkBtn + moreBtn + '</div>';
     }
     if (openToolsRowId === row.id) { html += renderTools(day, section, row); }
     if (openNotes[row.id]) { html += '<div class="step-note-wrap"><textarea class="step-note-textarea" data-day="' + day + '" data-section="' + section + '" data-row="' + row.id + '" placeholder="Une précision pour cette étape…">' + esc(row.note || '') + '</textarea></div>'; }
@@ -6103,7 +6309,7 @@
       html += '<div class="daysplit"></div>' + renderSection('ven', 'afternoon');
     } else if (isWeekendKey(day) && !parentMode && !getRows(day, 'morning').length && !getRows(day, 'afternoon').length) {
       html += '<p class="home-empty">🎉 Journée libre, pas de routine prévue.</p>';
-    } else { html += renderSection(day, 'morning') + '<div class="daysplit"></div>' + renderSection(day, 'afternoon'); }
+    } else { if (day === 'vac') html += vacPanelHintHtml(); html += renderSection(day, 'morning') + '<div class="daysplit"></div>' + renderSection(day, 'afternoon'); }
     panel.innerHTML = html;
     if (day === 'ven') { showFridayMorning(fridayVariant); }
     applyHighlight();
@@ -6856,6 +7062,7 @@
 
     if (handleMirrorAction(action, btn)) return;   /* vue parent, fenêtre des fiertés */
     if (handleSettingsTree(action, btn)) return;   /* réglages en arborescence */
+    if (handleVacAction(action, btn)) return;   /* vacances, soir de film, idées après la télé */
     if (handleDevoirsAction(action, btn)) return;   /* devoirs refusés, guidance */
     if (handleTourAction(action, btn)) return;   /* présentation de l'appli */
     if (handleBetaAction(action, btn)) return;   /* inscription, compte, image de l'accueil */
@@ -6874,17 +7081,9 @@
     }
     else if (action === 'reward-one-now') {
       const rd = getRewardDay(); if (!rd) return;
-      rd.remaining = 1; rd.kept = Math.max(0, (rd.total || 1) - 1);
-      setRewardState(getRewardBank() - 1, rd);
+      rd.remaining = 1;
+      setRewardState(0, rd);
       openRewardPicker(false);
-    }
-    else if (action === 'reward-keep') {
-      openOverlay('<div class="planb-card" style="text-align:center;"><p class="planb-title">🌙 C\'est gardé !</p><p class="chasseur-message">Demain soir, tu auras ' + partiesTxt(nextEveningTotal(getRewardBank())) + '. Bonne nuit !</p><button data-action="close-and-home" class="planb-close">OK</button></div>', { final: true });
-    }
-    else if (action === 'reward-save-rest') {
-      const rd = getRewardDay(); const n = rd ? (rd.remaining || 0) : 0;
-      if (n > 0) { const bankNow = getRewardBank() + n; rd.kept = (rd.kept || 0) + n; rd.remaining = 0; setRewardState(bankNow, rd); }
-      openOverlay('<div class="planb-card" style="text-align:center;"><p class="planb-title">🌙 C\'est gardé !</p><p class="chasseur-message">Demain soir, tu auras ' + partiesTxt(nextEveningTotal(getRewardBank())) + '.</p><button data-action="close-and-home" class="planb-close">OK</button></div>', { final: true });
     }
     else if (action === 'open-reward-picker') { openRewardPicker(false); }
     else if (action === 'open-gallery') { openGallery(); }
@@ -6909,7 +7108,7 @@
     }
     else if (action === 'cancel-row') {
       const rows = getRows(day, section); const idx = rows.findIndex(function (r) { return r.id === rowId; });
-      if (idx > -1 && rows[idx].time === '') { rows.splice(idx, 1); }
+      if (idx > -1 && rows[idx]._new) { rows.splice(idx, 1); }
       editing = { day: null, section: null, rowId: null }; draftItems = null; renderDayPanel(day);
     }
     else if (action === 'save-row') {
@@ -6918,7 +7117,8 @@
       const vals = { time: timeInput ? timeInput.value.trim() : local.time, choice: choiceInput ? choiceInput.checked : false };
       /* Heure : « 18:30 » attendu ; « 18h30 » et « 18h » sont acceptés et remis en forme */
       let tm = String(vals.time || '').replace(/\s/g, '').replace(/[hH]/, ':'); if (/:$/.test(tm)) tm += '00';
-      if (!/^([01]?\d|2[0-3]):[0-5]\d$/.test(tm)) { alert('L\'heure est à écrire comme 18:30 (ou 18h30).'); return; }
+      /* Heure vide : étape « à ton rythme » (pas d'heure, pas d'alerte) */
+      if (tm && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(tm)) { alert('L\'heure est à écrire comme 18:30 (ou 18h30), ou à laisser vide pour une étape « à ton rythme ».'); return; }
       vals.time = tm;
       /* Heure de fin : facultative ; même écriture que l'heure ; forcément après l'heure de début */
       const endInput = document.getElementById('edit-end-' + rowId);
@@ -6926,6 +7126,7 @@
       if (/:$/.test(en)) en += '00';
       if (en && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(en)) { alert('L\'heure de fin est à écrire comme 19:15 (ou 19h15), ou à laisser vide.'); return; }
       if (en && parseTime(en) <= parseTime(tm)) { alert('L\'heure de fin doit être après l\'heure de début (' + tm + ').'); return; }
+      if (en && !tm) { alert('Pour une heure de fin, il faut aussi une heure de début.'); return; }
       vals.end = en;
       /* Minuteur : facultatif, de 1 à 60 minutes ; petit son toutes les 30 secondes au choix */
       const tmrInput = document.getElementById('edit-timer-' + rowId);
@@ -6934,6 +7135,10 @@
       if (tmrRaw && !(/^\d+$/.test(tmrRaw) && tmr >= 1 && tmr <= 60)) { alert('Le minuteur est un nombre de minutes, de 1 à 60, ou à laisser vide.'); return; }
       vals.minuteur = tmr;
       const sigInput = document.getElementById('edit-timersig-' + rowId); vals.minuteurSignal = !!(tmr && (sigInput ? sigInput.checked : local.minuteurSignal));
+      { const ea = document.getElementById('edit-endalert-' + rowId); vals.endAlert = ea ? ea.checked : local.endAlert !== false; }
+      { const ii = document.getElementById('edit-idees-' + rowId); vals.idees = ii ? ii.checked : !!local.idees; }
+      /* Mini-jeux : on ne fixe le choix que si le parent a touché la case ; sinon la règle par défaut suit le nom de l'étape */
+      { const jj = document.getElementById('edit-jeux-' + rowId); vals.jeux = (jj && jj.checked !== (jj.dataset.init === '1')) ? jj.checked : local.jeux; }
       const infoInput = document.getElementById('edit-info-' + rowId); vals.info = infoInput ? infoInput.checked : !!local.info;
       vals.items = draftItems.map(function (x, idx) {
         const catEl = document.getElementById('item-cat-' + rowId + '-' + idx); const iconEl = document.getElementById('item-icon-' + rowId + '-' + idx); const labelEl = document.getElementById('item-label-' + rowId + '-' + idx);
@@ -6948,6 +7153,10 @@
         if (vals.end) row.end = vals.end; else delete row.end;
         if (vals.minuteur) row.minuteur = vals.minuteur; else delete row.minuteur;
         if (vals.minuteurSignal) row.minuteurSignal = true; else delete row.minuteurSignal;
+        if (vals.endAlert === false) row.endAlert = false; else delete row.endAlert;
+        if (vals.idees) row.idees = true; else delete row.idees;
+        if (vals.jeux === true || vals.jeux === false) row.jeux = vals.jeux; else delete row.jeux;
+        delete row._new;
         saveSchedule(); renderAllDayPanels();
       });
     }
@@ -6972,7 +7181,7 @@
     else if (action === 'add-row') {
       editSchedule(function () {
       _rid++;
-      const newRow = { id: 'row' + _rid + '-' + Date.now().toString(36), time: '', items: [{ category: 'loisirs', icon: '✨', label: '' }], choice: false, alert: false, note: '' };
+      const newRow = { id: 'row' + _rid + '-' + Date.now().toString(36), time: '', items: [{ category: 'loisirs', icon: '✨', label: '' }], choice: false, alert: false, note: '', _new: true };
       getRows(day, section).push(newRow);
       editing = { day: day, section: section, rowId: newRow.id }; draftItems = newRow.items.map(function (x) { return Object.assign({}, x); });
       openToolsRowId = null; renderAllDayPanels();
@@ -7367,12 +7576,12 @@
       fireConfetti(); playVoix('bravo');
       const doneText = res.section === 'morning' ? 'Routine du matin terminée !' : 'Routine du soir terminée !';
       nowCard.innerHTML = '<div class="now-card bravo-pop">' + persoHtml('bravo', 'perso-bravo') + '<span class="bravo-emoji">🎉</span><p class="now-text" style="text-align:center;">' + esc(pick(BRAVO_MESSAGES)) + '<br>' + doneText + '</p></div>';
-      setTimeout(function () { if (!maybeUnlockReward()) renderHome(); }, 1400);
+      setTimeout(function () { if (!maybeUnlockReward()) { renderHome(); maybeOpenIdees(rowId); } }, 1400);
     } else {
       /* Interface 5-9 ans : un petit bravo et des confettis à chaque étape */
       if (isJunior()) fireConfetti();
       nowCard.innerHTML = '<div class="now-card bravo-pop"><p class="now-text" style="text-align:center;">' + (isJunior() ? '⭐ ' + esc(pick(BRAVO_MESSAGES)) : '✓ C\'est noté') + '</p></div>';
-      setTimeout(function () { if (!maybeUnlockReward()) renderHome(); }, 700);
+      setTimeout(function () { if (!maybeUnlockReward()) { renderHome(); maybeOpenIdees(rowId); } }, 700);
     }
   }
   function homeTopMessageHtml() {
@@ -7433,7 +7642,7 @@
         ? '<div class="home-empty">☀️ Routine du matin terminée, bravo !<br>La suite, ce sera plus tard dans la journée.</div>'
         : '<div class="home-empty">🌙 Routine du soir terminée.<br>Bonne nuit, à demain !</div>';
     }
-    else if (!current && res.freeTime) { nowCard.innerHTML = '<div class="home-empty">🌿 Temps libre<br>Profite, la suite arrive plus tard.</div>'; }
+    else if (!current && res.freeTime) { nowCard.innerHTML = freeTimeHtml(); }
     else if (!current && res.sectionPast) { nowCard.innerHTML = '<div class="home-empty">☀️ La routine du matin est passée.<br>La suite, ce sera plus tard dans la journée.</div>'; }
     else if (!current) { nowCard.innerHTML = '<div class="home-empty">🌅 La journée n\'a pas encore commencé.<br>Profite du calme !</div>'; }
     else if (current.choice) {
@@ -7464,6 +7673,7 @@
       }
       /* Minuteur de l'étape, réglé par le parent ; c'est l'enfant qui le lance */
       timerHtml += stepTimerHtml(current, ov, timer);
+      timerHtml += filmNoteHtml(current); filmAnnounce(current);
       /* Devoirs découpés en petites étapes */
       let devoirsHtml = '';
       const isDevoirs = !(ov && ov.type === 'replaced') && current.items[0] && current.items[0].category === 'devoirs';
@@ -7484,7 +7694,7 @@
       else if (novr && novr.type === 'replaced') { nlabel = novr.icon + ' ' + novr.label + ' (changé)'; }
       else { nlabel = next.items.map(function (itm) { return itm.icon + ' ' + itm.label; }).join(' → '); }
       /* Quand une étape est en cours, la suivante est déjà nommée dans sa carte : pas de deuxième encadré */
-      if (current) nextCard.innerHTML = ''; else nextCard.innerHTML = '<div class="next-card"><div><span class="next-label">' + (res.sectionDone || res.sectionPast || res.notStarted ? 'Plus tard' : 'Ensuite') + ' · vers ' + esc(next.time) + '</span><span class="next-text">' + esc(nlabel) + '</span></div>' + nextDelayChip(next) + '</div>';
+      if (current) nextCard.innerHTML = ''; else nextCard.innerHTML = '<div class="next-card"><div><span class="next-label">' + (res.sectionDone || res.sectionPast || res.notStarted ? 'Plus tard' : 'Ensuite') + ' · ' + whenTxt(next) + '</span><span class="next-text">' + esc(nlabel) + '</span></div>' + nextDelayChip(next) + '</div>';
     } else if (current) { nextCard.innerHTML = ''; }
     else { nextCard.innerHTML = ''; }
   }
@@ -7563,6 +7773,8 @@
     if (fired.date !== todayKeyStr || !Array.isArray(fired.ids)) { fired = { date: todayKeyStr, ids: [] }; }
     const checks = getChecks(); const overrides = getRowOverrides();
     rows.forEach(function (row, i) {
+      if (!row.time) return;   /* étape « à ton rythme » : pas d'heure, pas d'alerte */
+      if (isBedtimeRow(row) && filmTonight()) return;   /* soir de film : pas d'alerte du coucher */
       const t = parseTime(row.time);
       const cancelled = overrides[row.id] && overrides[row.id].type === 'cancelled';
       /* Pré-alerte avant CHAQUE étape (sauf étape déjà validée ou annulée, ou pré-alerte coupée pour cette étape).
@@ -7613,7 +7825,7 @@
   /* ---- Mise à jour automatique : une appli laissée ouverte des jours finit quand même par prendre la nouvelle version.
      Au retour sur l'appli (au plus toutes les 30 minutes), on regarde si le site contient une version plus récente ;
      si oui, on recharge quand rien n'est en cours (ni fenêtre, ni jeu, ni saisie). ---- */
-  const APP_VERSION = '2026-12-07-minuteur';
+  const APP_VERSION = '2026-12-18-vacances';
   let swReg = null, lastVersionCheck = Date.now(), updateTarget = null;
   function appIdle() {
     const a = document.activeElement; const typing = !!a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT');
