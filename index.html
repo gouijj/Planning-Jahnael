@@ -672,7 +672,7 @@
   @media (prefers-reduced-motion: reduce) {
     .screen.active, .planb-card, .sky-cloud, .sky-tw { animation: none !important; }
   }
-  @media print { .sky-wrap, .home-cols { display: none !important; } }
+  @media print { .sky-wrap, .home-cols { display: none !important; } html, body { background: #FFFFFF !important; } }
 
   /* ================== PROFILS FAMILLE, ESPACE PARENTS, INTERFACE 5-9 ANS ================== */
   /* ---- Mon Espace en deux parties : gérer mes émotions (haut), exprimer mes émotions (bas) ---- */
@@ -1376,8 +1376,179 @@
   .ag .g-levels { background: var(--bg); } .g-parent .g-levels, .g-parent .g-pick-card { background: var(--bg); }
   @media (prefers-reduced-motion: reduce) { .icp { animation: none; } }
 </style>
+<style media="screen">
+/* ================== V56 : LE VERRE ==================
+   Deux styles, choisis par un parent (Réglages > Profils > Style de l'appli) : Panorama (verre-b, par défaut) et Givre (verre-a).
+   Feuille réservée à l'écran (media="screen") : le planning imprimé reste noir sur blanc.
+   Flou : au plus un cinquième de la hauteur de la surface, sinon le navigateur laisse voir le texte net en dessous (mesuré).
+   Une seule couche floutée par bloc (jamais de flou dans un flou) : c'est le flou qui coûte de la batterie. */
+body.verre { --r-zone: 30px; --r-in: 20px; }
+body.verre .nav-lens { position: absolute; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; background: var(--lens); box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge-in), 0 3px 10px rgba(16, 22, 70, 0.12); transition: transform 0.46s var(--spring), width 0.3s var(--ease-out), background-color 0.3s, opacity 0.2s; pointer-events: none; }
+
+/* Barre du bas : une capsule de verre qui flotte, le contenu passe dessous */
+body.verre .bottom-nav { background: none; border: 0; padding: 0 14px calc(12px + env(safe-area-inset-bottom)); pointer-events: none; }
+body.verre .bottom-nav-inner { position: relative; pointer-events: auto; padding: 5px; gap: 0; border-radius: 999px; background: var(--nav); -webkit-backdrop-filter: blur(12px) saturate(180%); backdrop-filter: blur(12px) saturate(180%); box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge), inset 0 -1px 0 var(--lo), 0 12px 32px rgba(16, 22, 70, 0.2), 0 2px 6px rgba(16, 22, 70, 0.1); }
+body.verre .nav-btn { position: relative; border-radius: 999px; padding: 6px 2px 7px; color: var(--ink); gap: 1px; }
+body.verre .nav-btn .nav-icon { background: none; height: 26px; color: var(--tab-ink); }
+body.verre .nav-btn.active { background: none; color: var(--tab-ink); }
+body.verre .app-content { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+
+/* Boutons posés sur le ciel ou en haut d'une fenêtre : des pastilles de verre rondes */
+body.verre .gear-btn-small, body.verre .back-btn { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--ctl); color: var(--ctl-ink); -webkit-backdrop-filter: blur(8px) saturate(170%); backdrop-filter: blur(8px) saturate(170%); box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge), 0 6px 16px rgba(16, 22, 70, 0.16); }
+body.verre .overlay-back, body.verre .overlay-speak { border-radius: 999px; background: var(--fill); color: var(--ink); box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge-in); }
+body.verre .overlay-back { padding: 8px 16px; font-weight: 600; }
+body.verre .avatar-circle { border: 2px solid rgba(255, 255, 255, 0.85); box-shadow: 0 4px 14px rgba(16, 22, 70, 0.25); }
+
+/* Blocs */
+body.verre .home-zone, body.verre .espace-zone { border: 1px solid var(--zone-edge); border-radius: var(--r-zone); }
+body.verre .now-card.now-card, body.verre .zone-routine .now-card.now-card { --now-bg: transparent; border: 0; box-shadow: none; }
+body.verre .icon-btn { border-radius: 50%; background: var(--fill); color: var(--ink); box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge-in); }
+body.verre .now-chip { border-radius: 999px; }
+body.verre .now-done-btn, body.verre .planb-close, body.verre .planb-btn.btn-primary, body.verre .victoire-btn, body.verre .relax-close-btn { border: 0; border-radius: 999px; background: linear-gradient(180deg, var(--cta1), var(--cta2)); color: var(--cta-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 20px var(--cta-sh); }
+.age-junior body.verre .now-done-btn { background: linear-gradient(180deg, #2C8A5C, #1C7547); color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 20px rgba(28, 117, 71, 0.35); }
+body.verre .soft-btn, body.verre .btn-quiet { border-radius: 999px; background: var(--fill); border: 0; color: var(--ink); box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge-in); }
+body.verre .zone-routine .home-duo-btn, body.verre .home-link-btn, body.verre .reussites-btn.reussites-btn { border: 0; border-radius: 22px; background: var(--fill); box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge-in); }
+body.verre .home-banner .motivation-banner, body.verre .home-banner .mood-indicator { border: 0; border-radius: 23px; background: var(--banner); color: var(--ink); -webkit-backdrop-filter: blur(8px) saturate(170%); backdrop-filter: blur(8px) saturate(170%); box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge), 0 8px 22px rgba(16, 22, 70, 0.14); }
+body.verre .tool-tile { border: 0; border-radius: 22px; box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge-in), 0 6px 16px rgba(16, 22, 70, 0.07); }
+body.verre .thermo-btn { border: 0; border-radius: 20px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 4px 10px rgba(16, 22, 70, 0.08); }
+body.verre .notes-textarea { border: 0; border-radius: 20px; background: var(--fill); box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge-in); }
+
+/* Planning */
+body.verre #screen-planning .day-panel, body.verre .plan-day-head button, body.verre .rv-bloc, body.verre .rv-card, body.verre .legend { border: 0; border-radius: var(--r-zone); }
+body.verre #screen-planning .day-panel { padding: 16px 14px; margin-top: 8px; }
+body.verre .row-main .pill { border-left: 0; border-radius: 20px; box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge-in); }
+body.verre .row-main .pill-group .pill { border-radius: 14px; }
+body.verre .row-check-btn { background: var(--fill); }
+body.verre .row-check-btn.checked { background: var(--loisirs); }
+body.verre .bedtime { border-radius: 22px; }
+
+/* Fenêtres : une feuille de verre décollée des bords, coins concentriques avec l'écran */
+body.verre .overlay { background: var(--scrim); }
+body.verre #action-overlay { padding: 0 8px calc(8px + env(safe-area-inset-bottom)); }
+body.verre #action-overlay .planb-card { border-radius: 38px; background: var(--sheet); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge), 0 24px 60px rgba(8, 12, 44, 0.35); padding-bottom: 22px; }
+body.verre #action-overlay .planb-btn, body.verre #action-overlay .settings-row, body.verre #action-overlay .plan-bloc { background: var(--fill); border-radius: 22px; box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge-in); }
+body.verre #action-overlay .scard { border: 0; background: var(--fill); border-radius: 24px; box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge-in); }
+body.verre #action-overlay .planb-card[data-gpick] { background: rgba(23, 18, 66, 0.86); color: #FFFFFF; }
+
+/* « Moins de transparence » : réglage de l'appareil, activé d'office si le téléphone le demande ou ne sait pas flouter (voir glassOpaque) */
+body.verre.opaque *, body.verre.opaque *::before { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+@media (prefers-reduced-motion: reduce) { body.verre .nav-lens { transition: none; } }
+@media (min-width: 700px) { body.verre #action-overlay { padding: 20px; } }
+body.verre [data-gpick] .overlay-back, body.verre [data-gpick] .overlay-speak { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+body.verre .tl { border-width: 1px; border-radius: 22px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 12px rgba(16, 22, 70, 0.06); } body.verre .th-card { border-width: 1px; border-radius: 22px; }
+/* Trois petits textes de la v55 étaient un peu trop pâles (3,9 à 4,4 pour 4,5 attendus) */
+body.verre .tl-v { opacity: 1; } body.verre:not(.ui-dark) .bedtime .time-inline, body.verre:not(.ui-dark) .bedtime .time { color: #2A3A6A; }
+/* La nuit, les couleurs du planning deviennent des voiles : plus vives que les bruns pleins */
+body.verre.ui-dark { --repas-bg: rgba(255, 190, 84, 0.24); --hygiene-bg: rgba(84, 196, 240, 0.24); --devoirs-bg: rgba(164, 134, 255, 0.28); --loisirs-bg: rgba(88, 216, 148, 0.24); --trajet-bg: rgba(226, 196, 156, 0.2); --dodo-bg: rgba(136, 156, 255, 0.24); }
+/* Un voile très léger derrière la date, quand le ciel est rose : elle manquait de contraste. Il s'arrête avant le soleil et la lune. */
+body.verre.sky-dawn #sky::before, .age-junior body.verre.sky-dusk #sky::before { content: ''; position: absolute; z-index: 1; left: 0; top: 0; width: 76%; height: 112px; background: linear-gradient(90deg, rgba(18, 18, 74, 0.36) 72%, rgba(18, 18, 74, 0)); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+body.verre.sky-pro .home-date, body.verre:not(.sky-day) .home-date { color: #FFFFFF; }
+body.verre #sky { isolation: isolate; } body.verre .notes-textarea::placeholder, body.verre #reflection-text::placeholder { color: var(--ink-soft); opacity: 1; }
+body.verre.ui-dark .row-check-btn { border-color: #86DDAE; }
+body.verre .home-side { border-radius: var(--r-zone); }
+.age-junior body.verre.sky-dawn #sky::before { background: linear-gradient(90deg, rgba(18, 18, 74, 0.5) 72%, rgba(18, 18, 74, 0)); }
+
+/* ===== Givre : verre sur ce qui flotte (barre, boutons, fenêtres), blocs pleins et lisibles ===== */
+body.verre-a { --bg: #EEF1F9; --nav: rgba(255, 255, 255, 0.62); --hi: rgba(255, 255, 255, 0.95); --lo: rgba(255, 255, 255, 0.3); --edge: rgba(255, 255, 255, 0.6); --edge-in: rgba(30, 42, 110, 0.07);
+  --lens: rgba(42, 58, 140, 0.11); --ctl: rgba(255, 255, 255, 0.24); --ctl-ink: #FFFFFF; --fill: #FFFFFF; --banner: rgba(255, 255, 255, 0.82); --sheet: rgba(244, 246, 253, 0.86); --scrim: rgba(18, 24, 66, 0.3);
+  --cta1: #3C50B4; --cta2: #28388A; --cta-ink: #FFFFFF; --cta-sh: rgba(40, 56, 138, 0.3); --ink-soft: #4C5680; }
+body.verre-a.ui-dark { --bg: #0E1230; --nav: rgba(44, 50, 104, 0.62); --hi: rgba(255, 255, 255, 0.2); --lo: rgba(255, 255, 255, 0.05); --edge: rgba(255, 255, 255, 0.13); --edge-in: rgba(255, 255, 255, 0.08);
+  --lens: rgba(255, 255, 255, 0.14); --ctl: rgba(255, 255, 255, 0.14); --fill: rgba(255, 255, 255, 0.09); --banner: rgba(38, 44, 96, 0.78); --sheet: rgba(30, 35, 82, 0.88); --scrim: rgba(4, 6, 24, 0.5);
+  --cta1: #FFD48E; --cta2: #FFBE5E; --cta-ink: #1B1D45; --cta-sh: rgba(255, 190, 94, 0.18); --ink-soft: #C2C8EE; }
+body.verre-a .back-btn { background: #FFFFFF; color: var(--ink); } body.verre-a.ui-dark .back-btn { background: rgba(255, 255, 255, 0.1); }
+body.verre-a .home-zone, body.verre-a .espace-zone { box-shadow: 0 10px 28px rgba(27, 35, 80, 0.07); }
+body.verre-a .zone-routine { background: #E6F5EA; --zone-edge: #BFE2CA; } body.verre-a .zone-revisions { background: #EFE9FC; --zone-edge: #D3C7F4; }
+body.verre-a .zone-gerer { background: #E9F0FE; --zone-edge: #C9D9F8; } body.verre-a .zone-exprimer { background: #FFF5DD; --zone-edge: #F2DCA2; } body.verre-a .zone-ecrire { background: #FCEBF1; --zone-edge: #F2CBDA; }
+body.verre-a.ui-dark .zone-routine { background: #17352A; --zone-edge: #2C5A44; } body.verre-a.ui-dark .zone-revisions { background: #2A255C; --zone-edge: #463D8C; }
+body.verre-a.ui-dark .zone-gerer { background: #1A2752; --zone-edge: #314888; } body.verre-a.ui-dark .zone-exprimer { background: #372F1E; --zone-edge: #67542A; } body.verre-a.ui-dark .zone-ecrire { background: #341F34; --zone-edge: #63395B; }
+body.verre-a #screen-planning .day-panel, body.verre-a .plan-day-head button, body.verre-a .rv-bloc, body.verre-a .rv-card, body.verre-a .legend { background: #FFFFFF; box-shadow: 0 10px 28px rgba(27, 35, 80, 0.07); }
+body.verre-a.ui-dark #screen-planning .day-panel, body.verre-a.ui-dark .plan-day-head button, body.verre-a.ui-dark .rv-bloc, body.verre-a.ui-dark .rv-card, body.verre-a.ui-dark .legend { background: #1C2150; }
+body.verre-a.opaque { --nav: #FFFFFF; --ctl: #4C4A86; --banner: #FFFFFF; --sheet: #F4F6FD; } body.verre-a.opaque.ui-dark { --nav: #232859; --ctl: #2C3468; --banner: #262C60; --sheet: #1E2352; }
+
+/* ===== Panorama : le paysage de l'heure occupe tout l'écran, son reflet passe sous des blocs de verre ===== */
+body.verre-b { --nav: rgba(20, 22, 74, 0.44); --hi: rgba(255, 255, 255, 0.34); --lo: rgba(255, 255, 255, 0.08); --edge: rgba(255, 255, 255, 0.2); --edge-in: rgba(255, 255, 255, 0.13);
+  --lens: rgba(255, 255, 255, 0.2); --ctl: rgba(255, 255, 255, 0.16); --ctl-ink: #FFFFFF; --fill: rgba(255, 255, 255, 0.13); --banner: rgba(22, 22, 74, 0.46); --sheet: rgba(26, 27, 84, 0.72); --scrim: rgba(6, 8, 34, 0.38);
+  --cta1: #FFFFFF; --cta2: #E9EDFF; --cta-ink: #1B2350; --cta-sh: rgba(6, 8, 40, 0.3); --glass: rgba(20, 22, 74, 0.5); --bg: #17184A; --ink-soft: #D9DDFB; --line: rgba(255, 255, 255, 0.18); }
+body.verre-b .app-content { position: relative; z-index: 1; }
+body.verre-b { background: transparent; }
+#fond-b { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+#fond-b .haut { position: absolute; left: 0; right: 0; top: 0; }
+#fond-b .haut #sky { position: absolute; inset: 0; }
+#fond-b .lac { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, var(--l1), var(--l2) 34%, var(--l3) 72%, var(--l4)); overflow: hidden; }
+#fond-b .reflet { position: absolute; left: -3%; right: -3%; top: 0; transform-origin: 50% 0; opacity: 0.8; filter: blur(3px); -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent 100%); mask-image: linear-gradient(0deg, #000 30%, transparent 100%); }
+#fond-b .reflet svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#fond-b .reflet * { animation: none !important; }
+#fond-b .rides { position: absolute; inset: 0; width: 100%; height: 100%; }
+body.verre-b #sky > svg path[style*="--bg"] { display: none; } body.verre-b.sky-pro #sky::after { display: none; }
+body.verre-b .sky-wrap { overflow: visible; }
+body.sky-dusk { --l1: #FFB072; --l2: #C2487B; --l3: #55306F; --l4: #1B1846; } body.sky-dawn { --l1: #FFCBA0; --l2: #C9708F; --l3: #5E4A92; --l4: #262A6E; }
+body.sky-day { --l1: #A9D6F7; --l2: #3D84D0; --l3: #1D56B0; --l4: #123C86; } body.sky-night { --l1: #34509C; --l2: #1D2F72; --l3: #101A4C; --l4: #070B28; }
+body.verre-b .home-zone, body.verre-b .espace-zone, body.verre-b #screen-planning .day-panel, body.verre-b .rv-bloc, body.verre-b .rv-card, body.verre-b .legend, body.verre-b .home-side, body.verre-b .plan-day-head button, body.verre-b #rv-root > .home-empty { background: linear-gradient(180deg, var(--tint, rgba(255, 255, 255, 0.05)), rgba(255, 255, 255, 0) 60%), var(--glass); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); --zone-edge: rgba(255, 255, 255, 0.2); box-shadow: inset 0 1px 0 var(--hi), 0 16px 40px rgba(6, 8, 40, 0.28); }
+body.verre-b .zone-routine { --tint: rgba(110, 230, 160, 0.17); } body.verre-b .zone-revisions { --tint: rgba(178, 150, 255, 0.2); } body.verre-b .zone-gerer { --tint: rgba(120, 175, 255, 0.2); } body.verre-b .zone-exprimer { --tint: rgba(255, 205, 105, 0.2); } body.verre-b .zone-ecrire { --tint: rgba(255, 140, 185, 0.2); }
+body.verre-b .zone-title, body.verre-b .espace-part.espace-part { color: #FFFFFF; }
+body.verre-b .tool-tile.tool-tile { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+body.verre-b .duo-bloque, body.verre-b .duo-planning, body.verre-b .duo-aide { color: #FFFFFF; }
+body.verre-b .bedtime { background: rgba(255, 255, 255, 0.1); }
+body.verre-b #screen-planning > .planning-note, body.verre-b .espace-disclaimer { color: #FFFFFF; background: var(--glass); border-radius: 20px; padding: 10px 14px; }
+body.verre-b #screen-planning h2, body.verre-b #screen-espace h2, body.verre-b .subtitle-soft { color: #FFFFFF; text-shadow: 0 1px 10px rgba(8, 14, 50, 0.4); }
+body.verre-b .nav-btn .nav-icon, body.verre-b .nav-btn, body.verre-b .nav-btn.active { color: #FFFFFF; }
+body.verre-b.verre-b.opaque { --nav: #26265F; --glass: #24245E; --banner: #2A2A66; --sheet: #26275F; --ctl: #4A4A86; }
+body.verre-b.sky-dawn { --glass: rgba(24, 24, 82, 0.67); } body.verre-b.sky-dusk { --glass: rgba(20, 22, 74, 0.57); } body.verre-b .bedtime .time-inline, body.verre-b .bedtime .time { color: #FFFFFF; }
+body.verre-b.sky-day { --glass: rgba(14, 30, 94, 0.68); --banner: rgba(14, 32, 96, 0.58); --nav: rgba(14, 30, 92, 0.56); }
+#fond-b .voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 20, 78, 0.66), rgba(12, 20, 78, 0.54)); opacity: 0; transition: opacity 0.35s; } #fond-b.ailleurs .voile { opacity: 1; }
+body.verre-b .plan-day-head p { display: inline-block; margin: 0; padding: 6px 13px; border-radius: 999px; background: var(--glass); color: #FFFFFF; }
+body.verre-b .now-chip { background: rgba(255, 197, 110, 0.92); color: #4A2A00; }
+body.verre-b .legend, body.verre-b .plan-day-head button, body.verre-b #rv-root > .home-empty { -webkit-backdrop-filter: blur(8px) saturate(170%); backdrop-filter: blur(8px) saturate(170%); }
+
+/* ===== Tour complet des fenêtres : ce que le verre avait effacé ou pâli ===== */
+body.verre #action-overlay .planb-btn.btn-primary { background: linear-gradient(180deg, var(--cta1), var(--cta2)); color: var(--cta-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 20px var(--cta-sh); border-radius: 999px; }
+body.verre #action-overlay .planb-btn.ts-on { box-shadow: inset 0 0 0 2px var(--indigo); }
+body.verre .time .time-end, body.verre .side-time .time-end, body.verre .time .time-free, body.verre .bedtime .time-inline, body.verre .edit-opt { opacity: 1; }
+body.verre input::placeholder, body.verre textarea::placeholder { color: var(--ink-soft); opacity: 1; }
+body.verre.ui-dark .bedtime-overlay-card { background: #262C6B; box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge), 0 24px 60px rgba(8, 12, 44, 0.45); }
+body.verre.ui-dark .srow-danger { color: #FFA9AE; } body.verre.ui-dark .choice-tag { color: #9BE8B9; } body.verre.ui-dark .choice-pill-group { border-color: rgba(155, 232, 185, 0.6); }
+body.verre .fp-listen { border: 0; border-radius: 50%; flex-basis: 52px; background: var(--fill); color: var(--ink); box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge-in); } body.verre .fp-close { border-radius: 999px; }
+/* Réussites pas encore obtenues : le dessin reste gris, mais le nom se lit (2,6 de contraste avant, pour 4,5 attendus) */
+body.verre .badge-item { background: var(--fill); } body.verre .badge-item:not(.unlocked) { opacity: 1; filter: none; } body.verre .badge-item:not(.unlocked) .badge-icon { opacity: 0.38; filter: grayscale(1); }
+body.verre-b { --primary: #F4F6FF; --on-primary: #1B2350; }
+/* Le bandeau du mode test tient sur deux lignes : il touchait le prénom */
+body.testmode-active .app-content { padding-top: calc(62px + env(safe-area-inset-top)); }
+body.verre-b .th-extra { background: var(--glass); border-color: rgba(255, 255, 255, 0.4); color: #FFFFFF; }
+body.verre-b .parent-fiertes > :first-child { color: #FFF0D2; }
+body.verre-b .parent-fiertes { background: rgba(255, 255, 255, 0.1); border: 0; box-shadow: inset 0 0 0 1px rgba(255, 213, 138, 0.55); }
+
+/* Révisions en Panorama : tout ce qui est posé directement sur le paysage passe sur du verre */
+body.verre-b .rv-mat, body.verre-b .rv-theme, body.verre-b .rv-tip, body.verre-b .rv-phrase, body.verre-b #rv-root > .soft-btn, body.verre-b .rv-back, body.verre-b .rv-qhead { background: linear-gradient(var(--tint, transparent), var(--tint, transparent)), var(--glass); -webkit-backdrop-filter: blur(8px) saturate(170%); backdrop-filter: blur(8px) saturate(170%); border: 0; box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge); color: #FFFFFF; }
+body.verre-b .rv-mat, body.verre-b .rv-theme, body.verre-b .rv-tip, body.verre-b .rv-phrase { border-radius: 24px; } body.verre-b .rv-phrase { padding: 14px 16px; }
+body.verre-b .rv-astuce { --tint: rgba(70, 200, 130, 0.2); } body.verre-b .rv-piege { --tint: rgba(255, 190, 84, 0.2); } body.verre-b .rv-tip h3 { color: #FFFFFF; }
+body.verre-b .rv-back { border-radius: 999px; padding: 8px 16px; } body.verre-b .rv-qhead { border-radius: 999px; padding: 7px 14px; }
+body.verre .rv-choice { border: 0; border-radius: 20px; background: var(--fill); box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1.5px var(--edge-in); }
+body.verre .rv-choice.good { background: var(--loisirs-bg); box-shadow: inset 0 0 0 2px var(--loisirs); } body.verre .rv-choice.bad { background: var(--note-bg); box-shadow: inset 0 0 0 2px var(--note); }
+body.verre-a:not(.ui-dark) .rv-piege h3, body.verre-a:not(.ui-dark) .rv-fb.ko h3 { color: #7A5600; }
+body.verre-a:not(.ui-dark) .rv-choice:not(.good):not(.bad) { background: #F4F6FD; }
+body.verre-b .rv-choice.good, body.verre-b .rv-fb.ok { background: rgba(30, 110, 74, 0.75); } body.verre-b .rv-choice.good { box-shadow: inset 0 0 0 2px #7FE3A9; } body.verre-b .rv-choice.bad { box-shadow: inset 0 0 0 2px #F2C56B; }
+body.verre-b .rv-fb.ok h3 { color: #C9F7DA; } body.verre .rv-fb, body.verre-b .rv-choice.good { border-radius: 20px; }
+body.verre .rv-go { border-radius: 999px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px rgba(60, 40, 140, 0.28); }
+body.verre-b .zone-revisions .rv-defi-btn { border: 0; background: rgba(255, 255, 255, 0.13); color: #FFFFFF; box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge-in); }
+
+/* ===== Le choix du style, côté parents ===== */
+.sty-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 14px; }
+.sty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 10px 14px; border: 0; border-radius: 26px; background: var(--fill); color: var(--ink); font-family: var(--font-main); text-align: center; cursor: pointer; box-shadow: inset 0 0 0 1px var(--edge-in); }
+.sty svg { width: 100%; max-width: 118px; height: auto; border-radius: 18px; margin-bottom: 6px; box-shadow: 0 6px 18px rgba(8, 12, 44, 0.28); }
+.sty b { font-size: 1rem; font-weight: 700; } .sty span { font-size: 0.78rem; line-height: 1.35; color: var(--ink-soft); }
+.sty em { font-style: normal; font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-top: auto; background: var(--lens); }
+.sty.on { box-shadow: inset 0 0 0 3px #4F8DF7; } .sty.on em { background: #2E62C9; color: #FFFFFF; }
+/* Panorama : le thème du soir n'a plus d'objet (le texte est toujours clair), sa case disparaît et la dernière prend la place */
+body.verre-b .tl-grid .tl:nth-child(8):last-child { grid-column: span 2; aspect-ratio: auto; }
+</style>
 </head>
 <body>
+<script>
+  (function () {
+    let v = ['panorama', '#17184A']; try { const t = (localStorage.getItem('style-now') || '').split('|'); if (/^#[0-9a-f]{6}$/i.test(t[1] || '')) v = t; } catch (e) {}
+    document.body.className = v[0] === 'givre' ? 'verre verre-a' : 'verre verre-b ui-dark'; if (v[0] !== 'givre') document.documentElement.style.backgroundColor = v[1];
+  })();
+</script>
 
   <div id="testmode-banner" class="testmode-banner">🧪 MODE TEST — les données ne sont pas réelles <button class="tm-exit" data-action="test-exit">Quitter</button></div>
 
@@ -2270,13 +2441,18 @@
     const p = (h - (rise - 1)) / ((set + 0.6) - (rise - 1));
     return { h: h, phase: phase, p: p, dark: phase === 'night' || (phase === 'dusk' && h >= 19) };
   }
+  let styleNow = '';
+  function mixHex(a, b, k) { const p = function (h, i) { return parseInt(h.substr(1 + i * 2, 2), 16); }; return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(p(a, i) * (1 - k) + p(b, i) * k).toString(16)).slice(-2); }).join(''); }
   function updateTheme() {
     const s = skyState(); const b = document.body;
     ['dawn', 'day', 'dusk', 'night'].forEach(function (ph) { b.classList.toggle('sky-' + ph, s.phase === ph); });
-    b.classList.toggle('ui-dark', s.dark && eveningThemeOn());
+    b.classList.toggle('ui-dark', !printing && (isPanorama() || (s.dark && eveningThemeOn())));
     const pro = !isJunior(); b.classList.toggle('sky-pro', pro);
-    const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', currentScreen === 'routines' ? (pro ? SKY_PRO : SKY_LOOK)[s.phase].stops[0][1] : (b.classList.contains('ui-dark') ? '#141838' : '#F3F6FC'));
+    const m = document.querySelector('meta[name="theme-color"]'), top = (pro ? SKY_PRO : SKY_LOOK)[s.phase].stops[0][1];
+    const col = currentScreen === 'routines' ? top : (isPanorama() ? mixHex(top, '#0C144E', 0.66) : (b.classList.contains('ui-dark') ? '#0E1230' : '#EEF1F9'));
+    if (m) m.setAttribute('content', col);
+    const now = appStyle ? appStyle + '|' + (isPanorama() ? top : '#EEF1F9') : ''; document.documentElement.style.backgroundColor = isPanorama() ? top : '';
+    if (now && now !== styleNow) { styleNow = now; try { localStorage.setItem('style-now', now); } catch (e) {} }
     return s;
   }
   /* ---- Le paysage à partir de 10 ans : montagnes en couches, brume, aurore la nuit.
@@ -2299,6 +2475,17 @@
      le soleil, la lune et le ballon passent dessous plutôt que par-dessus */
   function skyTextBox(el) {
     const o = el.getBoundingClientRect(); let r = 0, b = 0;
+    /* Panorama : le ciel est là sur tous les écrans, le soleil et la lune évitent donc le titre de l'écran affiché */
+    if (isPanorama()) {
+      const sc = document.querySelector('.app-content').scrollTop;
+      document.querySelectorAll('.screen.active #home-greeting, .screen.active #home-date, .screen.active h2, .screen.active .subtitle-soft').forEach(function (e) {
+        if (!e.offsetParent || !e.firstChild) return;
+        const g = document.createRange(); g.selectNodeContents(e);
+        const c = g.getBoundingClientRect(); if (!c.width || c.top + sc > 90) return;
+        r = Math.max(r, c.right - o.left); b = Math.max(b, c.bottom + sc - o.top);
+      });
+      return { r: Math.round(r), b: Math.round(b) };
+    }
     ['home-greeting', 'home-date'].forEach(function (id) {
       const e = document.getElementById(id); if (!e || !e.firstChild) return;
       const g = document.createRange(); g.selectNodeContents(e);
@@ -2411,7 +2598,7 @@
     } else if (s.p > 0 && s.p < 1) {
       /* Le soleil monte, passe au plus haut à la mi-journée, puis redescend */
       const alt = Math.pow(Math.sin(Math.PI * s.p), 0.6); const horizon = H - 78;
-      const sx = W * (0.36 + 0.3 * s.p), sy = horizon - alt * (horizon - H * 0.34);
+      const sx = W * (0.36 + 0.3 * s.p), sy = skyClear(T, sx, horizon - alt * (horizon - H * 0.34), 23);
       o += '<circle cx="' + r1(sx) + '" cy="' + r1(sy) + '" r="92" fill="url(#sunG)"/><circle cx="' + r1(sx) + '" cy="' + r1(sy) + '" r="23" fill="' + L.sun + '"/>';
       /* Interface 5-9 ans : le soleil sourit */
       if (junior) o += '<circle cx="' + r1(sx - 7) + '" cy="' + r1(sy - 3) + '" r="2.3" fill="#8A5A00"/><circle cx="' + r1(sx + 7) + '" cy="' + r1(sy - 3) + '" r="2.3" fill="#8A5A00"/><path d="M' + r1(sx - 7) + ' ' + r1(sy + 5) + ' q7 7 14 0" stroke="#8A5A00" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
@@ -2445,6 +2632,7 @@
   function renderSky(force) {
     const s = updateTheme();
     const el = document.getElementById('sky'); if (!el) return;
+    if (isPanorama()) layoutPanorama();
     const W = Math.round(el.clientWidth), H = Math.round(el.clientHeight); if (!W || !H) return;
     const weekend = isWeekendKey(todayKey());
     const junior = isJunior(), T = skyTextBox(el);
@@ -2453,6 +2641,105 @@
     /* À l'ouverture, le relief monte en place ; ensuite, le ciel se met à jour sans mouvement */
     const intro = !skyKey && !prefersReducedMotion();
     skyKey = key; el.innerHTML = junior ? skySvg(s, W, H, weekend, junior, T) : skyProSvg(s, W, H, weekend, intro, T);
+    if (isPanorama()) paintLake(el);
+  }
+  /* ================== STYLE DE L'APPLI ==================
+     Panorama (par défaut) : le paysage de l'heure remplit l'écran, son reflet passe sous des blocs de verre. Texte clair à toute heure.
+     Givre : fond uni et blocs pleins, le verre seulement sur ce qui flotte.
+     Un parent choisit pour chaque enfant (settings.style, partagé entre les appareils). « Moins de transparence » ne vaut que pour l'appareil. */
+  let appStyle = '', skyBand = 210, skyTop = 0;
+  const navLens = document.createElement('i'); navLens.className = 'nav-lens';
+  function styleWanted() { return settings.style === 'givre' ? 'givre' : 'panorama'; }
+  function isPanorama() { return appStyle === 'panorama'; }
+  function canBlur() { try { return CSS.supports('backdrop-filter', 'blur(2px)') || CSS.supports('-webkit-backdrop-filter', 'blur(2px)'); } catch (e) { return false; } }
+  function lessGlassAsked() { try { return window.matchMedia('(prefers-reduced-transparency: reduce)').matches; } catch (e) { return false; } }
+  /* Sans choix fait ici, on suit le réglage du téléphone quand le navigateur le transmet */
+  function glassOpaque() { const v = localStorage.getItem('glass-opaque'); return !canBlur() || (v ? v === 'on' : lessGlassAsked()); }
+  function placeLens() {
+    const a = document.querySelector('.bottom-nav-inner .nav-btn.active'), on = !!(a && a.offsetWidth);
+    navLens.style.opacity = on ? 1 : 0; if (!on) return;
+    navLens.style.width = a.offsetWidth + 'px'; navLens.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+  }
+  /* Le lac : une copie retournée du paysage et quelques rides, sans animation (donc sans coût une fois dessinés) */
+  function lakeRipples(w, h) {
+    let s = 5, o = ''; const r = function () { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    for (let i = 0; i < 16; i++) {
+      const y = 6 + Math.pow(r(), 1.6) * h * 0.95, k = 0.3 + y / h;
+      o += '<ellipse cx="' + (w * (0.12 + r() * 0.8)).toFixed(0) + '" cy="' + y.toFixed(0) + '" rx="' + ((18 + r() * 44) * k).toFixed(0) + '" ry="' + (0.7 + k * 0.8).toFixed(1) + '" fill="#FFF" fill-opacity="' + (0.1 + r() * 0.16).toFixed(2) + '"/>';
+    }
+    return '<svg class="rides" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">' + o + '</svg>';
+  }
+  function paintLake(sky) {
+    const f = document.getElementById('fond-b'); if (!f) return;
+    const rf = f.querySelector('.reflet'), rh = Math.round(skyBand * 1.9), w = window.innerWidth, h = Math.max(200, window.innerHeight - skyTop - skyBand);
+    rf.style.height = rh + 'px'; rf.style.transform = 'translateY(' + rh + 'px) scaleY(-1)';
+    rf.innerHTML = Array.prototype.map.call(sky.querySelectorAll('svg'), function (s) { const c = s.cloneNode(true); c.classList.remove('sky-intro'); return c.outerHTML; }).join('');
+    const o = f.querySelector('.rides'); if (o) o.remove();
+    f.querySelector('.lac').insertAdjacentHTML('beforeend', lakeRipples(w, h));
+  }
+  /* Panorama : le ciel quitte l'accueil et devient un fond fixe, commun à tous les écrans (un voile l'adoucit hors de l'accueil) */
+  function layoutPanorama() {
+    const wrap = document.querySelector('.sky-wrap'), sky = document.getElementById('sky'); let f = document.getElementById('fond-b');
+    if (!f) {
+      f = document.createElement('div'); f.id = 'fond-b'; f.className = 'no-print'; f.setAttribute('aria-hidden', 'true');
+      f.innerHTML = '<div class="haut"></div><div class="voile"></div><div class="lac"><div class="reflet"></div></div>'; document.body.insertBefore(f, document.body.firstChild);
+    }
+    /* skyTop : le bandeau « Écran de … » ou « Mode test » pousse la page vers le bas, le paysage descend avec elle */
+    if (wrap.offsetHeight) { skyBand = Math.max(150, Math.min(210, wrap.offsetHeight)) + 26; skyTop = Math.max(0, Math.round(wrap.getBoundingClientRect().top + document.querySelector('.app-content').scrollTop)); }
+    f.classList.toggle('ailleurs', currentScreen !== 'routines');
+    f.querySelector('.haut').style.top = skyTop + 'px'; f.querySelector('.haut').style.height = skyBand + 'px';
+    f.querySelector('.voile').style.height = (skyTop + skyBand) + 'px'; f.querySelector('.lac').style.top = (skyTop + skyBand - 1) + 'px';
+    if (sky.parentNode !== f.firstChild) f.firstChild.appendChild(sky);
+  }
+  function applyStyle() {
+    const want = styleWanted(), op = glassOpaque(), b = document.body, inner = document.querySelector('.bottom-nav-inner');
+    const same = want === appStyle && b.classList.contains('opaque') === op; appStyle = want;
+    b.classList.add('verre'); b.classList.toggle('verre-b', isPanorama()); b.classList.toggle('verre-a', !isPanorama()); b.classList.toggle('opaque', op);
+    if (navLens.parentNode !== inner) inner.insertBefore(navLens, inner.firstChild);
+    if (!isPanorama()) {
+      const wrap = document.querySelector('.sky-wrap'), sky = document.getElementById('sky'), f = document.getElementById('fond-b');
+      if (sky.parentNode !== wrap) wrap.insertBefore(sky, wrap.firstChild); if (f) f.remove();
+    }
+    if (!same) { renderSky(true); placeLens(); }
+  }
+  /* Après un choix ici, ou quand un autre téléphone de la famille l'a changé */
+  window.addEventListener('resize', placeLens);
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeLens); } catch (e) {}
+  /* Impression : couleurs de jour (en Panorama, le texte est toujours clair : il serait invisible sur le papier) */
+  let printing = false;
+  window.addEventListener('beforeprint', function () { printing = true; document.body.classList.remove('ui-dark'); });
+  window.addEventListener('afterprint', function () { printing = false; updateTheme(); });
+
+  /* ---- Choisir le style (parents) ---- */
+  function styleThumb(id) {
+    const g = 'st-' + id, pano = id === 'panorama';
+    const hills = '<path d="M0 48 L16 30 L28 42 L46 22 L66 44 L80 32 L100 50 V62 H0Z" fill="#823C84"/><path d="M0 56 L20 42 L40 55 L62 43 L84 56 L100 48 V64 H0Z" fill="#381F60"/>';
+    const glass = function (x, y, w, h, r, c, o) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="' + c + '" fill-opacity="' + (o || 1) + '"/>'; };
+    let s = '<svg viewBox="0 0 100 172" aria-hidden="true"><defs><linearGradient id="' + g + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17184A"/><stop offset="0.5" stop-color="#8C3480"/><stop offset="1" stop-color="#FF8A5C"/></linearGradient><linearGradient id="' + g + 'l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB072"/><stop offset="0.3" stop-color="#C2487B"/><stop offset="0.7" stop-color="#55306F"/><stop offset="1" stop-color="#1B1846"/></linearGradient></defs>';
+    s += '<rect width="100" height="172" fill="' + (pano ? 'url(#' + g + 'l)' : '#EEF1F9') + '"/><rect width="100" height="62" fill="url(#' + g + ')"/><circle cx="74" cy="34" r="8" fill="#FFF0C2"/>' + hills;
+    if (pano) s += '<g transform="matrix(1 0 0 -1 0 124)" opacity="0.4">' + hills + '</g>' + glass(8, 62, 84, 76, 10, '#14164A', 0.55) + '<rect x="8.5" y="62.5" width="83" height="75" rx="9.5" fill="none" stroke="#FFF" stroke-opacity="0.35"/>' + glass(14, 90, 72, 13, 6.5, '#FFFFFF') + glass(14, 109, 34, 12, 6, '#FFFFFF', 0.2) + glass(52, 109, 34, 12, 6, '#FFFFFF', 0.2) + glass(14, 70, 40, 5, 2.5, '#FFFFFF', 0.85) + glass(14, 79, 28, 4, 2, '#FFFFFF', 0.5) + glass(8, 148, 84, 16, 8, '#14164A', 0.6) + glass(11, 150, 26, 12, 6, '#FFFFFF', 0.28);
+    else s += '<path d="M0 58 Q50 66 100 58 V66 H0Z" fill="#EEF1F9"/>' + glass(8, 66, 84, 72, 10, '#DDF1E3') + glass(14, 92, 72, 13, 6.5, '#33469F') + glass(14, 111, 34, 12, 6, '#FFFFFF') + glass(52, 111, 34, 12, 6, '#FFFFFF') + glass(14, 73, 40, 5, 2.5, '#1E2550') + glass(14, 82, 28, 4, 2, '#4C5680', 0.7) + glass(8, 148, 84, 16, 8, '#FFFFFF') + glass(11, 150, 26, 12, 6, '#2A3A8C', 0.16);
+    return s + '</svg>';
+  }
+  function openStylePage() {
+    const who = esc(profileLabel(DATA_PROFILE)), cur = styleWanted(), op = glassOpaque(), forced = !canBlur();
+    const card = function (id, name, txt) { const on = cur === id; return '<button class="sty' + (on ? ' on' : '') + '" data-action="style-set" data-style="' + id + '" aria-pressed="' + on + '">' + styleThumb(id) + '<b>' + name + '</b><span>' + txt + '</span><em>' + (on ? '✓ Choisi' : 'Choisir') + '</em></button>'; };
+    openOverlay('<div class="planb-card" data-sv="profils"><p class="planb-title">Style de l\'appli</p><p class="subtitle-soft s-sub">Pour ' + who + ', sur tous ses appareils. Votre espace parents prend le même style.</p><div class="sty-grid">' +
+      card('panorama', 'Panorama', 'Le paysage de l\'heure remplit l\'écran, sous des blocs de verre.') +
+      card('givre', 'Givre', 'Fond uni, blocs pleins. À essayer si le paysage distrait ' + who + '.') + '</div>' +
+      sLabel('Cet appareil seulement') + sCard([sRow('eye', 'Moins de transparence', forced ? 'Toujours activé ici : ce navigateur ne sait pas afficher le verre.' : 'Des fonds pleins à la place du verre. À essayer si l\'appli est lente ou difficile à lire.', 'data-action="glass-toggle"' + (forced ? ' disabled' : ''), op)]) +
+      '<button data-action="close-overlay" class="planb-close">Fermer</button></div>');
+  }
+  function handleStyleAction(action, btn) {
+    if (action === 'style-open') requireParent(openStylePage);
+    else if (action === 'style-set') requireParent(function () {
+      const v = btn.dataset.style === 'givre' ? 'givre' : 'panorama';
+      if (v !== styleWanted()) { settings.style = v; saveSettings(['style']); }
+      applyStyle(); openStylePage();
+    });
+    else if (action === 'glass-toggle') requireParent(function () { localStorage.setItem('glass-opaque', glassOpaque() ? 'off' : 'on'); applyStyle(); openStylePage(); });
+    else return false;
+    return true;
   }
   window.addEventListener('resize', function () { renderSky(true); });
   setInterval(updateTheme, 60000);
@@ -3941,6 +4228,7 @@
   /* ================== 17 NOVEMBRE : RÉGLAGES EN ARBORESCENCE, FIERTÉ EN FENÊTRE, VUE PARENT ================== */
   /* Icônes au trait des réglages (à la place des émojis) */
   const SI = {
+    layers: '<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',
     bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
     music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
     bulb: '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
@@ -4000,7 +4288,7 @@
     { id: 'guidance', ic: 'compass', t: 'Guidance parentale', s: 'Plan, tempête, courage', c: 'th-green' },
     { id: 'planning', ic: 'calendar', t: 'Planning', s: 'Modifier, semaines A/B, importer', c: 'th-peach' },
     { id: 'revisions', ic: 'book', t: 'Révisions', s: 'Ajouter et gérer les cours', c: 'th-violet', rv: true },
-    { id: 'profils', ic: 'users', t: 'Profils', s: 'Enfants, image de l\'accueil', c: 'th-pink' },
+    { id: 'profils', ic: 'users', t: 'Profils', s: 'Enfants, image, style de l\'appli', c: 'th-pink' },
     { id: 'alertes', ic: 'bell', t: 'Alertes et appareil', s: 'Rappels, voix, demandes d\'aide', c: 'th-indigo' },
     { id: 'securite', ic: 'shield', t: 'Sécurité et compte', s: 'Code parent, connexion', c: 'th-grey' }
   ];
@@ -4050,6 +4338,7 @@
       else rows.push(sRow('user', 'Profil de ' + who, 'Prénom, pseudo, âge', 'data-action="settings-child-name"'));
       rows.push(sRow('users', 'Gérer les profils', 'Prénom, pseudo, âge, ajouter un enfant', 'data-action="profiles-manage"'));
       rows.push(sRow('image', 'Image de l\'accueil de ' + who, 'Une photo ou un dessin, posé sur le paysage', 'data-action="perso-image"'));
+      rows.push(sRow('layers', 'Style de l\'appli de ' + who, 'Panorama ou Givre, moins de transparence', 'data-action="style-open"', isPanorama() ? 'Panorama' : 'Givre'));
       rows.push(sRow('swap', 'Changer le profil de cet appareil', '', 'data-action="profile-switch"'));
       h = sCard(rows);
     }
@@ -4103,7 +4392,7 @@
       ['rename-tools', 'pencil', 'Renommer mes outils', '', 'tl-pink'],
       ['settings-privacy', 'eye', 'Ce que mes parents voient', '', 'tl-peach'],
       ['help-numbers', 'phone', 'Numéros d\'aide', '119, 3018, 3114', 'tl-yellow']
-    ];
+    ].filter(function (t) { return t[0] !== 'settings-evening' || !isPanorama(); });
     let h = '<div class="planb-card" data-sv="child"><p class="planb-title">Mes réglages</p><p class="subtitle-soft s-sub">Touche un carré pour le changer.</p><div class="tl-grid">';
     tiles.forEach(function (t) { h += '<button class="tl ' + t[4] + '" data-action="' + t[0] + '">' + sic(t[1], 26) + '<span class="tl-t">' + t[2] + '</span>' + (t[3] ? '<span class="tl-v">' + t[3] + '</span>' : '') + '</button>'; });
     h += '</div><p class="s-status">' + esc(syncStatusText()) + '</p>';
@@ -4129,7 +4418,7 @@
     else if (action === 'plan-today') { planDaysOpen = false; setActiveTab(todayKey() || 'lun'); }
     else if (action === 'help-numbers') openHelpNumbers(btn.dataset.who === 'parent');
     else if (action === 'text-size') openTextSize();
-    else if (action === 'text-size-set') { localStorage.setItem('text-size', btn.dataset.size); applyTextSize(); openTextSize(); renderSky(true); }
+    else if (action === 'text-size-set') { localStorage.setItem('text-size', btn.dataset.size); applyTextSize(); openTextSize(); renderSky(true); placeLens(); }
     else if (action === 'settings-theme') { settingsView = btn.dataset.theme; requireParent(openSettingsNew); }
     else if (action === 'settings-parents-open') requireParent(openParentProfileFromChild);
     else if (action === 'test-open') requireParent(testOpen);
@@ -6083,7 +6372,7 @@
       const rs = sanitizeSchedule(res[0]);
       if (rs && canonJson(rs) !== canonJson(SCHEDULE)) { SCHEDULE = rs; changed = true; }
       if (res[1] && typeof res[1] === 'object' && canonJson(res[1]) !== canonJson(settings)) { settings = res[1]; changed = true; }
-      if (changed) cacheSchedule();
+      if (changed) { cacheSchedule(); applyStyle(); }
       if (changed && !(editing && editing.rowId)) { fridayVariant = currentWeekVariant(); syncFridayButtons(); renderAllDayPanels(); applyToolNames(); }
       return changed;
     });
@@ -6610,6 +6899,8 @@
     if (name === 'routines') { renderHome(); }
     if (name === 'revisions' && typeof rvOpen === 'function') { rvOpen(); }
     if (name === 'espace') { loadReflection(); renderBadges(); renderMotMaison(); renderParentFiertes(); applyToolNames(); applyMoreTools(); renderMoodIndicatorEspace(); document.getElementById('thermo-message').textContent = ''; }
+    if (isPanorama()) renderSky();
+    placeLens();
   }
   document.querySelectorAll('.nav-btn').forEach(function (btn) { btn.addEventListener('click', function () { showScreen(btn.dataset.nav); }); });
   document.getElementById('planning-back-btn').addEventListener('click', function () { showScreen('routines'); });
@@ -7460,6 +7751,7 @@
     try { sc = JSON.parse(localStorage.getItem(lsKey('schedule-cache')) || 'null'); st = JSON.parse(localStorage.getItem(lsKey('settings-cache')) || 'null'); } catch (e) {}
     SCHEDULE = sanitizeSchedule(sc) || buildDefaultSchedule();
     if (st && typeof st === 'object') settings = st;
+    applyStyle();
   }
   function loadScheduleAndSettings() {
     return fbRequest('GET', absPath('schedule.json')).then(function (res) {
@@ -7495,7 +7787,7 @@
             if (rs && (rs.abRefParity === 0 || rs.abRefParity === 1) && !abConfigured()) { settings.abRefParity = rs.abRefParity; saveSettings(['abRefParity']); }
           });
         });
-      });
+      }).then(function (r) { applyStyle(); return r; });
   }
   /* Photo : seule une image est acceptée. Une copie est gardée sur l'appareil pour l'afficher tout de suite, même hors connexion. */
   function loadAvatar() {
@@ -8156,6 +8448,7 @@
     const action = btn.dataset.action; const day = btn.dataset.day; const section = btn.dataset.section; const rowId = btn.dataset.row;
 
     if (handleMirrorAction(action, btn)) return;   /* vue parent, fenêtre des fiertés */
+    if (handleStyleAction(action, btn)) return;
     if (handleSettingsTree(action, btn)) return;   /* réglages en arborescence */
     if (handleVacAction(action, btn)) return;   /* vacances, soir de film, idées après la télé */
     if (handleGamesAction(action, btn) || handleContentAction(action, btn)) return;
@@ -8934,7 +9227,7 @@
   /* ---- Mise à jour automatique : une appli laissée ouverte des jours finit quand même par prendre la nouvelle version.
      Au retour sur l'appli (au plus toutes les 30 minutes), on regarde si le site contient une version plus récente ;
      si oui, on recharge quand rien n'est en cours (ni fenêtre, ni jeu, ni saisie). ---- */
-  const APP_VERSION = '2026-12-31-jeux';
+  const APP_VERSION = '2027-01-01-verre';
   let swReg = null, lastVersionCheck = Date.now(), updateTarget = null;
   function appIdle() {
     const a = document.activeElement; const typing = !!a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT');
@@ -8983,7 +9276,8 @@
   }
   function init() {
     motivationMessage = pick(MOTIVATION_MESSAGES);
-    applyChildName(); updateTheme();
+    try { const c = JSON.parse(localStorage.getItem(lsKey('settings-cache')) || 'null'); if (c && c.style) settings.style = c.style; } catch (e) {}
+    applyChildName(); applyStyle();
     setupMirror();
     applyAgeTexts(); updateTestBanner();
     if (IS_PARENT_PROFILE) { parentMode = true; showScreen('parents'); }
