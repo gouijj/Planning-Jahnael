@@ -49,7 +49,6 @@
   button:focus, a:focus { outline: none; }
   button:focus-visible, a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
-    .bravo-pop, .anim-sun-burst, .anim-dance, .anim-gentle-pulse { animation: none !important; }
     .breath-bubble { transition: none !important; }
   }
 
@@ -111,8 +110,7 @@
   .next-label { font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; color: #5A6165; display: block; margin: 0 0 8px; }
   .next-text { font-weight: 700; font-size: 1.05rem; display: block; color: #474F53; }
 
-  @keyframes bravoPop { 0% { transform: scale(0.7); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
-  .bravo-pop { animation: bravoPop 0.4s ease-out; text-align: center; }
+  .bravo-pop { text-align: center; }
   .bravo-pop .bravo-emoji { font-size: 3rem; display: block; margin-bottom: 8px; }
 
   .home-link-btn, .home-planb-btn, .home-imprevu-btn { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; font-weight: 600; font-size: 0.92rem; color: var(--ink); cursor: pointer; font-family: var(--font-main); margin-bottom: 10px; box-shadow: 0 3px 10px rgba(43,58,61,0.03); }
@@ -197,13 +195,6 @@
   #reflection-text { min-height: 220px; width: 100%; font-family: var(--font-main); font-size: 1rem; border-radius: 14px; padding: 14px; line-height: 1.5; }
 
   .mood-anim-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 1100; pointer-events: none; }
-  .mood-anim-emoji { font-size: 6rem; display: inline-block; }
-  @keyframes anim-sun-burst { 0% { transform: scale(0.3) rotate(0deg); opacity: 0; } 50% { transform: scale(1.35) rotate(180deg); opacity: 1; } 100% { transform: scale(1) rotate(360deg); opacity: 0; } }
-  .anim-sun-burst { animation: anim-sun-burst 1.2s ease-out forwards; }
-  @keyframes anim-dance { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 25% { transform: translateX(-24px) rotate(-12deg) scale(1.1); } 75% { transform: translateX(24px) rotate(12deg) scale(1.1); } }
-  .anim-dance { animation: anim-dance 1.2s ease-in-out; }
-  @keyframes anim-gentle-pulse { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.3); opacity: 1; } }
-  .anim-gentle-pulse { animation: anim-gentle-pulse 0.9s ease-in-out; }
 
   /* ---- Relaxation Express ---- */
   .relax-overlay { position: fixed; inset: 0; background: var(--calme-bg); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 980; padding: 24px; }
@@ -511,8 +502,6 @@
   button:focus-visible, a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   input, textarea, select { background: var(--field-bg); color: var(--ink); border-color: var(--line); }
   .step-note-textarea { background: var(--note-bg); }
-  .screen.active { animation: screenIn 0.18s ease-out; }
-  @keyframes screenIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
   /* ---- Le ciel ---- */
   .sky-wrap { position: relative; overflow: hidden; margin: calc(-20px - env(safe-area-inset-top)) -16px 0; padding: calc(18px + env(safe-area-inset-top)) 16px 98px; }
@@ -616,8 +605,7 @@
   /* ---- Fenêtres : elles montent du bas ---- */
   .overlay { align-items: flex-end; padding: 0; }
   #action-overlay-content { width: 100%; max-width: 520px; }
-  .planb-card { max-width: none; border-radius: 28px 28px 0 0; padding: 64px 20px calc(24px + env(safe-area-inset-bottom)); max-height: 88vh; animation: sheetUp 0.2s ease-out; }
-  @keyframes sheetUp { from { transform: translateY(14px); opacity: 0.7; } to { transform: none; opacity: 1; } }
+  .planb-card { max-width: none; border-radius: 28px 28px 0 0; padding: 64px 20px calc(24px + env(safe-area-inset-bottom)); max-height: 88vh; }
   @media (min-width: 700px) { .overlay { align-items: center; padding: 20px; } .planb-card { border-radius: 28px; padding-bottom: 24px; } }
   .overlay-speak { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: none; border-radius: 12px; background: var(--bg); color: var(--indigo); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
   .planb-close, .victoire-btn, .relax-close-btn, .planb-btn.btn-primary { background: var(--primary); color: var(--on-primary); }
@@ -727,13 +715,12 @@
   .parent-bar p { margin: 0 0 8px; font-size: 0.84rem; font-weight: 600; line-height: 1.4; }
 
   /* ---- Interface 5-9 ans : plus ronde, plus grande, plus joueuse (choisie d'après l'âge du profil) ---- */
-  html.age-junior { font-size: 106%; --font-display: 'Fredoka Local', 'Fredoka', 'Lexend Local', 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  html.age-junior { --font-display: 'Fredoka Local', 'Fredoka', 'Lexend Local', 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
   .age-junior .home-greeting, .age-junior h2, .age-junior .now-text, .age-junior .planb-title, .age-junior .now-done-btn, .age-junior .nav-btn, .age-junior .home-duo-btn, .age-junior .home-card-title, .age-junior .rv-q, .age-junior .home-time, .age-junior .thermo-title { font-family: var(--font-display); }
   .age-junior .home-greeting { font-size: 1.7rem; }
   .age-junior .now-card { border-radius: 32px; border: 3px solid rgba(255, 255, 255, 0.9); }
   .age-junior.age-junior .ui-dark .now-card { border-color: rgba(255, 255, 255, 0.18); }
-  .age-junior .now-tile { width: 78px; height: 78px; font-size: 2.6rem; border-radius: 24px; animation: tileBob 2.6s ease-in-out infinite; }
-  @keyframes tileBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+  .age-junior .now-tile { width: 78px; height: 78px; font-size: 2.6rem; border-radius: 24px; }
   .age-junior .now-text { font-size: 1.6rem; }
   .age-junior .now-done-btn { min-height: 64px; font-size: 1.25rem; border-radius: 22px; background: #2FA36B; color: #FFFFFF; box-shadow: 0 5px 0 #1F7A4E; margin-bottom: 5px; }
   .age-junior .now-done-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #1F7A4E; }
@@ -1126,6 +1113,174 @@
   .time .time-free { display: block; font-size: 0.7rem; font-weight: 700; line-height: 1.2; opacity: 0.75; white-space: normal; }
   .vac-hint { margin: 0 0 12px; }
   .idees-card .planb-btn { font-size: 1.05rem; }
+
+  /* ================== V54 (décembre 2026) : images, paysage et animations ================== */
+  :root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --spring: cubic-bezier(0.34, 1.5, 0.5, 1); }
+  html { font-size: calc(100% * var(--ts, 1)); }
+  html.age-junior { font-size: calc(106% * var(--ts, 1)); }
+
+  /* ---- Images ---- */
+  .art { display: block; width: 100%; height: 100%; overflow: visible; }
+  .art-mini { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -0.42em; margin-right: 0.12em; }
+  .now-tile.has-art, .now-card .now-tile.has-art.has-art { background: none; width: 68px; height: 68px; border-radius: 20px; box-shadow: 0 8px 18px -6px rgba(40, 50, 120, 0.45); }
+  .now-tile.fresh .art { animation: artIn 0.55s var(--spring) both; }
+  @keyframes artIn { from { transform: scale(0.4) rotate(-14deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  .pill .icon .art { width: 1.9rem; height: 1.9rem; }
+  .pill .icon:has(.art) { display: inline-flex; margin: -4px 2px -4px -6px; }
+  .row-main .pill-group .pill { min-height: 32px; }
+  .row-main .pill-group .pill .icon .art { width: 1.5rem; height: 1.5rem; }
+  .choice-emoji .art { width: 2.6rem; height: 2.6rem; }
+  .choice-emoji:has(.art) { display: inline-block; }
+  .cat-btn > .art { width: 2.9rem; height: 2.9rem; }
+  .planb-btn:has(> .art-mini) { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; text-align: left; }
+  .planb-btn > .art-mini { width: 2.3em; height: 2.3em; margin: -4px 0; flex-shrink: 0; }
+  .thermo-btn .t-emoji .art { width: 2.5rem; height: 2.5rem; margin-bottom: 3px; }
+  .age-junior .thermo-btn .t-emoji .art { width: 2.7rem; height: 2.7rem; }
+  .thermo-btn .t-emoji { line-height: 1; }
+  .tool-art { display: block; width: 74px; height: 74px; margin: 2px auto 8px; border-radius: 22px; box-shadow: 0 8px 18px -8px rgba(40, 50, 120, 0.5); }
+  .tool-tile .tool-art svg { max-width: none; margin: 0; height: 100%; }
+  .bedtime-overlay-emoji .art { width: 84px; height: 84px; margin: 0 auto; animation: ring 1.6s ease-in-out 0.2s 2; transform-origin: 50% 12%; }
+  @keyframes ring { 0%, 100% { transform: none; } 15% { transform: rotate(11deg); } 32% { transform: rotate(-9deg); } 50% { transform: rotate(6deg); } 68% { transform: rotate(-4deg); } 84% { transform: rotate(2deg); } }
+
+  /* ---- Le paysage à partir de 10 ans (sky-pro) ---- */
+  .sky svg.sky-pro-l { position: absolute; inset: 0; }
+  /* pas de filet de couleur au bas du ciel quand sa hauteur tombe entre deux pixels */
+  body.sky-pro .sky::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: var(--bg); }
+  body.sky-pro .home-greeting { color: #FFFFFF; text-shadow: 0 1px 10px rgba(8, 14, 50, 0.35); }
+  body.sky-pro .home-date { color: #F2F4FF; text-shadow: 0 1px 8px rgba(8, 14, 50, 0.4); }
+  body.sky-pro .gear-btn-small { border-color: rgba(255, 255, 255, 0.4); background: rgba(12, 20, 70, 0.28); color: #FFFFFF; }
+  .sky-aur { animation: auroraMove 13s ease-in-out infinite alternate; }
+  .sky-aur.b { animation-duration: 19s; animation-direction: alternate-reverse; }
+  @keyframes auroraMove { from { transform: translate3d(-12px, 0, 0); opacity: 0.62; } to { transform: translate3d(12px, 4px, 0); opacity: 1; } }
+  .sky-shoot { opacity: 0; }
+  .sky-intro .sky-shoot { animation: skyShoot 1s ease-in 1.3s 1 both; }
+  @keyframes skyShoot { 0% { opacity: 0; transform: translate(46px, -20px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-70px, 30px); } }
+  .sky-intro .sky-l { animation: skyRise 1.1s var(--ease-out) both; }
+  .sky-intro .l0 { animation-delay: 0.02s; } .sky-intro .l1 { animation-delay: 0.07s; } .sky-intro .l2 { animation-delay: 0.12s; } .sky-intro .l3 { animation-delay: 0.17s; } .sky-intro .l4 { animation-delay: 0.22s; }
+  @keyframes skyRise { from { transform: translateY(46px); } to { transform: none; } }
+  .sky-balloon { animation: balloonUp 7s ease-in-out infinite alternate; }
+  @keyframes balloonUp { from { transform: translate3d(0, 5px, 0); } to { transform: translate3d(8px, -6px, 0); } }
+
+  /* ---- Mouvements : écrans, fenêtres, boutons ---- */
+  .screen.active { animation: screenIn 0.38s var(--ease-out); }
+  @keyframes screenIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  #action-overlay { animation: fadeIn 0.22s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .planb-card { animation: sheetUp 0.42s var(--ease-out); }
+  @keyframes sheetUp { from { transform: translateY(70px); opacity: 0; } to { transform: none; opacity: 1; } }
+  #action-overlay-content.nav .planb-card { animation: stepIn 0.3s var(--ease-out); }
+  #action-overlay-content.nav-back .planb-card { animation: stepBack 0.3s var(--ease-out); }
+  #action-overlay-content.same .planb-card { animation: none; }
+  @keyframes stepIn { from { transform: translateX(26px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes stepBack { from { transform: translateX(-26px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .planb-btn, .planb-close, .soft-btn, .tool-tile, .thermo-btn, .home-duo-btn, .tl, .th-card, .icon-btn, .cat-btn, .reussites-btn, .row-check-btn, .now-done-btn { transition: transform 0.22s var(--spring); }
+  .planb-btn:active, .planb-close:active, .soft-btn:active, .tool-tile:active, .thermo-btn:active, .home-duo-btn:active, .tl:active, .th-card:active, .icon-btn:active, .cat-btn:active, .reussites-btn:active, .row-check-btn:active { transform: scale(0.95); transition-duration: 0.08s; }
+  html:not(.age-junior) .now-done-btn:active { transform: scale(0.96); transition-duration: 0.08s; }
+  .nav-btn.active .nav-icon { animation: navPop 0.4s var(--spring); }
+  @keyframes navPop { from { transform: scale(0.8); } to { transform: none; } }
+  .age-junior .now-tile { animation: tileFloat 3.4s ease-in-out infinite; }
+  @keyframes tileFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .age-junior .now-tile.has-art, .age-junior .now-card .now-tile.has-art.has-art { width: 84px; height: 84px; border-radius: 25px; }
+
+  /* ---- Étape validée : un anneau se ferme, la coche se dessine ---- */
+  .now-card.step-ok { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; box-sizing: border-box; }
+  .step-ok .now-text, .bravo-pop .now-text { animation: riseIn 0.45s var(--ease-out) 0.16s both; }
+  @keyframes riseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .ok-ring { width: 84px; height: 84px; overflow: visible; }
+  .ok-ring .halo { fill: #2FBF7B; opacity: 0; transform-origin: 36px 36px; animation: okHalo 0.8s ease-out 0.22s both; }
+  .ok-ring .ring { fill: none; stroke: #2FBF7B; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 189; transform: rotate(-90deg); transform-origin: 36px 36px; animation: okDraw 0.42s ease-out both; --len: 189; }
+  .ok-ring .tick { fill: none; stroke: #2FBF7B; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; animation: okDraw 0.26s ease-out 0.3s both; --len: 40; }
+  @keyframes okDraw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+  @keyframes okHalo { 0% { opacity: 0.4; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.7); } }
+  .bravo-pop { animation: none; overflow: hidden; position: relative; }
+  .bravo-art { position: relative; width: 104px; height: 104px; margin: 6px auto 14px; }
+  .bravo-art .art { position: relative; animation: artIn 0.6s var(--spring) both; }
+  .bravo-art::before { content: ''; position: absolute; inset: -90px; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 184, 77, 0.3) 0 12deg, rgba(255, 184, 77, 0) 12deg 30deg); -webkit-mask: radial-gradient(circle, #000 25%, transparent 68%); mask: radial-gradient(circle, #000 25%, transparent 68%); animation: raysTurn 14s linear infinite; }
+  @keyframes raysTurn { to { transform: rotate(360deg); } }
+
+  /* ---- Humeur choisie, pause : le visage arrive avec trois ondes ---- */
+  .mood-pop { position: relative; width: 150px; height: 150px; animation: popOut 0.28s ease-in both; animation-delay: var(--out, 0.92s); }
+  .mood-pop .art { position: relative; animation: artIn 0.5s var(--spring) both; filter: drop-shadow(0 14px 22px rgba(30, 30, 90, 0.35)); }
+  .mood-pop i { position: absolute; inset: 14px; border-radius: 50%; border: 5px solid var(--wave, #FFB84D); opacity: 0; animation: wave 1s ease-out both; }
+  .mood-pop i:nth-child(2) { animation-delay: 0.14s; } .mood-pop i:nth-child(3) { animation-delay: 0.28s; }
+  @keyframes wave { 0% { transform: scale(0.7); opacity: 0.75; } 100% { transform: scale(2); opacity: 0; } }
+  @keyframes popOut { to { opacity: 0; transform: translateY(-24px) scale(0.9); } }
+  .mood-pop b { position: absolute; left: 0; right: 0; top: 100%; margin-top: 12px; text-align: center; font-family: var(--font-display); font-size: 1.7rem; color: var(--ink); }
+
+  /* ---- Respiration : une bulle vivante, des halos, et un anneau qui montre où on en est ---- */
+  .breath-stage { position: relative; width: 250px; height: 250px; max-width: 78vw; max-height: 78vw; display: flex; align-items: center; justify-content: center; margin: 2px 0 18px; }
+  .breath-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .breath-ring circle { fill: none; stroke-width: 6; stroke: rgba(21, 101, 122, 0.14); }
+  .breath-ring .fg { stroke: #14A3B8; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+  .breath-stage .breath-bubble { position: relative; width: 60%; height: 60%; margin: 0; background: radial-gradient(circle at 32% 26%, #E9FFFB 0%, #7BE6E4 38%, #2AA9DB 78%, #4F7BF0 100%); box-shadow: 0 16px 40px -10px rgba(35, 120, 200, 0.55), inset 0 -10px 26px rgba(60, 60, 200, 0.25); }
+  .breath-stage .breath-bubble i { position: absolute; inset: -11%; border-radius: 46% 54% 52% 48% / 52% 46% 54% 48%; background: rgba(66, 190, 220, 0.2); animation: blob 9s linear infinite; z-index: -1; }
+  .breath-stage .breath-bubble i + i { inset: -22%; background: rgba(80, 140, 245, 0.13); animation-duration: 14s; animation-direction: reverse; }
+  @keyframes blob { to { transform: rotate(360deg); } }
+
+  /* ---- Planning de l'enfant : le jour d'aujourd'hui seul ; « ⋯ » apparaît quand on touche une étape ---- */
+  .plan-day-head { display: none; }
+  .plan-simple .plan-day-head { display: block; margin: 0 0 12px; }
+  .plan-day-head .soft-btn { display: inline-flex; align-items: center; gap: 8px; margin: 0 8px 8px 0; width: auto; }
+  .plan-day-head p { margin: 2px 0 0; font-size: 0.84rem; font-weight: 500; color: var(--ink-soft); }
+  .plan-simple:not(.plan-days-open) #screen-planning .tabs { display: none; }
+  .plan-simple [data-row-id]:not(.touched) .row-more-btn { display: none; }
+  .plan-simple .row:not(.touched) { grid-template-columns: max(46px, 2.9rem) 1fr; }
+  .plan-simple .row.row--checkable:not(.touched) { grid-template-columns: max(46px, 2.9rem) 1fr 40px; }
+  .plan-simple .bedtime:not(.touched) .row-check-btn { right: 10px; }
+  .plan-simple .touched .row-more-btn { animation: artIn 0.35s var(--spring) both; }
+  /* Les étapes d'abord : la légende des couleurs et la note sur les horaires passent en bas */
+  .plan-simple #screen-planning.active { display: flex; flex-direction: column; }
+  .plan-simple #screen-planning .legend { order: 9; margin-top: 18px; }
+  .plan-simple #screen-planning .planning-note { order: 8; }
+  .plan-simple #screen-planning [data-row-id] { cursor: pointer; }
+
+  /* ---- Numéros d'aide ---- */
+  .num-card { display: flex; align-items: center; gap: 14px; background: var(--bg); border-radius: 18px; padding: 12px 14px; margin-bottom: 10px; color: var(--ink); text-decoration: none; text-align: left; transition: transform 0.22s var(--spring); }
+  .num-card:active { transform: scale(0.97); }
+  .num-card b { font-family: var(--font-display); font-size: 1.5rem; min-width: 3.6rem; color: var(--indigo); font-variant-numeric: tabular-nums; }
+  .num-card span { font-weight: 700; font-size: 0.95rem; line-height: 1.3; }
+  .num-card small { display: block; font-weight: 500; font-size: 0.84rem; color: var(--ink-soft); margin-top: 2px; }
+  .ui-dark .num-card b { color: #B9CEFF; }
+  .num-urgent { font-size: 0.9rem; font-weight: 600; line-height: 1.45; margin: 4px 0 14px; }
+  .num-urgent a { color: inherit; font-weight: 700; }
+
+  /* ---- Fenêtre de saisie de l'appli (remplace celles du navigateur) ---- */
+  .ask-card { background: var(--surface); border-radius: 26px; padding: 22px 20px 16px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3); animation: sheetUp 0.36s var(--ease-out); max-height: 88vh; overflow-y: auto; }
+  .ask-card .ask-title { font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; margin: 0 0 8px; color: var(--ink); }
+  .ask-card .ask-text { font-size: 0.9rem; font-weight: 500; line-height: 1.45; color: var(--ink-soft); margin: 0 0 12px; }
+  .ask-card .edit-input { min-height: 48px; text-align: center; font-size: 1rem; }
+  .ask-card .ask-err { min-height: 20px; margin: 4px 0 8px; color: #B3454A; font-weight: 600; font-size: 0.86rem; }
+  .ui-dark .ask-card .ask-err { color: #FF9CA1; }
+  .ask-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+  .ask-grid button { min-height: 48px; border: 2px solid transparent; border-radius: 14px; background: var(--bg); color: var(--ink); font: 700 1.05rem var(--font-main); cursor: pointer; }
+  .ask-grid button.on { border-color: var(--indigo); }
+
+  /* ---- Taille du texte, et zoom du téléphone : les 5 humeurs passent sur deux lignes au lieu de déborder ---- */
+  .planb-btn.ts-row { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; }
+  .planb-btn.ts-on { box-shadow: inset 0 0 0 2px var(--indigo); }
+  .ts-row b { min-width: 3rem; text-align: center; line-height: 1; }
+  @media (max-width: 560px) {
+    html.ts-xl .thermo-grid { grid-template-columns: repeat(6, 1fr); } html.ts-xl .thermo-btn { grid-column: span 2; } html.ts-xl .thermo-btn:nth-child(n+4) { grid-column: span 3; }
+    html.ts-xl .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 18em) {
+    .thermo-grid { grid-template-columns: repeat(6, 1fr); } .thermo-btn { grid-column: span 2; } .thermo-btn:nth-child(n+4) { grid-column: span 3; }
+    .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 14em) { .tool-duo { grid-template-columns: 1fr; flex-direction: column; } }
+
+  /* ---- Sources du guide parents ---- */
+  .gd-src { display: flex; gap: 8px; margin-top: 10px !important; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.82rem !important; font-weight: 500 !important; line-height: 1.45 !important; color: var(--ink-soft); white-space: normal !important; }
+  .gd-src svg { flex-shrink: 0; margin-top: 2px; }
+  .gd-src a { color: var(--indigo); font-weight: 600; }
+  .ui-dark .gd-src a { color: #B9CEFF; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .art, .row-more-btn, .now-tile, .sky-aur, .sky-shoot, .sky-l, .sky-balloon, .screen.active, #action-overlay, .planb-card, .ask-card, .nav-icon, .step-ok *, .bravo-pop *, .bravo-art::before, .mood-pop, .mood-pop *, .breath-bubble i { animation: none !important; }
+    .planb-btn, .planb-close, .soft-btn, .tool-tile, .thermo-btn, .now-done-btn, .num-card { transition: none !important; }
+    .sky-shoot { display: none; }
+    .breath-ring .fg { transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -1192,6 +1347,7 @@
         <span class="legend-item"><i class="dot cat-trajet"></i>Trajet / collège</span>
         <span class="legend-item"><i class="dot cat-dodo"></i>Coucher</span>
       </div>
+      <div id="plan-day-head" class="plan-day-head no-print"></div>
       <div id="weekend-note" class="weekend-note no-print"></div>
       <div class="tabs no-print">
         <button class="tab-btn" data-tab="lun">Lun</button>
@@ -1236,16 +1392,16 @@
         <p class="espace-part first">Gérer mes émotions</p>
         <p class="thermo-title">🌡️ Comment tu te sens maintenant ?</p>
         <div class="thermo-grid">
-          <button class="thermo-btn" style="background:var(--t1);" data-action="thermo" data-value="1"><span class="t-emoji">😄</span>Super</button>
-          <button class="thermo-btn" style="background:var(--t2);" data-action="thermo" data-value="2"><span class="t-emoji">🙂</span>Tranquille</button>
-          <button class="thermo-btn" style="background:var(--t3);" data-action="thermo" data-value="3"><span class="t-emoji">😐</span>Moyen</button>
-          <button class="thermo-btn" style="background:var(--t4);" data-action="thermo" data-value="4"><span class="t-emoji">😬</span>Nerveux</button>
-          <button class="thermo-btn" style="background:var(--t5);" data-action="thermo" data-value="5"><span class="t-emoji">🤯</span>Débordé</button>
+          <button class="thermo-btn" style="background:var(--t1);" data-action="thermo" data-value="1"><span class="t-emoji" data-art="m1">😄</span>Super</button>
+          <button class="thermo-btn" style="background:var(--t2);" data-action="thermo" data-value="2"><span class="t-emoji" data-art="m2">🙂</span>Tranquille</button>
+          <button class="thermo-btn" style="background:var(--t3);" data-action="thermo" data-value="3"><span class="t-emoji" data-art="m3">😐</span>Moyen</button>
+          <button class="thermo-btn" style="background:var(--t4);" data-action="thermo" data-value="4"><span class="t-emoji" data-art="m4">😬</span>Nerveux</button>
+          <button class="thermo-btn" style="background:var(--t5);" data-action="thermo" data-value="5"><span class="t-emoji" data-art="m5">🤯</span>Débordé</button>
         </div>
         <p class="thermo-message" id="thermo-message" aria-live="polite"></p>
         <div class="tool-duo">
-          <button class="tool-tile tool-calme" id="tool-calme-btn"><svg viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="44" cy="46" rx="26" ry="16" fill="#FFFFFF"/><circle cx="34" cy="36" r="14" fill="#FFFFFF"/><circle cx="52" cy="32" r="17" fill="#FFFFFF"/><rect x="18" y="44" width="54" height="18" rx="9" fill="#FFFFFF"/><path d="M33 43 q4 4 8 0 M49 43 q4 4 8 0" stroke="#123A5E" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="45" cy="53" rx="3" ry="3.4" fill="#123A5E"/><path d="M78 38 h20 a6 6 0 1 0 -6 -6 M80 50 h28 a7 7 0 1 1 -7 7 M82 62 h12" stroke="#3FA9BA" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="tool-title">Besoin de calme</span><span class="tool-sub">1 min pour apaiser ton corps</span></button>
-          <button class="tool-tile tool-chasseur" id="tool-chasseur-btn"><svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="20" cy="24" r="8" fill="#B39DDB" opacity="0.75"/><circle cx="30" cy="20" r="10" fill="#B39DDB" opacity="0.75"/><circle cx="40" cy="26" r="7" fill="#B39DDB" opacity="0.75"/><circle cx="16" cy="40" r="3" fill="#B39DDB" opacity="0.6"/><path d="M68 6 L96 16 V38 C96 54 84 66 68 73 C52 66 40 54 40 38 V16Z" fill="#7E57C2"/><path d="M68 14 L88 21 V38 C88 50 79 59 68 65 C57 59 48 50 48 38 V21Z" fill="#9575CD"/><polygon points="68,27 70.9,35.3 79.4,35.6 72.7,40.9 75,49 68,44.3 61,49 63.3,40.9 56.6,35.6 65.1,35.3" fill="#FFD54F"/><path d="M102 22 l8 -5 M104 36 h9 M102 50 l8 5" stroke="#7E57C2" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="tool-title">Chasseur de pensées</span><span class="tool-sub">Pour une pensée qui inquiète</span></button>
+          <button class="tool-tile tool-calme" id="tool-calme-btn"><span class="tool-art" data-art="calme"></span><span class="tool-title">Besoin de calme</span><span class="tool-sub">1 min pour apaiser ton corps</span></button>
+          <button class="tool-tile tool-chasseur" id="tool-chasseur-btn"><span class="tool-art" data-art="bouclier"></span><span class="tool-title">Chasseur de pensées</span><span class="tool-sub">Pour une pensée qui inquiète</span></button>
         </div>
       </div>
 
@@ -1254,8 +1410,8 @@
         <p class="espace-part first">Exprimer mes émotions</p>
         <div class="parent-fiertes" id="parent-fiertes"></div>
         <div class="tool-duo">
-          <button class="tool-tile tool-fierte" id="victoire-btn"><svg viewBox="0 0 120 80" aria-hidden="true"><polygon points="60,14 66.5,31.1 84.7,32 70.5,43.4 75.3,61 60,51 44.7,61 49.5,43.4 35.3,32 53.5,31.1" fill="#F5A623"/><path d="M22 20 v10 M17 25 h10 M98 48 v8 M94 52 h8" stroke="#F5A623" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="100" cy="22" r="3" fill="#F5A623"/><circle cx="20" cy="56" r="2.5" fill="#F5A623"/></svg><span class="tool-title">Ajouter une fierté du jour</span></button>
-          <button class="tool-tile tool-relire" data-action="open-mur"><svg viewBox="0 0 120 80" aria-hidden="true"><polygon points="60,4 62,9.2 67.6,9.5 63.2,13 64.7,18.5 60,15.4 55.3,18.5 56.8,13 52.4,9.5 58,9.2" fill="#E0703A"/><path d="M24 28 C36 22 50 24 60 32 V72 C50 64 36 62 24 68Z" fill="#FFFFFF"/><path d="M96 28 C84 22 70 24 60 32 V72 C70 64 84 62 96 68Z" fill="#FFF7EC"/><path d="M60 32 V72" stroke="#E0703A" stroke-width="2.5" fill="none"/><path d="M32 38 q10 -3 20 2 M32 47 q10 -3 20 2 M32 56 q10 -3 20 2 M68 40 q10 -5 20 -2 M68 49 q10 -5 20 -2 M68 58 q10 -5 20 -2" stroke="#E8A27E" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="tool-title">Relire mes fiertés</span></button>
+          <button class="tool-tile tool-fierte" id="victoire-btn"><span class="tool-art" data-art="fierte"></span><span class="tool-title">Ajouter une fierté du jour</span></button>
+          <button class="tool-tile tool-relire" data-action="open-mur"><span class="tool-art" data-art="mur"></span><span class="tool-title">Relire mes fiertés</span></button>
         </div>
         <button class="reussites-btn" id="reussites-btn" data-action="open-reussites">🏅 Mes réussites</button>
       </div>
@@ -1297,6 +1453,7 @@
 
   <div id="profile-screen" class="profile-screen no-print"></div>
 
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true" focusable="false"><defs><linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFCB52"/><stop offset="1" stop-color="#FF7A3D"/></linearGradient><linearGradient id="g-coral" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF9A84"/><stop offset="1" stop-color="#EE3F7C"/></linearGradient><linearGradient id="g-teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#45E3D0"/><stop offset="1" stop-color="#1689CC"/></linearGradient><linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#62BEFF"/><stop offset="1" stop-color="#3A56F5"/></linearGradient><linearGradient id="g-violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#AD92FF"/><stop offset="1" stop-color="#6437EC"/></linearGradient><linearGradient id="g-green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#74E8A6"/><stop offset="1" stop-color="#0E9A6E"/></linearGradient><linearGradient id="g-night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6675F2"/><stop offset="1" stop-color="#231C68"/></linearGradient><linearGradient id="g-pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF9FD6"/><stop offset="1" stop-color="#B93FD9"/></linearGradient><linearGradient id="g-slate" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9DB0D6"/><stop offset="1" stop-color="#4A5A8A"/></linearGradient><linearGradient id="g-sun" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF09A"/><stop offset="1" stop-color="#FFB82E"/></linearGradient><linearGradient id="g-plum" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E3B5FF"/><stop offset="1" stop-color="#9B4DF0"/></linearGradient><linearGradient id="g-sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#CFE0FF"/><stop offset="1" stop-color="#8FB2F5"/></linearGradient><linearGradient id="g-orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFD08A"/><stop offset="1" stop-color="#FF9457"/></linearGradient><linearGradient id="g-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF9D94"/><stop offset="1" stop-color="#F2496B"/></linearGradient><linearGradient id="g-lilac" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DCCBFF"/><stop offset="1" stop-color="#A98BFA"/></linearGradient><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".82"/></linearGradient><linearGradient id="gmoon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF6CF"/><stop offset="1" stop-color="#FFCF5E"/></linearGradient><linearGradient id="gsh" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>
   <div id="action-overlay" class="overlay no-print" role="dialog" aria-modal="true"><div id="action-overlay-content"></div></div>
 
   <div id="relax-overlay" class="relax-overlay no-print">
@@ -1314,7 +1471,7 @@
       </div>
       <!-- Temps 2 : la respiration, seule à l'écran -->
       <div id="relax-step-breathe" class="relax-step" style="display:none;">
-        <div class="breath-bubble"></div>
+        <div class="breath-stage"><svg class="breath-ring" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="106"/><circle class="fg" id="breath-ring" cx="110" cy="110" r="106" pathLength="100"/></svg><div class="breath-bubble"><i></i><i></i></div></div>
         <p class="breath-label" id="breath-label" style="margin-bottom:6px;">Inspire...</p>
         <p class="relax-hint" id="breath-count" style="margin-bottom:18px;"></p>
         <p class="relax-hint">Environ 1 minute.</p>
@@ -1325,7 +1482,7 @@
 
   <div id="bedtime-overlay" class="bedtime-overlay no-print">
     <div class="bedtime-overlay-card">
-      <div class="bedtime-overlay-emoji">🔔</div>
+      <div class="bedtime-overlay-emoji" data-art="cloche">🔔</div>
       <p class="bedtime-overlay-text">C'est l'heure !</p>
       <button id="bedtime-overlay-close" class="bedtime-overlay-close">Fermer</button>
       <button id="step-snooze-btn" class="btn-quiet" style="display:none;">⏱️ J'ai besoin de 5 min de plus</button>
@@ -1336,7 +1493,7 @@
   <div id="code-overlay" class="bedtime-overlay no-print" style="z-index:1500;" role="dialog" aria-modal="true" aria-labelledby="code-title">
     <div class="bedtime-overlay-card" style="background:var(--surface); width:100%;">
       <p class="bedtime-overlay-text" id="code-title" style="color:var(--ink); margin-bottom:12px;">Code parent</p>
-      <input id="code-input" class="edit-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="code-title" style="text-align:center; letter-spacing:0.2em; min-height:48px;">
+      <div id="code-slot"></div>
       <p class="settings-status" id="code-error" style="min-height:20px; margin:0 0 10px; color:#B3454A; font-weight:600;"></p>
       <button id="code-ok" class="planb-close" style="margin-bottom:0;">Valider</button>
       <button id="code-cancel" class="btn-quiet">Annuler</button>
@@ -1667,19 +1824,19 @@
     "Faire une pause ou demander de l'aide, ce sont de vraies stratégies.",
     "Tu as le droit d'avancer à ton rythme.",
   ];
-  const MOOD_ANIMATIONS = {
-    1: { emoji: '☀️', anim: 'anim-sun-burst', duration: 1200 },
-    2: { emoji: '🕺', anim: 'anim-dance', duration: 1200 },
-    3: { emoji: '🌤️', anim: 'anim-gentle-pulse', duration: 900 },
-  };
+  /* Le visage choisi arrive avec trois ondes de sa couleur, puis s'efface */
+  const MOOD_ANIMATIONS = { 1: { wave: '#FFB23E', duration: 1200 }, 2: { wave: '#3CC98C', duration: 1200 }, 3: { wave: '#9DB9FA', duration: 900 } };
+  function showPop(art, wave, duration, text, callback) {
+    const overlay = document.createElement('div');
+    overlay.className = 'mood-anim-overlay';
+    overlay.innerHTML = '<div class="mood-pop" style="--wave:' + wave + '; --out:' + (duration / 1000 - 0.28) + 's;"><i></i><i></i><i></i>' + artHtml(art) + (text ? '<b>' + text + '</b>' : '') + '</div>';
+    document.body.appendChild(overlay);
+    setTimeout(function () { overlay.remove(); if (callback) callback(); }, duration);
+  }
   function showMoodAnimation(value, callback) {
     const conf = MOOD_ANIMATIONS[value];
     if (!conf || prefersReducedMotion()) { if (callback) callback(); return; }
-    const overlay = document.createElement('div');
-    overlay.className = 'mood-anim-overlay';
-    overlay.innerHTML = '<span class="mood-anim-emoji ' + conf.anim + '">' + conf.emoji + '</span>';
-    document.body.appendChild(overlay);
-    setTimeout(function () { overlay.remove(); if (callback) callback(); }, conf.duration);
+    showPop('m' + value, conf.wave, conf.duration, '', callback);
   }
   /* Messages de réussite : valoriser l'action/la stratégie utilisée, jamais la disparition de l'inquiétude */
   const CHASSEUR_DONE_MESSAGES = [
@@ -1813,6 +1970,125 @@
   };
   function icon(name, size) { const s = size || 22; return '<svg class="ic" viewBox="0 0 24 24" width="' + s + '" height="' + s + '" aria-hidden="true">' + (ICON_PATHS[name] || '') + '</svg>'; }
 
+  /* ================== V54 : IMAGES ==================
+     Une seule banque de dessins. L'emoji choisi par le parent reste la référence : s'il a un dessin, on affiche le dessin ;
+     sinon, l'emoji s'affiche comme avant. Rien n'est changé dans la base. */
+  const ART = {"petitdej":["amber","<circle cx=\"35\" cy=\"42\" r=\"9\" fill=\"#fff\" fill-opacity=\".42\"/><circle cx=\"50\" cy=\"36\" r=\"11\" fill=\"#fff\" fill-opacity=\".42\"/><circle cx=\"64\" cy=\"42\" r=\"8\" fill=\"#fff\" fill-opacity=\".42\"/><path d=\"M19 46 H77 C77 64 65 75 48 75 C31 75 19 64 19 46Z\" fill=\"url(#gw)\"/><path d=\"M28 56 C31 63 37 67 44 68\" fill=\"none\" stroke=\"#FF9B4A\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"repas":["coral","<circle cx=\"48\" cy=\"48\" r=\"25\" fill=\"#fff\" fill-opacity=\".42\"/><circle cx=\"48\" cy=\"48\" r=\"15\" fill=\"url(#gw)\"/><path d=\"M20 24 V36 M14 24 V33 C14 41 26 41 26 33 V24 M20 40 V74\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M77 74 V24 C69 29 68 43 71 52 H77\" fill=\"url(#gw)\" stroke=\"#fff\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>"],"gouter":["coral","<path d=\"M48 36 C38 27 20 32 20 53 C20 69 32 79 40 79 C44 79 45 77 48 77 C51 77 52 79 56 79 C64 79 76 69 76 53 C76 32 58 27 48 36Z\" fill=\"url(#gw)\"/><path d=\"M49 32 C50 20 60 15 70 17 C70 28 60 34 49 32Z\" fill=\"#8CF0B4\"/><path d=\"M29 53 C29 46 33 42 38 41\" fill=\"none\" stroke=\"#FF9AA8\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"eau":["blue","<path d=\"M28 20 H68 L63 73 a6 6 0 0 1 -6 5 H39 a6 6 0 0 1 -6 -5Z\" fill=\"#fff\" fill-opacity=\".42\"/><path d=\"M30.5 44 C38 38 44 50 52 44 C58 40 62 42 65.7 44 L63 73 a6 6 0 0 1 -6 5 H39 a6 6 0 0 1 -6 -5Z\" fill=\"url(#gw)\"/><circle cx=\"56\" cy=\"58\" r=\"3.5\" fill=\"#8CCBFF\"/><circle cx=\"43\" cy=\"65\" r=\"2.5\" fill=\"#8CCBFF\"/>"],"cuisine":["coral","<path d=\"M36 30 q-5 -6 0 -11 M48 28 q-5 -6 0 -11 M60 30 q-5 -6 0 -11\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\"0.55\"/><rect x=\"12\" y=\"46\" width=\"72\" height=\"9\" rx=\"4.5\" fill=\"#fff\" fill-opacity=\".42\"/><path d=\"M22 42 H74 V66 a11 11 0 0 1 -11 11 H33 a11 11 0 0 1 -11 -11Z\" fill=\"url(#gw)\"/><rect x=\"20\" y=\"37\" width=\"56\" height=\"7\" rx=\"3.5\" fill=\"#fff\"/>"],"dents":["teal","<path d=\"M30 25 C38 19 44 25 48 25 C52 25 58 19 66 25 C76 32 72 48 68 56 C65 64 64 77 57 77 C51 77 53 61 48 61 C43 61 45 77 39 77 C32 77 31 64 28 56 C24 48 20 32 30 25Z\" fill=\"url(#gw)\"/><path d=\"M31 41 C30 35 33 31 38 31\" fill=\"none\" stroke=\"#7FE3E0\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M75 15 Q75 25 85 25 Q75 25 75 35 Q75 25 65 25 Q75 25 75 15Z\" fill=\"#fff\"/><path d=\"M20 62 Q20 68 26 68 Q20 68 20 74 Q20 68 14 68 Q20 68 20 62Z\" fill=\"#fff\"/>"],"douche":["blue","<path d=\"M22 79 V32 C22 14 48 14 48 32\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\"0.55\"/><path d=\"M26 48 C26 28 70 28 70 48Z\" fill=\"url(#gw)\"/><path d=\"M33 58 V64 M48 58 V64 M63 58 V64 M40 72 V78 M55 72 V78\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"habillage":["violet","<path d=\"M35 20 L15 31 L22 48 L31 44 V72 a5 5 0 0 0 5 5 H60 a5 5 0 0 0 5 -5 V44 L74 48 L81 31 L61 20 C57 29 39 29 35 20Z\" fill=\"url(#gw)\"/><path d=\"M35 20 C39 29 57 29 61 20 L66 22.7 C60 37 36 37 30 22.7Z\" fill=\"#B79BFF\"/><polygon points=\"48.0,48.0 50.6,53.4 56.6,54.2 52.3,58.4 53.3,64.3 48.0,61.5 42.7,64.3 43.7,58.4 39.4,54.2 45.4,53.4\" fill=\"#A07BFF\" stroke-linejoin=\"round\"/>"],"pyjama":["night","<path d=\"M35 20 L15 31 L22 48 L31 44 V72 a5 5 0 0 0 5 5 H60 a5 5 0 0 0 5 -5 V44 L74 48 L81 31 L61 20 L48 33Z\" fill=\"url(#gw)\"/><path d=\"M50 42 a12 12 0 1 0 9 19 a10 10 0 0 1 -9 -19Z\" fill=\"#6C73F0\"/><path d=\"M76 11 Q76 18 83 18 Q76 18 76 25 Q76 18 69 18 Q76 18 76 11Z\" fill=\"#FFE27A\"/>"],"cheveux":["pink","<rect x=\"18\" y=\"30\" width=\"60\" height=\"16\" rx=\"8\" fill=\"url(#gw)\"/><path d=\"M24 46 V66 M33 46 V66 M42 46 V66 M51 46 V66 M60 46 V66\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"66\" y=\"30\" width=\"12\" height=\"16\" rx=\"6\" fill=\"#fff\" fill-opacity=\".42\"/>"],"soin":["teal","<g transform=\"rotate(-40 48 48)\"><rect x=\"16\" y=\"34\" width=\"64\" height=\"28\" rx=\"14\" fill=\"#fff\" fill-opacity=\".42\"/><path d=\"M48 34 H66 a14 14 0 0 1 0 28 H48Z\" fill=\"url(#gw)\"/><path d=\"M26 43 H38\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"],"ranger":["green","<path d=\"M22 42 L48 30 L74 42 L48 54Z\" fill=\"#fff\" fill-opacity=\".42\"/><path d=\"M20 44 L48 57 V80 L24 69 a6 6 0 0 1 -4 -6Z\" fill=\"url(#gw)\"/><path d=\"M76 44 L48 57 V80 L72 69 a6 6 0 0 0 4 -6Z\" fill=\"#fff\" fill-opacity=\".68\"/><path d=\"M39 24 L46 31 L60 16\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"coucher":["night","<path d=\"M57 17 A32 32 0 1 0 80 61 A27 27 0 0 1 57 17Z\" fill=\"url(#gmoon)\"/><path d=\"M73 21 Q73 30 82 30 Q73 30 73 39 Q73 30 64 30 Q73 30 73 21Z\" fill=\"#fff\"/><path d=\"M62 41 Q62 46 67 46 Q62 46 62 51 Q62 46 57 46 Q62 46 62 41Z\" fill=\"#fff\"/><path d=\"M83 42 Q83 46 87 46 Q83 46 83 50 Q83 46 79 46 Q83 46 83 42Z\" fill=\"#fff\"/>"],"lit":["night","<rect x=\"14\" y=\"26\" width=\"7\" height=\"50\" rx=\"3.5\" fill=\"url(#gw)\"/><rect x=\"14\" y=\"60\" width=\"68\" height=\"8\" rx=\"4\" fill=\"url(#gw)\"/><rect x=\"75\" y=\"50\" width=\"7\" height=\"26\" rx=\"3.5\" fill=\"url(#gw)\"/><path d=\"M24 56 C24 46 30 44 36 44 H66 C74 44 78 50 78 58 H24Z\" fill=\"#fff\" fill-opacity=\".42\"/><rect x=\"25\" y=\"38\" width=\"22\" height=\"13\" rx=\"6.5\" fill=\"url(#gw)\"/><path d=\"M64 18 Q64 26 72 26 Q64 26 64 34 Q64 26 56 26 Q64 26 64 18Z\" fill=\"#FFE27A\"/>"],"depart":["green","<path d=\"M37 24 C37 12 59 12 59 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\"0.6\"/><path d=\"M24 42 C24 28 34 22 48 22 C62 22 72 28 72 42 V70 a9 9 0 0 1 -9 9 H33 a9 9 0 0 1 -9 -9Z\" fill=\"url(#gw)\"/><rect x=\"15\" y=\"46\" width=\"9\" height=\"24\" rx=\"4.5\" fill=\"#fff\" fill-opacity=\".42\"/><rect x=\"72\" y=\"46\" width=\"9\" height=\"24\" rx=\"4.5\" fill=\"#fff\" fill-opacity=\".42\"/><rect x=\"32\" y=\"51\" width=\"32\" height=\"20\" rx=\"6\" fill=\"#3CC98C\"/><path d=\"M42 60 H54\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M39 36 H57\" fill=\"none\" stroke=\"#3CC98C\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"ecole":["blue","<path d=\"M48 22 V12 M48 12 H61 L57 16.5 L61 21 H48\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"#fff\"/><path d=\"M16 46 H80 V76 H16Z\" fill=\"#fff\" fill-opacity=\".42\"/><path d=\"M48 24 L68 40 V76 H28 V40Z\" fill=\"url(#gw)\"/><path d=\"M42 76 V64 a6 6 0 0 1 12 0 V76Z\" fill=\"#4A7BFF\"/><circle cx=\"48\" cy=\"46\" r=\"6\" fill=\"#4A7BFF\"/><path d=\"M20 56 H24 M20 66 H24 M72 56 H76 M72 66 H76\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"bus":["amber","<rect x=\"16\" y=\"22\" width=\"64\" height=\"48\" rx=\"11\" fill=\"url(#gw)\"/><rect x=\"23\" y=\"30\" width=\"22\" height=\"17\" rx=\"5\" fill=\"#FFA04A\"/><rect x=\"51\" y=\"30\" width=\"22\" height=\"17\" rx=\"5\" fill=\"#FFA04A\"/><path d=\"M24 58 H31 M65 58 H72\" fill=\"none\" stroke=\"#FF8A3D\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"31\" cy=\"72\" r=\"7.5\" fill=\"#fff\"/><circle cx=\"65\" cy=\"72\" r=\"7.5\" fill=\"#fff\"/><circle cx=\"31\" cy=\"72\" r=\"3\" fill=\"#FF8A3D\"/><circle cx=\"65\" cy=\"72\" r=\"3\" fill=\"#FF8A3D\"/>"],"velo":["teal","<circle cx=\"28\" cy=\"60\" r=\"16\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\"0.6\"/><circle cx=\"68\" cy=\"60\" r=\"16\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\"0.6\"/><path d=\"M28 60 L40 36 H60 L68 60 M40 36 L49 60 H28 M49 60 L60 36 L57 26 H66 M34 30 H45\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"voiture":["slate","<path d=\"M22 46 L29 29 a8 8 0 0 1 7 -5 H60 a8 8 0 0 1 7 5 L74 46Z\" fill=\"#fff\" fill-opacity=\".42\"/><path d=\"M15 54 a9 9 0 0 1 9 -9 H72 a9 9 0 0 1 9 9 V69 H15Z\" fill=\"url(#gw)\"/><rect x=\"19\" y=\"66\" width=\"13\" height=\"12\" rx=\"4\" fill=\"#fff\"/><rect x=\"64\" y=\"66\" width=\"13\" height=\"12\" rx=\"4\" fill=\"#fff\"/><circle cx=\"27\" cy=\"56\" r=\"4.5\" fill=\"#FFE27A\"/><circle cx=\"69\" cy=\"56\" r=\"4.5\" fill=\"#FFE27A\"/><path d=\"M40 57 H56\" fill=\"none\" stroke=\"#7C8DB8\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"devoirs":["violet","<rect x=\"19\" y=\"17\" width=\"46\" height=\"62\" rx=\"9\" fill=\"#fff\" fill-opacity=\".42\"/><rect x=\"25\" y=\"17\" width=\"42\" height=\"62\" rx=\"8\" fill=\"url(#gw)\"/><path d=\"M34 32 H57 M34 43 H57 M34 54 H46\" fill=\"none\" stroke=\"#B79BFF\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"rotate(42 66 60)\"><path d=\"M60 32 a6 6 0 0 1 12 0 V68 L66 80 L60 68Z\" fill=\"#FFE27A\"/><path d=\"M60 68 H72 L66 80Z\" fill=\"#fff\"/><path d=\"M60 40 H72\" stroke=\"#FF9D5C\" stroke-width=\"5\"/></g>"],"lire":["pink","<path d=\"M14 28 C26 21 38 23 48 31 V77 C38 69 26 68 14 73Z\" fill=\"url(#gw)\"/><path d=\"M82 28 C70 21 58 23 48 31 V77 C58 69 70 68 82 73Z\" fill=\"#fff\" fill-opacity=\".68\"/><path d=\"M23 38 C29 36 35 37 40 40 M23 49 C29 47 35 48 40 51\" fill=\"none\" stroke=\"#F2A0E0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 24 V46 L68 41 L74 46 V24.5Z\" fill=\"#FFE27A\"/>"],"ordi":["slate","<rect x=\"20\" y=\"22\" width=\"56\" height=\"40\" rx=\"7\" fill=\"url(#gw)\"/><rect x=\"26\" y=\"28\" width=\"44\" height=\"28\" rx=\"3\" fill=\"#5F72A8\"/><path d=\"M38 36 L32 42 L38 48 M58 36 L64 42 L58 48 M51 34 L45 50\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M11 66 H85 a8 8 0 0 1 -8 8 H19 a8 8 0 0 1 -8 -8Z\" fill=\"#fff\" fill-opacity=\".42\"/>"],"calcul":["violet","<rect x=\"25\" y=\"15\" width=\"46\" height=\"66\" rx=\"10\" fill=\"url(#gw)\"/><rect x=\"32\" y=\"22\" width=\"32\" height=\"14\" rx=\"4\" fill=\"#8E6BFF\"/><circle cx=\"36\" cy=\"46\" r=\"4\" fill=\"#B79BFF\"/><circle cx=\"48\" cy=\"46\" r=\"4\" fill=\"#B79BFF\"/><circle cx=\"60\" cy=\"46\" r=\"4\" fill=\"#B79BFF\"/><circle cx=\"36\" cy=\"58\" r=\"4\" fill=\"#B79BFF\"/><circle cx=\"48\" cy=\"58\" r=\"4\" fill=\"#B79BFF\"/><circle cx=\"60\" cy=\"58\" r=\"4\" fill=\"#B79BFF\"/><circle cx=\"36\" cy=\"70\" r=\"4\" fill=\"#B79BFF\"/><circle cx=\"48\" cy=\"70\" r=\"4\" fill=\"#B79BFF\"/><circle cx=\"60\" cy=\"70\" r=\"4\" fill=\"#FFB03A\"/>"],"jeuvideo":["violet","<path d=\"M30 32 H66 C80 32 86 50 85 63 C84 75 72 76 66 66 L63 61 H33 L30 66 C24 76 12 75 11 63 C10 50 16 32 30 32Z\" fill=\"url(#gw)\"/><path d=\"M31 41 V53 M25 47 H37\" fill=\"none\" stroke=\"#7C4DFF\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"60\" cy=\"50\" r=\"4\" fill=\"#FF6FA8\"/><circle cx=\"69\" cy=\"43\" r=\"4\" fill=\"#3FCFC0\"/>"],"foot":["green","<circle cx=\"48\" cy=\"48\" r=\"31\" fill=\"url(#gw)\"/><polygon points=\"48.0,37.0 58.5,44.6 54.5,56.9 41.5,56.9 37.5,44.6\" fill=\"#159C70\"/><path d=\"M48.0 37.0 L48.0 26.0 M58.5 44.6 L68.9 41.2 M54.5 56.9 L60.9 65.8 M41.5 56.9 L35.1 65.8 M37.5 44.6 L27.1 41.2\" fill=\"none\" stroke=\"#159C70\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M38 21 L48 26 L58 21 M75.5 36 L69 41 L71 51 M64.5 73 L61 66 L51 77 M31.5 73 L35 66 L45 77 M20.5 36 L27 41 L25 51\" fill=\"none\" stroke=\"#159C70\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"sport":["amber","<circle cx=\"48\" cy=\"48\" r=\"31\" fill=\"url(#gw)\"/><path d=\"M48 17 V79 M17 48 H79 M27 25 C39 38 39 58 27 71 M69 25 C57 38 57 58 69 71\" fill=\"none\" stroke=\"#FF8A3D\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"bouger":["coral","<circle cx=\"58\" cy=\"21\" r=\"8.5\" fill=\"#fff\"/><path d=\"M53 36 L39 41 L33 53 M53 36 L48 56 L60 65 L57 81 M48 56 L40 69 L25 71 M53 36 L63 48 L75 47\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13 36 H25 M10 49 H21\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\"0.55\"/>"],"musique":["pink","<path d=\"M20 56 V48 C20 12 76 12 76 48 V56\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\"0.6\"/><rect x=\"13\" y=\"49\" width=\"20\" height=\"30\" rx=\"10\" fill=\"url(#gw)\"/><rect x=\"63\" y=\"49\" width=\"20\" height=\"30\" rx=\"10\" fill=\"url(#gw)\"/><path d=\"M42 64 V58 M48 68 V52 M54 64 V58\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"dessiner":["coral","<path d=\"M15 70 C28 56 34 82 48 68 C58 58 64 74 80 66\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\"0.55\"/><path d=\"M72 17 a7 7 0 0 1 8 8 L54 55 L43 44Z\" fill=\"url(#gw)\"/><path d=\"M41 46 L52 57 C50 67 38 69 29 65 C36 62 34 50 41 46Z\" fill=\"#FFE27A\"/>"],"film":["night","<rect x=\"16\" y=\"38\" width=\"64\" height=\"40\" rx=\"8\" fill=\"url(#gw)\"/><path d=\"M42 48 V68 L59 58Z\" fill=\"#5B57D8\"/><g transform=\"rotate(-11 18 34)\"><rect x=\"16\" y=\"22\" width=\"64\" height=\"13\" rx=\"4\" fill=\"#fff\" fill-opacity=\".42\"/><path d=\"M27 22 L35 35 M43 22 L51 35 M59 22 L67 35\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"],"tele":["blue","<path d=\"M36 80 H60\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\"0.6\"/><rect x=\"13\" y=\"22\" width=\"70\" height=\"48\" rx=\"10\" fill=\"url(#gw)\"/><rect x=\"20\" y=\"29\" width=\"56\" height=\"34\" rx=\"5\" fill=\"#3F6BFF\"/><path d=\"M42 38 V54 L56 46Z\" fill=\"#fff\"/>"],"amis":["teal","<circle cx=\"64\" cy=\"34\" r=\"11\" fill=\"#fff\" fill-opacity=\".42\"/><path d=\"M50 74 C50 56 56 50 65 50 C76 50 84 58 84 74Z\" fill=\"#fff\" fill-opacity=\".42\"/><circle cx=\"37\" cy=\"33\" r=\"13\" fill=\"url(#gw)\"/><path d=\"M14 77 C14 58 24 50 37 50 C50 50 60 58 60 77Z\" fill=\"url(#gw)\"/>"],"dehors":["green","<circle cx=\"68\" cy=\"26\" r=\"10\" fill=\"#FFE27A\"/><path d=\"M10 76 L38 32 L66 76Z\" fill=\"url(#gw)\"/><path d=\"M42 76 L62 46 L86 76Z\" fill=\"#fff\" fill-opacity=\".62\"/><path d=\"M29.5 45 L38 32 L46.5 45 L41 50 L37 45 L33 50Z\" fill=\"#8CF0B4\"/>"],"construire":["amber","<rect x=\"18\" y=\"50\" width=\"28\" height=\"26\" rx=\"6\" fill=\"url(#gw)\"/><rect x=\"50\" y=\"50\" width=\"28\" height=\"26\" rx=\"6\" fill=\"#fff\" fill-opacity=\".42\"/><rect x=\"34\" y=\"22\" width=\"28\" height=\"26\" rx=\"6\" fill=\"url(#gw)\"/><path d=\"M28 63 H36 M44 35 H52\" fill=\"none\" stroke=\"#FF9B4A\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M60 63 H68\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"animal":["amber","<ellipse cx=\"27\" cy=\"42\" rx=\"8\" ry=\"10.5\" fill=\"url(#gw)\"/><ellipse cx=\"69\" cy=\"42\" rx=\"8\" ry=\"10.5\" fill=\"url(#gw)\"/><ellipse cx=\"39\" cy=\"27\" rx=\"8\" ry=\"10.5\" fill=\"url(#gw)\"/><ellipse cx=\"57\" cy=\"27\" rx=\"8\" ry=\"10.5\" fill=\"url(#gw)\"/><path d=\"M48 45 C61 45 72 59 70 70 C68 80 56 74 48 74 C40 74 28 80 26 70 C24 59 35 45 48 45Z\" fill=\"url(#gw)\"/>"],"libre":["pink","<g transform=\"rotate(12 56 56)\"><rect x=\"38\" y=\"38\" width=\"40\" height=\"40\" rx=\"10\" fill=\"#fff\" fill-opacity=\".42\"/></g><g transform=\"rotate(-10 40 42)\"><rect x=\"18\" y=\"20\" width=\"44\" height=\"44\" rx=\"11\" fill=\"url(#gw)\"/><circle cx=\"30\" cy=\"32\" r=\"4.5\" fill=\"#D24FD6\"/><circle cx=\"50\" cy=\"52\" r=\"4.5\" fill=\"#D24FD6\"/><circle cx=\"40\" cy=\"42\" r=\"4.5\" fill=\"#D24FD6\"/></g>"],"cadeau":["pink","<rect x=\"20\" y=\"44\" width=\"56\" height=\"34\" rx=\"7\" fill=\"url(#gw)\"/><rect x=\"15\" y=\"33\" width=\"66\" height=\"14\" rx=\"6\" fill=\"#fff\"/><path d=\"M48 33 V78\" stroke=\"#D24FD6\" stroke-width=\"8\"/><path d=\"M48 32 C36 32 28 26 32 19 C37 12 48 22 48 32 C48 22 59 12 64 19 C68 26 60 32 48 32Z\" fill=\"#fff\" fill-opacity=\".42\" stroke=\"#fff\" stroke-width=\"4\"/>"],"maison":["green","<path d=\"M48 17 L82 45 a3 3 0 0 1 -2 5 H16 a3 3 0 0 1 -2 -5Z\" fill=\"url(#gw)\"/><path d=\"M23 50 H73 V71 a7 7 0 0 1 -7 7 H30 a7 7 0 0 1 -7 -7Z\" fill=\"#fff\" fill-opacity=\".68\"/><path d=\"M48 73 C36 65 35 55 42 54 C46 54 48 57 48 59 C48 57 50 54 54 54 C61 55 60 65 48 73Z\" fill=\"#12A474\"/>"],"pause":["teal","<circle cx=\"48\" cy=\"48\" r=\"31\" fill=\"#fff\" fill-opacity=\".42\"/><rect x=\"35\" y=\"33\" width=\"9\" height=\"30\" rx=\"4.5\" fill=\"#fff\"/><rect x=\"52\" y=\"33\" width=\"9\" height=\"30\" rx=\"4.5\" fill=\"#fff\"/>"],"calme":["teal","<circle cx=\"37\" cy=\"41\" r=\"14\" fill=\"url(#gw)\"/><circle cx=\"54\" cy=\"36\" r=\"17\" fill=\"url(#gw)\"/><rect x=\"17\" y=\"40\" width=\"60\" height=\"21\" rx=\"10.5\" fill=\"url(#gw)\"/><path d=\"M22 71 H58 a6 6 0 1 1 -6 6 M66 71 H76\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\"0.75\"/><path d=\"M38 46 q4 4 8 0 M52 46 q4 4 8 0\" fill=\"none\" stroke=\"#1590C9\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"bouclier":["violet","<path d=\"M48 13 L77 24 V46 C77 64 64 76 48 83 C32 76 19 64 19 46 V24Z\" fill=\"#fff\" fill-opacity=\".42\"/><path d=\"M48 22 L69 30 V46 C69 59 60 68 48 74 C36 68 27 59 27 46 V30Z\" fill=\"url(#gw)\"/><polygon points=\"48.0,34.0 52.1,42.3 61.3,43.7 54.7,50.2 56.2,59.3 48.0,55.0 39.8,59.3 41.3,50.2 34.7,43.7 43.9,42.3\" fill=\"#FFB627\" stroke-linejoin=\"round\"/>"],"fierte":["amber","<path d=\"M28 24 H68 V40 C68 54 60 61 48 61 C36 61 28 54 28 40Z\" fill=\"url(#gw)\"/><path d=\"M28 30 H17 C17 43 22 48 30 48 M68 30 H79 C79 43 74 48 66 48\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\"0.6\"/><path d=\"M48 61 V70 M36 76 H60\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"48.0,31.0 50.9,37.0 57.5,37.9 52.8,42.5 53.9,49.1 48.0,46.0 42.1,49.1 43.2,42.5 38.5,37.9 45.1,37.0\" fill=\"#FF9B3D\" stroke-linejoin=\"round\"/>"],"mur":["coral","<rect x=\"24\" y=\"14\" width=\"50\" height=\"64\" rx=\"9\" fill=\"#fff\" fill-opacity=\".42\"/><rect x=\"18\" y=\"19\" width=\"50\" height=\"62\" rx=\"9\" fill=\"url(#gw)\"/><path d=\"M43 63 C28 53 27 40 36 39 C41 39 43 43 43 45 C43 43 45 39 50 39 C59 40 58 53 43 63Z\" fill=\"#F4577F\"/>"],"aide":["coral","<circle cx=\"48\" cy=\"48\" r=\"32\" fill=\"url(#gw)\"/><circle cx=\"48\" cy=\"48\" r=\"13\" fill=\"#F4577F\"/><path d=\"M27 27 L38.5 38.5 M69 27 L57.5 38.5 M27 69 L38.5 57.5 M69 69 L57.5 57.5\" stroke=\"#F4577F\" stroke-width=\"9\"/>"],"cloche":["amber","<path d=\"M48 17 C32 17 27 30 27 44 C27 56 22 60 20 66 H76 C74 60 69 56 69 44 C69 30 64 17 48 17Z\" fill=\"url(#gw)\"/><path d=\"M40 73 C41 81 55 81 56 73\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\"0.7\"/>"],"cible":["blue","<circle cx=\"46\" cy=\"50\" r=\"30\" fill=\"#fff\" fill-opacity=\".42\"/><circle cx=\"46\" cy=\"50\" r=\"19\" fill=\"url(#gw)\"/><circle cx=\"46\" cy=\"50\" r=\"8\" fill=\"#3B5BFF\"/><path d=\"M46 50 L74 22 M66 20 V30 H76\" fill=\"none\" stroke=\"#FFE27A\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"]};
+  const FACES = {"m1":["amber","M86.2 48.0L84.5 51.2L80.9 53.8L78.7 56.2L79.4 59.4L81.2 63.5L81.1 67.1L78.0 69.0L73.6 69.5L70.5 70.5L69.5 73.6L69.0 78.0L67.1 81.1L63.5 81.2L59.4 79.4L56.2 78.7L53.8 80.9L51.2 84.5L48.0 86.2L44.8 84.5L42.2 80.9L39.8 78.7L36.6 79.4L32.5 81.2L28.9 81.1L27.0 78.0L26.5 73.6L25.5 70.5L22.4 69.5L18.0 69.0L14.9 67.1L14.8 63.5L16.6 59.4L17.3 56.2L15.1 53.8L11.5 51.2L9.8 48.0L11.5 44.8L15.1 42.2L17.3 39.8L16.6 36.6L14.8 32.5L14.9 28.9L18.0 27.0L22.4 26.5L25.5 25.5L26.5 22.4L27.0 18.0L28.9 14.9L32.5 14.8L36.6 16.6L39.8 17.3L42.2 15.1L44.8 11.5L48.0 9.8L51.2 11.5L53.8 15.1L56.2 17.3L59.4 16.6L63.5 14.8L67.1 14.9L69.0 18.0L69.5 22.4L70.5 25.5L73.6 26.5L78.0 27.0L81.1 28.9L81.2 32.5L79.4 36.6L78.7 39.8L80.9 42.2L84.5 44.8L86.2 48.0Z","<path d=\"M33 45 q5 -7 10 0 M53 45 q5 -7 10 0\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 54 H62 C61 66 55 70 48 70 C41 70 35 66 34 54Z\" fill=\"#2A1B5C\"/><path d=\"M41 65 C44 61 52 61 55 65 C53 69 43 69 41 65Z\" fill=\"#FF7E8A\"/>"],"m2":["green","M85.6 48.0L85.3 51.3L84.5 54.4L83.2 57.4L81.6 60.2L79.8 62.8L78.0 65.3L76.2 67.7L74.4 70.2L72.7 72.7L70.8 75.2L68.7 77.6L66.4 79.9L63.8 81.8L60.9 83.3L57.7 84.3L54.5 84.7L51.2 84.5L48.0 84.0L44.9 83.2L42.0 82.2L39.1 81.3L36.2 80.3L33.3 79.4L30.4 78.5L27.4 77.4L24.5 76.0L21.7 74.3L19.3 72.1L17.2 69.6L15.6 66.7L14.5 63.6L13.9 60.4L13.6 57.2L13.6 54.1L13.6 51.0L13.6 48.0L13.6 45.0L13.6 41.9L13.6 38.8L13.9 35.6L14.5 32.4L15.6 29.3L17.2 26.4L19.3 23.9L21.7 21.7L24.5 20.0L27.4 18.6L30.4 17.5L33.3 16.6L36.2 15.7L39.1 14.7L42.0 13.8L44.9 12.8L48.0 12.0L51.2 11.5L54.5 11.3L57.7 11.7L60.9 12.7L63.8 14.2L66.4 16.1L68.7 18.4L70.8 20.8L72.7 23.3L74.4 25.8L76.2 28.3L78.0 30.7L79.8 33.2L81.6 35.8L83.2 38.6L84.5 41.6L85.3 44.7L85.6 48.0Z","<circle cx=\"37\" cy=\"44\" r=\"4.5\" fill=\"#2A1B5C\"/><circle cx=\"59\" cy=\"44\" r=\"4.5\" fill=\"#2A1B5C\"/><path d=\"M37 57 C42 64 54 64 59 57\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"m3":["sky","M85.4 48.0L85.1 51.2L84.3 54.4L83.0 57.4L81.3 60.1L79.3 62.6L77.3 64.9L75.2 67.0L73.1 69.0L71.1 71.1L69.0 73.1L67.0 75.2L64.9 77.3L62.6 79.3L60.1 81.3L57.4 83.0L54.4 84.3L51.2 85.1L48.0 85.4L44.8 85.1L41.6 84.3L38.6 83.0L35.9 81.3L33.4 79.3L31.1 77.3L29.0 75.2L27.0 73.1L24.9 71.1L22.9 69.0L20.8 67.0L18.7 64.9L16.7 62.6L14.7 60.1L13.0 57.4L11.7 54.4L10.9 51.2L10.6 48.0L10.9 44.8L11.7 41.6L13.0 38.6L14.7 35.9L16.7 33.4L18.7 31.1L20.8 29.0L22.9 27.0L24.9 24.9L27.0 22.9L29.0 20.8L31.1 18.7L33.4 16.7L35.9 14.7L38.6 13.0L41.6 11.7L44.8 10.9L48.0 10.6L51.2 10.9L54.4 11.7L57.4 13.0L60.1 14.7L62.6 16.7L64.9 18.7L67.0 20.8L69.0 22.9L71.1 24.9L73.1 27.0L75.2 29.0L77.3 31.1L79.3 33.4L81.3 35.9L83.0 38.6L84.3 41.6L85.1 44.8L85.4 48.0Z","<circle cx=\"37\" cy=\"44\" r=\"4.5\" fill=\"#2A1B5C\"/><circle cx=\"59\" cy=\"44\" r=\"4.5\" fill=\"#2A1B5C\"/><path d=\"M39 60 H57\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"m4":["sun","M86.0 48.0L85.0 51.2L82.5 54.1L79.8 56.5L78.1 58.9L77.8 61.9L78.3 65.5L78.4 69.3L77.1 72.4L74.2 74.2L70.5 74.8L66.9 74.9L64.0 75.7L61.9 77.8L60.0 80.9L57.6 83.9L54.6 85.4L51.2 85.0L48.0 83.0L45.1 80.8L42.4 79.5L39.5 79.8L36.0 80.9L32.3 81.6L29.0 80.9L26.7 78.4L25.5 74.8L24.8 71.2L23.5 68.6L21.1 66.9L17.7 65.5L14.4 63.7L12.3 61.0L12.1 57.6L13.5 54.1L15.2 50.9L16.0 48.0L15.2 45.1L13.5 41.9L12.1 38.4L12.3 35.0L14.4 32.3L17.7 30.5L21.1 29.1L23.5 27.4L24.8 24.8L25.5 21.2L26.7 17.6L29.0 15.1L32.3 14.4L36.0 15.1L39.5 16.2L42.4 16.5L45.1 15.2L48.0 13.0L51.2 11.0L54.6 10.6L57.6 12.1L60.0 15.1L61.9 18.2L64.0 20.3L66.9 21.1L70.5 21.2L74.2 21.8L77.1 23.6L78.4 26.7L78.3 30.5L77.8 34.1L78.1 37.1L79.8 39.5L82.5 41.9L85.0 44.8L86.0 48.0Z","<path d=\"M31 35 L41 38 M65 35 L55 38\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"37\" cy=\"46\" r=\"4.5\" fill=\"#2A1B5C\"/><circle cx=\"59\" cy=\"46\" r=\"4.5\" fill=\"#2A1B5C\"/><path d=\"M35 62 L40 57 L45 62 L50 57 L55 62 L60 57\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"m5":["plum","M87.0 48.0L82.9 51.1L76.0 52.9L74.9 55.2L80.0 59.6L83.3 64.4L79.2 66.0L71.9 64.7L69.0 65.6L71.3 71.3L72.8 77.6L69.1 78.2L63.0 74.0L59.4 72.6L58.9 78.0L57.9 84.9L54.5 85.0L50.7 78.8L48.0 75.0L45.3 78.8L41.5 85.0L38.1 84.9L37.1 78.0L36.6 72.6L33.0 74.0L26.9 78.2L23.2 77.6L24.7 71.3L27.0 65.6L24.1 64.7L16.8 66.0L12.7 64.4L16.0 59.6L21.1 55.2L20.0 52.9L13.1 51.1L9.0 48.0L13.1 44.9L20.0 43.1L21.1 40.8L16.0 36.4L12.7 31.6L16.8 30.0L24.1 31.3L27.0 30.4L24.7 24.7L23.2 18.4L26.9 17.8L33.0 22.0L36.6 23.4L37.1 18.0L38.1 11.1L41.5 11.0L45.3 17.2L48.0 21.0L50.7 17.2L54.5 11.0L57.9 11.1L58.9 18.0L59.4 23.4L63.0 22.0L69.1 17.8L72.8 18.4L71.3 24.7L69.0 30.4L71.9 31.3L79.2 30.0L83.3 31.6L80.0 36.4L74.9 40.8L76.0 43.1L82.9 44.9L87.0 48.0Z","<path d=\"M31 38 L41 47 M41 38 L31 47 M55 38 L65 47 M65 38 L55 47\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"48\" cy=\"62\" rx=\"8\" ry=\"7\" fill=\"#2A1B5C\"/>"],"peur":["lilac","M84.6 48.0L83.9 51.1L81.9 54.0L79.6 56.5L77.7 58.8L76.6 61.3L76.3 64.3L76.2 67.8L75.6 71.1L73.9 73.9L71.1 75.6L67.8 76.2L64.4 76.3L61.3 76.6L58.8 77.7L56.5 79.6L54.0 81.9L51.1 83.9L48.0 84.6L44.9 83.9L42.0 81.9L39.5 79.6L37.2 77.7L34.7 76.6L31.7 76.3L28.2 76.2L24.9 75.6L22.1 73.9L20.4 71.1L19.8 67.8L19.7 64.4L19.4 61.3L18.3 58.8L16.4 56.5L14.1 54.0L12.1 51.1L11.4 48.0L12.1 44.9L14.1 42.0L16.4 39.5L18.3 37.2L19.4 34.7L19.7 31.6L19.8 28.2L20.4 24.9L22.1 22.1L24.9 20.4L28.2 19.8L31.6 19.7L34.7 19.4L37.2 18.3L39.5 16.4L42.0 14.1L44.9 12.1L48.0 11.4L51.1 12.1L54.0 14.1L56.5 16.4L58.8 18.3L61.3 19.4L64.3 19.7L67.8 19.8L71.1 20.4L73.9 22.1L75.6 24.9L76.2 28.2L76.3 31.7L76.6 34.7L77.7 37.2L79.6 39.5L81.9 42.0L83.9 44.9L84.6 48.0Z","<circle cx=\"37\" cy=\"43\" r=\"8\" fill=\"#fff\"/><circle cx=\"59\" cy=\"43\" r=\"8\" fill=\"#fff\"/><circle cx=\"37\" cy=\"44\" r=\"3.5\" fill=\"#2A1B5C\"/><circle cx=\"59\" cy=\"44\" r=\"3.5\" fill=\"#2A1B5C\"/><ellipse cx=\"48\" cy=\"63\" rx=\"5\" ry=\"6\" fill=\"#2A1B5C\"/>"],"colere":["red","M86.0 48.0L84.4 51.2L80.8 53.8L77.5 55.9L76.4 58.3L77.6 61.8L79.2 66.0L79.1 69.8L76.4 71.8L72.0 72.0L67.9 71.7L65.2 72.6L64.0 75.7L62.9 80.1L60.9 83.5L57.7 84.2L54.0 82.2L50.7 79.3L48.0 78.0L45.3 79.3L42.0 82.2L38.3 84.2L35.1 83.5L33.1 80.1L32.0 75.7L30.8 72.6L28.1 71.7L24.0 72.0L19.6 71.8L16.9 69.8L16.8 66.0L18.4 61.8L19.6 58.3L18.5 55.9L15.2 53.8L11.6 51.2L10.0 48.0L11.6 44.8L15.2 42.2L18.5 40.1L19.6 37.7L18.4 34.2L16.8 30.0L16.9 26.2L19.6 24.2L24.0 24.0L28.1 24.3L30.8 23.4L32.0 20.3L33.1 15.9L35.1 12.5L38.3 11.8L42.0 13.8L45.3 16.7L48.0 18.0L50.7 16.7L54.0 13.8L57.7 11.8L60.9 12.5L62.9 15.9L64.0 20.3L65.2 23.4L67.9 24.3L72.0 24.0L76.4 24.2L79.1 26.2L79.2 30.0L77.6 34.2L76.4 37.7L77.5 40.1L80.8 42.2L84.4 44.8L86.0 48.0Z","<path d=\"M30 36 L43 43 M66 36 L53 43\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"37\" cy=\"49\" r=\"4\" fill=\"#2A1B5C\"/><circle cx=\"59\" cy=\"49\" r=\"4\" fill=\"#2A1B5C\"/><path d=\"M37 65 C42 58 54 58 59 65\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"tristesse":["blue","M85.6 48.0L85.3 51.3L84.5 54.4L83.2 57.4L81.6 60.2L79.8 62.8L78.0 65.3L76.2 67.7L74.4 70.2L72.7 72.7L70.8 75.2L68.7 77.6L66.4 79.9L63.8 81.8L60.9 83.3L57.7 84.3L54.5 84.7L51.2 84.5L48.0 84.0L44.9 83.2L42.0 82.2L39.1 81.3L36.2 80.3L33.3 79.4L30.4 78.5L27.4 77.4L24.5 76.0L21.7 74.3L19.3 72.1L17.2 69.6L15.6 66.7L14.5 63.6L13.9 60.4L13.6 57.2L13.6 54.1L13.6 51.0L13.6 48.0L13.6 45.0L13.6 41.9L13.6 38.8L13.9 35.6L14.5 32.4L15.6 29.3L17.2 26.4L19.3 23.9L21.7 21.7L24.5 20.0L27.4 18.6L30.4 17.5L33.3 16.6L36.2 15.7L39.1 14.7L42.0 13.8L44.9 12.8L48.0 12.0L51.2 11.5L54.5 11.3L57.7 11.7L60.9 12.7L63.8 14.2L66.4 16.1L68.7 18.4L70.8 20.8L72.7 23.3L74.4 25.8L76.2 28.3L78.0 30.7L79.8 33.2L81.6 35.8L83.2 38.6L84.5 41.6L85.3 44.7L85.6 48.0Z","<path d=\"M31 40 L41 37 M65 40 L55 37\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"37\" cy=\"47\" r=\"4\" fill=\"#2A1B5C\"/><circle cx=\"59\" cy=\"47\" r=\"4\" fill=\"#2A1B5C\"/><path d=\"M38 64 C43 58 53 58 58 64\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M63 54 C68 61 67 66 63 66 C59 66 58 61 63 54Z\" fill=\"#DDF1FF\"/>"],"fatigue":["sky","M85.4 48.0L85.1 51.2L84.3 54.4L83.0 57.4L81.3 60.1L79.3 62.6L77.3 64.9L75.2 67.0L73.1 69.0L71.1 71.1L69.0 73.1L67.0 75.2L64.9 77.3L62.6 79.3L60.1 81.3L57.4 83.0L54.4 84.3L51.2 85.1L48.0 85.4L44.8 85.1L41.6 84.3L38.6 83.0L35.9 81.3L33.4 79.3L31.1 77.3L29.0 75.2L27.0 73.1L24.9 71.1L22.9 69.0L20.8 67.0L18.7 64.9L16.7 62.6L14.7 60.1L13.0 57.4L11.7 54.4L10.9 51.2L10.6 48.0L10.9 44.8L11.7 41.6L13.0 38.6L14.7 35.9L16.7 33.4L18.7 31.1L20.8 29.0L22.9 27.0L24.9 24.9L27.0 22.9L29.0 20.8L31.1 18.7L33.4 16.7L35.9 14.7L38.6 13.0L41.6 11.7L44.8 10.9L48.0 10.6L51.2 10.9L54.4 11.7L57.4 13.0L60.1 14.7L62.6 16.7L64.9 18.7L67.0 20.8L69.0 22.9L71.1 24.9L73.1 27.0L75.2 29.0L77.3 31.1L79.3 33.4L81.3 35.9L83.0 38.6L84.3 41.6L85.1 44.8L85.4 48.0Z","<path d=\"M32 46 H42 M54 46 H64\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"48\" cy=\"62\" rx=\"6\" ry=\"4.5\" fill=\"#2A1B5C\"/><path d=\"M66 22 H76 L66 33 H76\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"stress":["orange","M85.6 48.0L83.7 51.1L79.7 53.6L77.4 55.9L78.3 59.0L80.4 63.1L80.6 66.8L77.3 68.5L72.7 68.7L69.5 69.5L68.7 72.7L68.5 77.3L66.8 80.6L63.1 80.4L59.0 78.3L55.9 77.4L53.6 79.7L51.1 83.7L48.0 85.6L44.9 83.7L42.4 79.7L40.1 77.4L37.0 78.3L32.9 80.4L29.2 80.6L27.5 77.3L27.3 72.7L26.5 69.5L23.3 68.7L18.7 68.5L15.4 66.8L15.6 63.1L17.7 59.0L18.6 55.9L16.3 53.6L12.3 51.1L10.4 48.0L12.3 44.9L16.3 42.4L18.6 40.1L17.7 37.0L15.6 32.9L15.4 29.2L18.7 27.5L23.3 27.3L26.5 26.5L27.3 23.3L27.5 18.7L29.2 15.4L32.9 15.6L37.0 17.7L40.1 18.6L42.4 16.3L44.9 12.3L48.0 10.4L51.1 12.3L53.6 16.3L55.9 18.6L59.0 17.7L63.1 15.6L66.8 15.4L68.5 18.7L68.7 23.3L69.5 26.5L72.7 27.3L77.3 27.5L80.6 29.2L80.4 32.9L78.3 37.0L77.4 40.1L79.7 42.4L83.7 44.9L85.6 48.0Z","<path d=\"M37 45 m-6 0 a6 6 0 1 1 6 6 a3.5 3.5 0 1 1 0 -7 M59 45 m-6 0 a6 6 0 1 1 6 6 a3.5 3.5 0 1 1 0 -7\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M36 64 C40 58 44 68 48 63 C52 58 56 68 60 62\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],"jsp":["slate","M85.6 48.0L85.3 51.3L84.5 54.4L83.2 57.4L81.6 60.2L79.8 62.8L78.0 65.3L76.2 67.7L74.4 70.2L72.7 72.7L70.8 75.2L68.7 77.6L66.4 79.9L63.8 81.8L60.9 83.3L57.7 84.3L54.5 84.7L51.2 84.5L48.0 84.0L44.9 83.2L42.0 82.2L39.1 81.3L36.2 80.3L33.3 79.4L30.4 78.5L27.4 77.4L24.5 76.0L21.7 74.3L19.3 72.1L17.2 69.6L15.6 66.7L14.5 63.6L13.9 60.4L13.6 57.2L13.6 54.1L13.6 51.0L13.6 48.0L13.6 45.0L13.6 41.9L13.6 38.8L13.9 35.6L14.5 32.4L15.6 29.3L17.2 26.4L19.3 23.9L21.7 21.7L24.5 20.0L27.4 18.6L30.4 17.5L33.3 16.6L36.2 15.7L39.1 14.7L42.0 13.8L44.9 12.8L48.0 12.0L51.2 11.5L54.5 11.3L57.7 11.7L60.9 12.7L63.8 14.2L66.4 16.1L68.7 18.4L70.8 20.8L72.7 23.3L74.4 25.8L76.2 28.3L78.0 30.7L79.8 33.2L81.6 35.8L83.2 38.6L84.5 41.6L85.3 44.7L85.6 48.0Z","<circle cx=\"37\" cy=\"46\" r=\"4\" fill=\"#2A1B5C\"/><circle cx=\"59\" cy=\"46\" r=\"4\" fill=\"#2A1B5C\"/><path d=\"M32 36 C35 32 40 32 42 35 M54 36 H64\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 62 C46 58 50 64 57 59\" fill=\"none\" stroke=\"#2A1B5C\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"]};
+  const EMOJI_ART = { petitdej: '🥣🥐🍞🥛🧇🥞☕🥖', repas: '🍽🍴🍝🍕🍲🥗🍛🍔🥪🍟🍚🥘', gouter: '🍎🍏🍪🍌🍓🧃🍫🍩🧁🍇🍐', eau: '💧🥤🚰', cuisine: '🍳👨‍🍳👩‍🍳🧑‍🍳', dents: '🪥🦷', douche: '🚿🛁🧼🛀🧴', habillage: '👕👖👗🧦👚🧥', cheveux: '💇🪮💇‍♀️💇‍♂️', soin: '💊🩹🩺', ranger: '🧹🧺📦🧽', coucher: '🌙🌛🌜😴💤🌃', lit: '🛏🛌', depart: '🎒', ecole: '🏫', bus: '🚌🚍🚎', velo: '🚲🚴🚴‍♂️🚴‍♀️', voiture: '🚗🚙🚘', devoirs: '✏📝📚📓✍📒', lire: '📖📕📗📘', ordi: '💻🖥⌨', calcul: '🧮🔢', jeuvideo: '🎮🕹', foot: '⚽', sport: '🏀', bouger: '🏃🏃‍♂️🏃‍♀️🤸🚶🚶‍♂️🚶‍♀️🤸‍♂️🤸‍♀️', musique: '🎵🎶🎧', dessiner: '🎨🖌🖍', film: '🎬🎥🍿', tele: '📺', amis: '👥👫👭👬', dehors: '🌳🌲🏞⛰🏔', construire: '🧱🧩', animal: '🐶🐱🐾🐕🐈', libre: '🎲', cadeau: '🎁', maison: '🏠🏡', pause: '⏸', cloche: '🔔⏰', cible: '🎯', fierte: '🏆', bouclier: '🛡' };
+  const LABEL_ART = [[/pyjama/i, 'pyjama'], [/petit[- ]d[ée]j/i, 'petitdej'], [/go[uû]ter/i, 'gouter'], [/dents?\b/i, 'dents'], [/douche|bain\b|laver/i, 'douche'], [/habill/i, 'habillage'], [/coiff|cheveu/i, 'cheveux'], [/m[ée]dicament/i, 'soin'], [/rang(er|ement)/i, 'ranger'], [/coucher|dodo|au lit/i, 'coucher'], [/devoir|r[ée]vis/i, 'devoirs'], [/d[ée]jeuner|d[iî]ner|repas|manger|cantine/i, 'repas'], [/coll[èe]ge|[ée]cole|cours\b/i, 'ecole'], [/\bbus\b|\bcar\b/i, 'bus'], [/v[ée]lo/i, 'velo'], [/voiture/i, 'voiture'], [/lire|lecture/i, 'lire'], [/jeux? vid[ée]o|console/i, 'jeuvideo'], [/foot/i, 'foot'], [/basket|sport/i, 'sport'], [/musique/i, 'musique'], [/dessin/i, 'dessiner'], [/film/i, 'film'], [/t[ée]l[ée]/i, 'tele'], [/temps libre|jeux?\b/i, 'libre']];
+  const ART_BY_EMOJI = (function () {
+    const m = {}; const strip = function (s) { return s.replace(/\uFE0F/g, ''); };
+    /* Découpe en vrais emojis (un emoji peut être fait de plusieurs signes collés) */
+    const cut = function (s) { return s.match(/\p{Extended_Pictographic}(?:\uFE0F)?(?:\u200D\p{Extended_Pictographic}|\u200D[\u2640\u2642]|\uFE0F)*/gu) || []; };
+    try { Object.keys(EMOJI_ART).forEach(function (k) { cut(EMOJI_ART[k]).forEach(function (e) { m[strip(e)] = k; }); }); } catch (e) {}
+    return m;
+  })();
+  function artFor(emoji, label) {
+    const e = String(emoji || '').trim().replace(/\uFE0F/g, ''), l = String(label || '');
+    if (e) { const k = ART_BY_EMOJI[e] || ''; return (k === 'habillage' && /pyjama/i.test(l)) ? 'pyjama' : ((k === 'devoirs' && /lire|lecture/i.test(l) && !/devoir/i.test(l)) ? 'lire' : k); }
+    for (let i = 0; i < LABEL_ART.length; i++) if (LABEL_ART[i][0].test(l)) return LABEL_ART[i][1];
+    return '';
+  }
+  function artHtml(key, cls) {
+    const a = ART[key], f = FACES[key], c = 'art' + (cls ? ' ' + cls : ''); if (!a && !f) return '';
+    return '<svg class="' + c + '" viewBox="0 0 96 96" aria-hidden="true">' + (a
+      ? '<rect width="96" height="96" rx="27" fill="url(#g-' + a[0] + ')"/><rect width="96" height="96" rx="27" fill="url(#gsh)"/><g transform="translate(48 48) scale(.86) translate(-48 -48)">' + a[1] + '</g>'
+      : '<path d="' + f[1] + '" fill="url(#g-' + f[0] + ')"/><path d="' + f[1] + '" fill="url(#gsh)"/>' + f[2]) + '</svg>';
+  }
+  /* Le dessin d'une étape (ou son emoji), puis le texte d'une ou plusieurs étapes, prêts à afficher */
+  function itmIc(itm, cls) { const k = artFor(itm.icon, itm.label); return k ? artHtml(k, cls || 'art-mini') : esc(itm.icon); }
+  function itmsHtml(items, sep, skipFirst) { return items.map(function (itm, i) { return (skipFirst && !i ? '' : itmIc(itm) + ' ') + esc(itm.label); }).join(esc(sep)); }
+  document.querySelectorAll('[data-art]').forEach(function (el) { const h = artHtml(el.dataset.art); if (h) el.innerHTML = h; });
+
+  /* ---- Taille du texte (réglage de l'appareil) : tout suit, car l'appli est mesurée en « rem » ---- */
+  const TEXT_SIZES = [['n', 'Normal', 1], ['l', 'Grand', 1.15], ['xl', 'Très grand', 1.3]];
+  function textSizeId() { const v = localStorage.getItem('text-size'); return TEXT_SIZES.some(function (t) { return t[0] === v; }) ? v : 'n'; }
+  function textSizeLabel() { const id = textSizeId(); return TEXT_SIZES.find(function (t) { return t[0] === id; })[1]; }
+  function applyTextSize() {
+    const id = textSizeId(), h = document.documentElement;
+    h.style.setProperty('--ts', TEXT_SIZES.find(function (t) { return t[0] === id; })[2]);
+    h.classList.toggle('ts-l', id === 'l'); h.classList.toggle('ts-xl', id === 'xl');
+  }
+  applyTextSize();
+  function openTextSize() {
+    let h = '<div class="planb-card"><p class="planb-title">Taille du texte</p><p class="subtitle-soft s-sub">Pour cet appareil. Le changement se voit tout de suite.</p>';
+    TEXT_SIZES.forEach(function (t) { const on = textSizeId() === t[0]; h += '<button class="planb-btn ts-row' + (on ? ' ts-on' : '') + '" data-action="text-size-set" data-size="' + t[0] + '" aria-pressed="' + on + '"><b style="font-size:' + (18 * t[2]) + 'px;">Aa</b>' + t[1] + (on ? ' ✓' : '') + '</button>'; });
+    openOverlay(h + '<button data-action="open-settings" class="planb-close">Retour</button></div>');
+  }
+
+  /* ---- Numéros d'aide : réglages de l'enfant et espace parents ----
+     Horaires relevés en décembre 2026 (education.gouv.fr, info.gouv.fr, 3114.fr) ; à recontrôler de temps en temps. */
+  function openHelpNumbers(forParents) {
+    const card = function (n, name, txt) { return '<a class="num-card" href="tel:' + n + '"><b>' + n + '</b><span>' + name + '<small>' + txt + '</small></span></a>'; };
+    let h = '<div class="planb-card"><p class="planb-title">' + (forParents ? 'Numéros d\'aide' : 'Des numéros pour parler à quelqu\'un') + '</p>';
+    h += '<p class="subtitle-soft">' + (forParents ? 'Gratuits et confidentiels. Votre enfant les trouve aussi dans ses réglages.' : ageJ('C\'est gratuit et confidentiel. Tu peux appeler seul, ou avec un adulte.', 'C\'est gratuit. Tu peux appeler avec un adulte, ou tout seul.')) + '</p>';
+    h += card('119', 'Allô Enfance en Danger', (forParents ? 'Un enfant est en danger ou risque de l\'être.' : ageJ('Quelqu\'un te fait du mal, ou tu ne te sens pas en sécurité.', 'Quelqu\'un te fait du mal, ou tu as peur chez toi ou ailleurs.')) + ' Jour et nuit.');
+    h += card('3018', 'Harcèlement et problèmes en ligne', (forParents ? 'Harcèlement, chantage, images diffusées, usurpation.' : ageJ('On te harcèle, on te menace ou on partage des images de toi.', 'Quelqu\'un t\'embête à l\'école ou sur internet.')) + ' Tous les jours, de 9 h à 23 h.');
+    h += card('3114', 'Souffrance et idées suicidaires', (forParents ? 'Pour la personne qui souffre, ou pour un proche inquiet.' : ageJ('Tu vas très mal, tu as des idées noires ou envie de te faire du mal.', 'Tu es très, très triste et tu as des idées qui font peur.')) + ' Jour et nuit.');
+    h += '<p class="num-urgent">' + (forParents ? 'Danger immédiat : <a href="tel:112">112</a>, ou <a href="sms:114">114 par SMS</a>.' : 'En danger tout de suite : appelle le <a href="tel:112">112</a>.') + '</p>';
+    openOverlay(h + '<button data-action="open-settings" class="planb-close">Retour</button></div>');
+  }
+
+  /* ---- Fenêtre de saisie de l'appli : remplace les petites fenêtres du navigateur.
+     Elle est créée au moment de s'en servir puis retirée : aucun champ de code ne reste dans la page,
+     donc le téléphone n'a plus de raison de proposer un code enregistré quand on écrit ailleurs. ---- */
+  let askEl = null;
+  function closeAsk() { if (askEl) { askEl.remove(); askEl = null; } }
+  /* o : title, text, value, type ('text' | 'secret' | 'time'), max, okLabel, clearLabel, choices, ok(valeur) → texte d'erreur, ou rien */
+  function askInput(o) {
+    closeAsk();
+    const el = document.createElement('div'); el.id = 'ask-overlay'; el.className = 'bedtime-overlay no-print'; el.style.cssText = 'display:flex; z-index:1500;';
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'ask-title');
+    let h = '<div class="ask-card"><p class="ask-title" id="ask-title">' + esc(o.title) + '</p>' + (o.text ? '<p class="ask-text">' + esc(o.text) + '</p>' : '');
+    if (o.choices) h += '<div class="ask-grid">' + o.choices.map(function (c) { return '<button type="button" data-ask="' + c + '"' + (String(o.value) === String(c) ? ' class="on"' : '') + '>' + c + '</button>'; }).join('') + '</div>';
+    else h += '<input id="ask-input" class="edit-input" aria-labelledby="ask-title" type="' + (o.type === 'secret' ? 'password' : (o.type === 'time' ? 'time' : 'text')) + '" autocomplete="' + (o.type === 'secret' ? 'one-time-code' : 'off') + '"' + (o.type === 'secret' ? ' autocapitalize="off" spellcheck="false" name="one-time-code"' : '') + ' data-1p-ignore data-lpignore="true" data-bwignore="true" maxlength="' + (o.max || 200) + '" value="' + esc(o.value || '') + '"><p class="ask-err" id="ask-err" role="alert"></p><button type="button" class="planb-close" data-ask-ok style="margin-bottom:0;">' + esc(o.okLabel || 'Valider') + '</button>';
+    if (o.clearLabel) h += '<button type="button" class="btn-quiet" data-ask-clear>' + esc(o.clearLabel) + '</button>';
+    el.innerHTML = h + '<button type="button" class="btn-quiet" data-ask-cancel>Annuler</button></div>';
+    document.body.appendChild(el); askEl = el;
+    const input = el.querySelector('#ask-input');
+    const done = function (v) {
+      const r = o.ok(v); const fail = function (msg) { const e = el.querySelector('#ask-err'); if (e) e.textContent = msg; if (input && o.type === 'secret') { input.value = ''; try { input.focus(); } catch (x) {} } };
+      if (r && r.then) r.then(function (m) { if (m) fail(m); else if (askEl === el) closeAsk(); }); else if (r) fail(r); else if (askEl === el) closeAsk();
+    };
+    el.addEventListener('click', function (e) {
+      const c = e.target.closest('[data-ask]'); if (c) done(c.dataset.ask);
+      else if (e.target.closest('[data-ask-ok]')) done(input.value.trim());
+      else if (e.target.closest('[data-ask-clear]')) done('');
+      else if (e.target.closest('[data-ask-cancel]')) closeAsk();
+    });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAsk(); else if (e.key === 'Enter' && input && e.target === input) { e.preventDefault(); done(input.value.trim()); } });
+    setTimeout(function () { try { if (input) { input.focus(); if (o.type !== 'time') input.setSelectionRange(input.value.length, input.value.length); } } catch (e) {} }, 60);
+  }
+  /* Champs de texte libres : on demande au téléphone de n'y proposer ni code, ni mot de passe, ni adresse enregistrés */
+  function noAutofill(root) {
+    if (!root.querySelectorAll) return;
+    root.querySelectorAll('input:not([autocomplete]), textarea:not([autocomplete])').forEach(function (el) {
+      if (/^(file|checkbox|radio|range|color|button|submit)$/.test(el.type)) return;
+      el.setAttribute('autocomplete', 'off'); el.setAttribute('data-1p-ignore', ''); el.setAttribute('data-lpignore', 'true'); el.setAttribute('data-bwignore', 'true');
+    });
+  }
+  noAutofill(document);
+  new MutationObserver(function (list) { list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) noAutofill(n.parentNode || n); }); }); }).observe(document.body, { childList: true, subtree: true });
+
+  /* ---- Planning de l'enfant : aujourd'hui seulement ; un bouton ouvre les autres jours. Les parents gardent tout. ---- */
+  let planDaysOpen = false;
+  function renderPlanHead() {
+    const simple = !parentMode && !IS_PARENT_PROFILE, el = document.getElementById('plan-day-head');
+    document.body.classList.toggle('plan-simple', simple); document.body.classList.toggle('plan-days-open', simple && planDaysOpen);
+    if (!el) return;
+    el.innerHTML = !simple ? '' : '<button class="soft-btn" data-action="plan-days" aria-expanded="' + planDaysOpen + '">' + icon('calendar', 18) + (planDaysOpen ? 'Cacher les autres jours' : 'Voir un autre jour') + '</button>' +
+      (activeTab && activeTab !== todayKey() ? '<button class="soft-btn" data-action="plan-today">Revenir à aujourd\'hui</button>' : '') + '<p>Touche une étape pour voir ses options.</p>';
+  }
+  document.getElementById('screen-planning').addEventListener('click', function (e) {
+    if (!document.body.classList.contains('plan-simple')) return;
+    const row = e.target.closest('[data-row-id]'); if (!row || e.target.closest('button, textarea, input, a')) return;
+    const on = row.classList.contains('touched');
+    document.querySelectorAll('#screen-planning .touched').forEach(function (r) { r.classList.remove('touched'); });
+    if (!on) row.classList.add('touched');
+  });
+
+
   /* ---- Lecture à voix haute (voix installées sur l'appareil) ---- */
   function ttsOk() { return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined'; }
   function ttsVoices() { try { return window.speechSynthesis.getVoices().filter(function (v) { return /^fr/i.test(v.lang || ''); }); } catch (e) { return []; } }
@@ -1905,11 +2181,115 @@
     const s = skyState(); const b = document.body;
     ['dawn', 'day', 'dusk', 'night'].forEach(function (ph) { b.classList.toggle('sky-' + ph, s.phase === ph); });
     b.classList.toggle('ui-dark', s.dark && eveningThemeOn());
+    const pro = !isJunior(); b.classList.toggle('sky-pro', pro);
     const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', currentScreen === 'routines' ? SKY_LOOK[s.phase].stops[0][1] : (b.classList.contains('ui-dark') ? '#141838' : '#F3F6FC'));
+    if (m) m.setAttribute('content', currentScreen === 'routines' ? (pro ? SKY_PRO : SKY_LOOK)[s.phase].stops[0][1] : (b.classList.contains('ui-dark') ? '#141838' : '#F3F6FC'));
     return s;
   }
-  function skySvg(s, W, H, weekend, junior) {
+  /* ---- Le paysage à partir de 10 ans : montagnes en couches, brume, aurore la nuit.
+     Les 5-9 ans gardent le dessin d'origine (soleil qui sourit), plus bas dans skySvg. ---- */
+  const SKY_PRO = {
+    dawn: { stops: [[0, '#262A6E'], [0.44, '#61428F'], [0.68, '#E0708A'], [0.84, '#FFB07C'], [1, '#FFE3B0']], layers: ['#C68BB2', '#9A69A8', '#6B4C94', '#463A7B', '#2B2960'], mist: '#FFC2A0', sun: ['#FFF7DC', '#FFD79A'], snow: 0.5 },
+    day: { stops: [[0, '#1248B0'], [0.46, '#2160C6'], [0.74, '#6FB8F4'], [1, '#D6EFFF']], layers: ['#8FBDEB', '#659FDB', '#3F80BF', '#246A93', '#145360'], mist: '#CDE9FF', sun: ['#FFFFFF', '#E6F4FF'], snow: 0.9 },
+    dusk: { stops: [[0, '#17184A'], [0.36, '#4B2A7B'], [0.6, '#B53C7A'], [0.8, '#FF7A59'], [1, '#FFC878']], layers: ['#B4518C', '#823C84', '#572D76', '#381F60', '#211646'], mist: '#FF9A6E', sun: ['#FFF0C2', '#FFB25E'], snow: 0.3 },
+    night: { stops: [[0, '#060922'], [0.42, '#101848'], [0.74, '#1E2E74'], [1, '#3A56A4']], layers: ['#2C3F88', '#22316F', '#192558', '#111A43', '#0A102C'], mist: '#4C6BC0', sun: ['#FFFDF0', '#DCE6FF'], snow: 0.35 }
+  };
+  /* Âge de la lune en fraction de cycle (0 = nouvelle lune, 0.5 = pleine lune) : cycle moyen de 29,53 jours
+     compté depuis la nouvelle lune du 6 janvier 2000. Juste à une demi-journée près environ, bien assez pour un dessin. */
+  function moonAge(d) { const n = ((d.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) / 29.530588853; return n - Math.floor(n); }
+  function moonPath(age, r) {
+    /* Moitié éclairée : à droite quand la lune grandit, à gauche quand elle diminue (hémisphère nord) */
+    const k = Math.cos(2 * Math.PI * age), rx = Math.max(0.1, Math.abs(k) * r).toFixed(1), grow = age < 0.5;
+    return 'M0 ' + -r + ' A' + r + ' ' + r + ' 0 0 ' + (grow ? 1 : 0) + ' 0 ' + r + ' A' + rx + ' ' + r + ' 0 0 ' + ((k > 0) === grow ? 0 : 1) + ' 0 ' + -r + 'Z';
+  }
+  /* Place réelle du prénom et de la date (elle change avec le téléphone et la taille du texte) :
+     le soleil, la lune et le ballon passent dessous plutôt que par-dessus */
+  function skyTextBox(el) {
+    const o = el.getBoundingClientRect(); let r = 0, b = 0;
+    ['home-greeting', 'home-date'].forEach(function (id) {
+      const e = document.getElementById(id); if (!e || !e.firstChild) return;
+      const g = document.createRange(); g.selectNodeContents(e);
+      const c = g.getBoundingClientRect(); if (!c.width) return;
+      r = Math.max(r, c.right - o.left); b = Math.max(b, c.bottom - o.top);
+    });
+    return { r: Math.round(r), b: Math.round(b) };
+  }
+  function skyClear(T, x, y, rad) { return (T && x - rad < T.r + 8 && y - rad < T.b + 5) ? T.b + 5 + rad : y; }
+  function skyProSvg(s, W, H, weekend, intro, T) {
+    const L = SKY_PRO[s.phase], r1 = function (n) { return Math.round(n * 10) / 10; };
+    const B = H - 17;   /* le bas du paysage passe sous le bandeau de l'accueil : on compose un peu plus haut */
+    let seed = 7; const rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const grad = function (id, stops) { return '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' + stops.map(function (t) { return '<stop offset="' + t[0] + '" stop-color="' + t[1] + '"' + (t[2] === undefined ? '' : ' stop-opacity="' + t[2] + '"') + '/>'; }).join('') + '</linearGradient>'; };
+    const night = s.phase === 'night', lit = night || s.phase === 'dusk';
+    /* Des calques superposés : seuls ceux qui bougent sont redessinés, le relief reste fixe (moins de batterie) */
+    const layer = function (cls) { return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" class="sky-pro-l ' + cls + (intro ? ' sky-intro' : '') + '">'; };
+    let o = layer('back') + '<defs>' + grad('skyG', L.stops) +
+      '<radialGradient id="sunG"><stop offset="0" stop-color="' + L.sun[0] + '" stop-opacity="0.9"/><stop offset="0.3" stop-color="' + L.sun[1] + '" stop-opacity="0.42"/><stop offset="1" stop-color="' + L.sun[1] + '" stop-opacity="0"/></radialGradient>' +
+      L.layers.map(function (c, i) { return '<linearGradient id="ly' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stop-color="' + c + '"/><stop offset="1" stop-color="' + (i < 4 ? L.mist : c) + '"/></linearGradient>'; }).join('') +
+      (night ? grad('auA', [[0, '#7CF7D4', 0], [0.72, '#3BE8B0', 0.62], [1, '#3BE8B0', 0]]) + grad('auB', [[0, '#B48CFF', 0], [0.66, '#7C6BFF', 0.55], [1, '#5B7BFF', 0]]) : '') +
+      grad('clG', [[0, s.phase === 'day' ? '#FFFFFF' : (night ? '#7F98E8' : L.mist), 0.95], [1, s.phase === 'day' ? '#FFFFFF' : L.mist, 0.04]]) + (lit ? '<radialGradient id="cabG"><stop offset="0" stop-color="#FFCF75" stop-opacity="0.6"/><stop offset="1" stop-color="#FFB24A" stop-opacity="0"/></radialGradient>' : '') + '</defs>';
+    o += '<rect width="' + W + '" height="' + H + '" fill="url(#skyG)"/>';
+    const n = night ? Math.max(48, Math.round(W / 7)) : (s.phase === 'dusk' ? 16 : (s.phase === 'dawn' ? 9 : 0));
+    for (let i = 0; i < n; i++) {
+      const x = rnd() * W, y = Math.pow(rnd(), 1.3) * H * (night ? 0.66 : 0.32), big = i % 11 === 3, q = big ? 3.4 : 0.5 + rnd() * 0.8, c = i % 5 === 0 ? '#BFD2FF' : (i % 7 === 0 ? '#FFE6C2' : '#FFFFFF');
+      const cls = i % 4 === 0 || big ? ' class="sky-tw" style="animation-delay:-' + r1(rnd() * 4) + 's"' : '';
+      o += big ? '<path' + cls + ' fill="' + c + '" d="M' + r1(x) + ' ' + r1(y - q) + ' Q' + r1(x) + ' ' + r1(y) + ' ' + r1(x + q) + ' ' + r1(y) + ' Q' + r1(x) + ' ' + r1(y) + ' ' + r1(x) + ' ' + r1(y + q) + ' Q' + r1(x) + ' ' + r1(y) + ' ' + r1(x - q) + ' ' + r1(y) + ' Q' + r1(x) + ' ' + r1(y) + ' ' + r1(x) + ' ' + r1(y - q) + 'Z"/>'
+        : '<circle' + cls + ' cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1(q) + '" fill="' + c + '" opacity="' + r1(0.4 + rnd() * 0.5) + '"/>';
+    }
+    if (night) {
+      o += '</svg>';
+      /* Aurore : des rayons verticaux côte à côte, chacun avec son propre fondu, qui suivent une vague */
+      const curtain = function (y, h, a, g, cls) {
+        let c = layer(cls) + '<g fill="url(#' + g + ')">'; const step = Math.max(5, Math.round(W / 90));
+        for (let x = -20; x < W + 20; x += step) { const t = x / Math.max(390, W * 0.62) * Math.PI * 2; const yy = y + Math.sin(t * 1.1 + a) * h * 0.24 + Math.sin(t * 2.3 + a * 2) * h * 0.1, hh = h * (0.72 + 0.28 * Math.sin(t * 2.9 + a) + 0.1 * Math.sin(x * 0.9)); c += '<rect x="' + x + '" y="' + r1(yy - hh) + '" width="' + step + '" height="' + r1(hh) + '" opacity="' + r1(0.55 + 0.25 * Math.sin(t * 4.1 + a) + 0.2 * Math.sin(x * 0.37)) + '"/>'; }
+        return c + '</g></svg>';
+      };
+      o += curtain(H * 0.62, H * 0.52, 0.4, 'auB', 'sky-aur b') + curtain(H * 0.7, H * 0.42, 2.3, 'auA', 'sky-aur') + layer('mid');
+      const mx = W * 0.72, my = skyClear(T, mx, H * 0.33, 17), age = moonAge(new Date());
+      o += '<circle cx="' + r1(mx) + '" cy="' + r1(my) + '" r="70" fill="url(#sunG)" opacity="' + r1(0.25 + 0.5 * (1 - Math.abs(2 * age - 1))) + '"/><g transform="translate(' + r1(mx) + ' ' + r1(my) + ') rotate(-18)"><circle r="17" fill="#33447F"/><path d="' + moonPath(age, 17) + '" fill="#FFF8E1"/><g fill="#8FA0D8" opacity="0.28"><circle cx="-5" cy="-6" r="3.6"/><circle cx="6" cy="1" r="4.6"/><circle cx="-4" cy="8" r="2.6"/></g></g>';
+      o += '<path class="sky-shoot" d="M' + r1(W * 0.84) + ' ' + r1(H * 0.06) + ' l-40 17" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none"/>';
+    } else if (s.p > 0 && s.p < 1) {
+      const alt = Math.pow(Math.sin(Math.PI * s.p), 0.6), sx = W * (0.67 + 0.1 * s.p), R = s.phase === 'day' ? 17 : 25, sy = skyClear(T, sx, B * 0.68 - alt * H * 0.33, R);
+      o += '<circle cx="' + r1(sx) + '" cy="' + r1(sy) + '" r="' + (s.phase === 'day' ? 96 : 130) + '" fill="url(#sunG)"/><circle cx="' + r1(sx) + '" cy="' + r1(sy) + '" r="' + R + '" fill="' + L.sun[0] + '"/>';
+    }
+    /* Nuages étirés */
+    const cloud = function (x, y, w, op, slow) { return '<g transform="translate(' + r1(x) + ' ' + r1(y) + ')"><path class="sky-cloud' + (slow ? ' slow' : '') + '" fill="url(#clG)" opacity="' + op + '" d="M0 ' + r1(w * 0.12) + ' C' + r1(w * 0.1) + ' ' + r1(w * 0.02) + ' ' + r1(w * 0.22) + ' ' + r1(w * 0.07) + ' ' + r1(w * 0.3) + ' ' + r1(w * 0.03) + ' C' + r1(w * 0.42) + ' ' + r1(-w * 0.07) + ' ' + r1(w * 0.58) + ' ' + r1(-w * 0.05) + ' ' + r1(w * 0.64) + ' ' + r1(w * 0.04) + ' C' + r1(w * 0.76) + ' 0 ' + r1(w * 0.9) + ' ' + r1(w * 0.05) + ' ' + r1(w) + ' ' + r1(w * 0.12) + 'Z"/></g>'; };
+    if (night) o += cloud(W * 0.08, H * 0.56, 120, 0.22, true);
+    else o += cloud(W * 0.02, H * 0.49, 118, s.phase === 'day' ? 0.9 : 0.6, true) + cloud(W * 0.74, H * 0.45, 92, s.phase === 'day' ? 0.85 : 0.55) + (W > 700 ? cloud(W * 0.4, H * 0.3, 150, 0.4, true) : '');
+    /* Une chaîne : des sommets, des vallées, des arêtes un peu cassées */
+    const range = function (base, amp, gap) {
+      const P = [], tops = []; let x = -gap * rnd();
+      while (x < W + gap) { const w = gap * (0.75 + rnd() * 0.6), py = base - amp * (0.55 + rnd() * 0.45), px = x + w * (0.4 + rnd() * 0.2); P.push([x, base - amp * rnd() * 0.22]); const v = P[P.length - 1]; P.push([(v[0] + px) / 2 + w * 0.05, (v[1] + py) / 2 + amp * (0.04 + rnd() * 0.08)]); P.push([px, py]); tops.push([px, py, w]); P.push([px + w * 0.24, py + (base - py) * (0.42 + rnd() * 0.1)]); x += w; }
+      return { P: P, tops: tops, d: 'M' + P.map(function (p) { return r1(p[0]) + ' ' + r1(p[1]); }).join(' L') + ' L' + r1(W + gap) + ' ' + H + ' L' + r1(-gap) + ' ' + H + 'Z' };
+    };
+    const yAt = function (P, x) { for (let i = 1; i < P.length; i++) if (x <= P[i][0]) { const a = P[i - 1], b = P[i], t = (x - a[0]) / ((b[0] - a[0]) || 1); return a[1] + (b[1] - a[1]) * t; } return H; };
+    const back = range(B * 0.8, B * 0.42, 118);
+    o += '</svg>' + layer('front');
+    o += '<g class="sky-l l0"><path d="' + back.d + '" fill="url(#ly0)"/>';
+    back.tops.forEach(function (t) { const x = t[0], y = t[1], w = t[2], h = B * 0.8 - y;   /* versant à l'ombre et neige */
+      o += '<path d="M' + r1(x) + ' ' + r1(y) + ' l' + r1(-w * 0.05) + ' ' + r1(h * 0.3) + ' l' + r1(w * 0.06) + ' ' + r1(h * 0.18) + ' l' + r1(-w * 0.07) + ' ' + r1(h * 0.5) + ' L' + r1(x - w * 0.36) + ' ' + r1(y + h * 0.98) + ' L' + r1(x - w * 0.18) + ' ' + r1(y + h * 0.5) + 'Z" fill="' + L.layers[1] + '" opacity="0.55"/>' +
+        '<path d="M' + r1(x) + ' ' + r1(y) + ' L' + r1(x + w * 0.105) + ' ' + r1(y + h * 0.2) + ' l' + r1(-w * 0.045) + ' ' + r1(h * 0.05) + ' l' + r1(-w * 0.025) + ' ' + r1(-h * 0.05) + ' l' + r1(-w * 0.045) + ' ' + r1(h * 0.11) + ' l' + r1(-w * 0.03) + ' ' + r1(-h * 0.09) + ' l' + r1(-w * 0.035) + ' ' + r1(h * 0.02) + 'Z" fill="#FFFFFF" opacity="' + L.snow + '"/>'; });
+    o += '</g>';
+    [[0.82, 0.24, 92], [0.86, 0.2, 74]].forEach(function (c, i) { o += '<path class="sky-l l' + (i + 1) + '" d="' + range(B * c[0], B * c[1], c[2]).d + '" fill="url(#ly' + (i + 1) + ')"/>'; });
+    /* Forêts : deux rangées de sapins qui suivent le relief */
+    const hill = function (base, amp, ph) { const P = []; for (let i = 0; i <= 40; i++) { const t = i / 40 * Math.max(1, W / 420) * Math.PI * 2; P.push([W * i / 40, base - amp * (0.5 + 0.35 * Math.sin(t + ph) + 0.15 * Math.sin(t * 2.7 + ph * 3))]); } return P; };
+    const pine = function (x, y, h) { const w = h * 0.23; return 'M' + r1(x) + ' ' + r1(y - h) + ' l' + r1(w * 0.62) + ' ' + r1(h * 0.36) + ' h' + r1(-w * 0.2) + ' l' + r1(w * 0.46) + ' ' + r1(h * 0.32) + ' h' + r1(-w * 0.24) + ' l' + r1(w * 0.42) + ' ' + r1(h * 0.4) + ' H' + r1(x - w * 1.06) + ' l' + r1(w * 0.42) + ' ' + r1(-h * 0.4) + ' h' + r1(-w * 0.24) + ' l' + r1(w * 0.46) + ' ' + r1(-h * 0.32) + ' h' + r1(-w * 0.2) + 'Z'; };
+    const cab = W * (W > 700 ? 0.3 : 0.4);
+    [[0.88, 0.16, 0.6, 9, 11], [0.93, 0.15, Math.PI / 2 - cab / W * Math.max(1, W / 420) * Math.PI * 2, 13, 19]].forEach(function (c, i) {
+      const P = hill(B * c[0], B * c[1], c[2]); let d = 'M0 ' + H + ' L' + P.map(function (p) { return r1(p[0]) + ' ' + r1(p[1]); }).join(' L') + ' L' + W + ' ' + H + 'Z';
+      for (let x = 2; x < W; x += c[3] * (0.55 + rnd() * 1.1)) { if (i === 1 && (Math.abs(x - cab) < 24 || rnd() < 0.24)) continue; d += pine(x, yAt(P, x) + 3, c[4] * (0.65 + rnd() * 0.75)); }
+      o += '<g class="sky-l l' + (i + 3) + '"><path d="' + d + '" fill="url(#ly' + (i + 3) + ')"/>';
+      if (i === 1) { const y = yAt(P, cab) + 2;   /* le refuge, fenêtre allumée le soir */
+        o += (lit ? '<circle cx="' + r1(cab) + '" cy="' + r1(y - 7) + '" r="34" fill="url(#cabG)"/>' : '') + '<path d="M' + r1(cab - 15) + ' ' + r1(y + 3) + ' L' + r1(cab) + ' ' + r1(y - 22) + ' L' + r1(cab + 15) + ' ' + r1(y + 3) + 'Z" fill="' + L.layers[4] + '"/><path d="M' + r1(cab - 6.5) + ' ' + r1(y + 3) + ' L' + r1(cab) + ' ' + r1(y - 13) + ' L' + r1(cab + 6.5) + ' ' + r1(y + 3) + 'Z" fill="' + (lit ? '#FFD27A' : (s.phase === 'day' ? '#9FE0DC' : '#FFC9A0')) + '"/>'; }
+      o += '</g>';
+    });
+    /* Premier plan : la couleur du fond de l'appli, pour que le paysage se fonde dans la page */
+    o += '<path d="M0 ' + (H - 30) + ' C' + r1(W * 0.23) + ' ' + (H - 43) + ' ' + r1(W * 0.46) + ' ' + (H - 25) + ' ' + r1(W * 0.69) + ' ' + (H - 34) + ' C' + r1(W * 0.82) + ' ' + (H - 40) + ' ' + r1(W * 0.92) + ' ' + (H - 38) + ' ' + W + ' ' + (H - 34) + ' V' + H + ' H0Z" style="fill:var(--bg)"/>';
+    o += '</svg>';
+    if (s.phase === 'day' && weekend) o += layer('sky-balloon') + '<g transform="translate(' + r1(W * 0.5) + ' ' + r1(skyClear(T, W * 0.5, H * 0.5, 30)) + ')"><path d="M0 -25 a19 19 0 0 1 19 19 C19 6 8 14 5 20 H-5 C-8 14 -19 6 -19 -6 a19 19 0 0 1 19 -19Z" fill="#FF6B57"/><path d="M0 -25 C10 -25 11 4 3 20 H-3 C-11 4 -10 -25 0 -25Z" fill="#FFD166"/><path d="M-19 -6 a19 19 0 0 0 1 5 C-10 4 10 4 18 -1 a19 19 0 0 0 1 -5 C10 0 -10 0 -19 -6Z" fill="#fff" opacity="0.5"/><path d="M-4 20 L-3 27 M4 20 L3 27" stroke="#3B2A4D" stroke-width="1"/><rect x="-4.5" y="27" width="9" height="7" rx="2" fill="#5A3A5E"/></g></svg>';
+    return o;
+  }
+  function skySvg(s, W, H, weekend, junior, T) {
     const L = SKY_LOOK[s.phase];
     const r1 = function (n) { return Math.round(n * 10) / 10; };
     const bez = function (t, a, b, c, d) { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
@@ -1931,7 +2311,7 @@
     }
     const moon = 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z';
     if (s.phase === 'night') {
-      const mx = W * 0.52, my = H * 0.3;
+      const mx = W * 0.72 - 29, my = skyClear(T, W * 0.72, H * 0.2 + 29, 22) - 29;
       o += '<circle cx="' + r1(mx + 28) + '" cy="' + r1(my + 30) + '" r="78" fill="url(#sunG)" opacity="0.45"/>';
       o += '<path d="' + moon + '" transform="translate(' + r1(mx) + ' ' + r1(my) + ') scale(2.4)" fill="#FDF1C4"/>';
       o += '<path d="M' + r1(W * 0.2) + ' ' + r1(H * 0.42) + ' l34 14" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.5" fill="none"/><circle cx="' + r1(W * 0.2 + 34) + '" cy="' + r1(H * 0.42 + 14) + '" r="1.8" fill="#FFFFFF"/>';
@@ -1943,7 +2323,7 @@
       /* Interface 5-9 ans : le soleil sourit */
       if (junior) o += '<circle cx="' + r1(sx - 7) + '" cy="' + r1(sy - 3) + '" r="2.3" fill="#8A5A00"/><circle cx="' + r1(sx + 7) + '" cy="' + r1(sy - 3) + '" r="2.3" fill="#8A5A00"/><path d="M' + r1(sx - 7) + ' ' + r1(sy + 5) + ' q7 7 14 0" stroke="#8A5A00" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
     }
-    if (s.phase === 'dusk') o += '<path d="' + moon + '" transform="translate(' + r1(W * 0.3) + ' ' + r1(H * 0.36) + ') scale(1.1)" fill="#FFF1D0"/>';
+    if (s.phase === 'dusk') o += '<path d="' + moon + '" transform="translate(' + r1(W * 0.66) + ' ' + r1(skyClear(T, W * 0.66 + 13, H * 0.12 + 13, 10) - 13) + ') scale(1.1)" fill="#FFF1D0"/>';
     if (s.phase === 'dawn') o += cloud(W * 0.56, H * 0.54, 0.9, '#F3B3A6', 0.9) + cloud(W * 0.74, H * 0.4, 0.7, '#D9A0B8', 0.8, true);
     else if (s.phase === 'day') o += cloud(W * 0.5, H * 0.08, 1.1, '#FFFFFF', 0.75, true) + cloud(W * 0.62, H * 0.5, 0.8, '#FFFFFF', 1) + cloud(W * 0.3, H * 0.4, 0.6, '#FFFFFF', 0.9, true);
     else if (s.phase === 'dusk') o += cloud(W * 0.58, H * 0.4, 0.9, '#7A4C86', 0.85, true) + cloud(W * 0.36, H * 0.56, 0.6, '#F08F7A', 0.8);
@@ -1974,10 +2354,12 @@
     const el = document.getElementById('sky'); if (!el) return;
     const W = Math.round(el.clientWidth), H = Math.round(el.clientHeight); if (!W || !H) return;
     const weekend = isWeekendKey(todayKey());
-    const junior = isJunior();
-    const key = [s.phase, Math.floor(s.h * 12), W, H, weekend ? 1 : 0, junior ? 1 : 0].join('|');
+    const junior = isJunior(), T = skyTextBox(el);
+    const key = [s.phase, Math.floor(s.h * 12), W, H, weekend ? 1 : 0, junior ? 1 : 0, Math.ceil(T.r / 10), Math.ceil(T.b / 10)].join('|');
     if (!force && key === skyKey) return;
-    skyKey = key; el.innerHTML = skySvg(s, W, H, weekend, junior);
+    /* À l'ouverture, le relief monte en place ; ensuite, le ciel se met à jour sans mouvement */
+    const intro = !skyKey && !prefersReducedMotion();
+    skyKey = key; el.innerHTML = junior ? skySvg(s, W, H, weekend, junior, T) : skyProSvg(s, W, H, weekend, intro, T);
   }
   window.addEventListener('resize', function () { renderSky(true); });
   setInterval(updateTheme, 60000);
@@ -2046,11 +2428,12 @@
       (ttsOk() ? '<button class="icon-btn" data-action="speak-now" aria-label="Écouter">' + icon('volume', 20) + '</button>' : '') +
       '<button class="icon-btn" data-action="home-more" aria-label="Autres options">' + icon('more', 20) + '</button></span></div>';
   }
+  let lastTile = '';
   function nowBodyHtml(row, ov, changedTag) {
-    let tile, text;
-    if (ov && ov.type === 'replaced') { tile = ov.icon; text = ov.label; }
-    else { tile = row.items[0] ? row.items[0].icon : ''; text = row.items.map(function (itm, i) { return (i ? itm.icon + ' ' : '') + itm.label; }).join(' → '); }
-    return '<div class="now-content">' + (tile ? '<span class="now-tile">' + esc(tile) + '</span>' : '') + '<span class="now-text">' + esc(text) + (changedTag || '') + '</span></div>';
+    const its = (ov && ov.type === 'replaced') ? [{ icon: ov.icon, label: ov.label }] : row.items;
+    const first = its[0] || { icon: '', label: '' }; const key = artFor(first.icon, first.label); const tile = key ? artHtml(key) : esc(first.icon);
+    const fresh = lastTile !== row.id + '|' + first.icon; lastTile = row.id + '|' + first.icon;   /* le dessin n'arrive en mouvement que quand l'étape change */
+    return '<div class="now-content">' + (tile ? '<span class="now-tile' + (key ? ' has-art' : '') + (fresh ? ' fresh' : '') + '">' + tile + '</span>' : '') + '<span class="now-text">' + itmsHtml(its, ' → ', true) + (changedTag || '') + '</span></div>';
   }
   function nowCat(row, ov) {
     if (ov && ov.type === 'replaced') return 'loisirs';
@@ -2077,8 +2460,8 @@
     if (!rows.length) html += '<p class="dash-sub">Pas de routine prévue aujourd\'hui.</p>';
     rows.forEach(function (r) {
       const ov = overrides[r.id]; if (ov && ov.type === 'cancelled') return;
-      const label = (ov && ov.type === 'replaced') ? (ov.icon + ' ' + ov.label) : r.items.map(function (itm) { return itm.icon + ' ' + itm.label; }).join(r.choice ? ' / ' : ' → ');
-      html += '<div class="side-row' + (checks[r.id] ? ' done' : '') + (cur && cur.id === r.id ? ' cur' : '') + '"><span class="side-time">' + esc(r.time) + (r.end ? '<span class="time-end">→ ' + esc(r.end) + '</span>' : '') + '</span><span class="side-label">' + esc(label) + '</span>' + (checks[r.id] ? '<span class="side-check">✓</span>' : '') + '</div>';
+      const label = itmsHtml((ov && ov.type === 'replaced') ? [ov] : r.items, r.choice ? ' / ' : ' → ');
+      html += '<div class="side-row' + (checks[r.id] ? ' done' : '') + (cur && cur.id === r.id ? ' cur' : '') + '"><span class="side-time">' + esc(r.time) + (r.end ? '<span class="time-end">→ ' + esc(r.end) + '</span>' : '') + '</span><span class="side-label">' + label + '</span>' + (checks[r.id] ? '<span class="side-check">✓</span>' : '') + '</div>';
     });
     html += '<button class="soft-btn" data-action="home-planning" style="margin-top:12px;">Voir toute la semaine</button>';
     if (el.innerHTML !== html) el.innerHTML = html;
@@ -2512,6 +2895,7 @@
   const DAY_NAMES = { lun: 'Lundi', mar: 'Mardi', mer: 'Mercredi', jeu: 'Jeudi', ven: 'Vendredi', sam: 'Samedi', dim: 'Dimanche', vac: 'Vacances' };
   function dayRowCount(d) { const o = SCHEDULE[d] || {}; return Object.keys(o).reduce(function (n, sec) { return n + ((o[sec] || []).length || 0); }, 0); }
   function renderPlanningParentBar() {
+    renderPlanHead();
     const el = document.getElementById('planning-parent-bar'); if (!el) return;
     el.innerHTML = parentMode ? '<div class="parent-bar"><p>✏️ Mode parent : touche « ⋯ » sur une étape pour la modifier, ou « + Ajouter une étape » en bas de chaque partie de la journée. Ça marche aussi le samedi et le dimanche.</p><button class="soft-btn" data-action="plan-copy">📋 Copier ici les étapes d\'un autre jour</button></div>' : '';
   }
@@ -2735,8 +3119,8 @@
     } else if (step === 'code') {
       h += '<p class="wz-step">Étape 2 sur 3</p><p class="profile-title">Le code parent</p>' +
         '<p class="subtitle-soft">Il protège l\'espace parents et les réglages. Les enfants ne le connaissent pas. Il sera demandé sur tous les appareils de la famille.</p>' +
-        '<input class="edit-input wz-in wz-code" id="wz-code" type="password" inputmode="numeric" autocomplete="off" placeholder="4 caractères au moins">' +
-        '<input class="edit-input wz-in wz-code" id="wz-code2" type="password" inputmode="numeric" autocomplete="off" placeholder="Le même code">' + m +
+        '<input class="edit-input wz-in wz-code" id="wz-code" type="password" name="one-time-code" inputmode="numeric" autocomplete="one-time-code" placeholder="4 caractères au moins">' +
+        '<input class="edit-input wz-in wz-code" id="wz-code2" type="password" name="one-time-code-2" inputmode="numeric" autocomplete="one-time-code" placeholder="Le même code">' + m +
         '<button class="wz-main" data-action="wz-code-next">Continuer</button><button class="btn-quiet" data-action="wz-signup">Retour</button>';
     } else if (step === 'kids') {
       h += '<p class="wz-step">Étape 3 sur 3</p><p class="profile-title">Les enfants</p>' +
@@ -3470,6 +3854,7 @@
     refresh: '<path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/>',
     volume: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
     moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>',
+    text: '<path d="M3 19 8.5 5 14 19M4.8 14.5h7.4M15 19l3.5-9L22 19M16.1 16.3h4.8"/>',
     pencil: '<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
     eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
@@ -3553,7 +3938,8 @@
       sRow('compass', 'Le plan « quand ça monte »', 'À préparer et relire au calme, ensemble', 'data-action="open-plan"'),
       sRow('puzzle', 'Après une tempête', 'Débrief à froid, sans chercher de coupable', 'data-action="open-debrief"'),
       sRow('stairs', 'L\'escalier du courage', 'Des petits défis, du plus facile au plus dur', 'data-action="open-escalier"'),
-      sRow('book', 'Quand il refuse ses devoirs', 'Désamorcer, trouver le verrou, borner l\'effort', 'data-action="guide-devoirs"')]);
+      sRow('book', 'Quand il refuse ses devoirs', 'Désamorcer, trouver le verrou, borner l\'effort', 'data-action="guide-devoirs"')]) +
+      sCard([sRow('phone', 'Numéros d\'aide', '119, 3018 et 3114 : qui appeler, et quand', 'data-action="help-numbers" data-who="parent"')]);
     else if (id === 'planning') h = sCard([
       sRow('calendar', 'Modifier le planning', 'Ajouter, changer ou copier des étapes, week-end compris', 'data-action="settings-planning-edit"'),
       sRow('week', 'Semaines A/B', abConfigured() ? 'Cette semaine = semaine ' + currentWeekVariant().toUpperCase() + ' (automatique). Toucher pour inverser.' : 'Non réglées. Toucher si cette semaine est une semaine A.', 'data-action="settings-ab"'),
@@ -3578,6 +3964,7 @@
         sRow('music', 'Son des alertes', '', 'data-action="settings-sound"', esc(currentSound().label))]);
       h += sLabel('Parents') + sCard([
         sRow('phone', 'Demandes d\'aide sur ce téléphone', 'À activer sur les téléphones des parents. L\'alerte arrive quand l\'appli est ouverte.', 'data-action="settings-parent-device"', isParentDevice()),
+        sRow('text', 'Taille du texte', 'Pour cet appareil', 'data-action="text-size"', esc(textSizeLabel())),
         sRow('print', 'Imprimer le planning', '', 'data-action="settings-print"')]);
     }
     else if (id === 'securite') {
@@ -3614,9 +4001,11 @@
       ['settings-highlight', 'bulb', 'Étape en cours', settings.highlightCurrent ? 'Activé' : 'Désactivé', 'tl-yellow'],
       ['settings-voice', 'volume', 'Voix de lecture', esc(ttsVoiceLabel()), 'tl-violet'],
       ['settings-evening', 'moon', 'Thème du soir', eveningThemeOn() ? 'Automatique' : 'Désactivé', 'tl-indigo'],
+      ['text-size', 'text', 'Taille du texte', textSizeLabel(), 'tl-blue'],
       ['settings-sync', 'refresh', 'Actualiser', 'le planning', 'tl-green'],
       ['rename-tools', 'pencil', 'Renommer mes outils', '', 'tl-pink'],
-      ['settings-privacy', 'eye', 'Ce que mes parents voient', '', 'tl-peach']
+      ['settings-privacy', 'eye', 'Ce que mes parents voient', '', 'tl-peach'],
+      ['help-numbers', 'phone', 'Numéros d\'aide', '119, 3018, 3114', 'tl-yellow']
     ];
     let h = '<div class="planb-card" data-sv="child"><p class="planb-title">Mes réglages</p><p class="subtitle-soft s-sub">Touche un carré pour le changer.</p><div class="tl-grid">';
     tiles.forEach(function (t) { h += '<button class="tl ' + t[4] + '" data-action="' + t[0] + '">' + sic(t[1], 26) + '<span class="tl-t">' + t[2] + '</span>' + (t[3] ? '<span class="tl-v">' + t[3] + '</span>' : '') + '</button>'; });
@@ -3639,7 +4028,12 @@
     openOverlay(h);
   }
   function handleSettingsTree(action, btn) {
-    if (action === 'settings-theme') { settingsView = btn.dataset.theme; requireParent(openSettingsNew); }
+    if (action === 'plan-days') { planDaysOpen = !planDaysOpen; renderPlanHead(); }
+    else if (action === 'plan-today') { planDaysOpen = false; setActiveTab(todayKey() || 'lun'); }
+    else if (action === 'help-numbers') openHelpNumbers(btn.dataset.who === 'parent');
+    else if (action === 'text-size') openTextSize();
+    else if (action === 'text-size-set') { localStorage.setItem('text-size', btn.dataset.size); applyTextSize(); openTextSize(); renderSky(true); }
+    else if (action === 'settings-theme') { settingsView = btn.dataset.theme; requireParent(openSettingsNew); }
     else if (action === 'settings-parents-open') requireParent(openParentProfileFromChild);
     else if (action === 'test-open') requireParent(testOpen);
     else if (action === 'test-exit') testExit();
@@ -4258,21 +4652,27 @@
     html += '<button data-action="close-overlay" class="planb-close">Fermer</button></div>';
     openOverlay(html);
   }
+  /* Une source sous un conseil : ce que l'étude ou l'organisme dit, puis le lien */
+  function srcLine(txt, label, url) { return '<p class="gd-src">' + sic('book', 16) + '<span>' + txt + ' <a href="' + url + '" target="_blank" rel="noopener">' + label + '</a></span></p>'; }
   /* Page de guidance parentale : quand l'enfant refuse ses devoirs */
   function openGuideDevoirs() {
     const who = esc(nmOr('votre enfant'));
     let html = '<div class="planb-card guide-dev"><p class="planb-title">📚 Quand il refuse ses devoirs</p>';
-    html += '<p class="chasseur-message">Le but : passer du rôle de gendarme à celui de « prothèse exécutive » calme. Chez un enfant avec un TDAH, la maturation des fonctions exécutives a souvent un décalage d\'environ 2 à 3 ans : exiger qu\'il s\'autorégule seul face à ses devoirs, c\'est comme demander à un myope de forcer pour lire sans lunettes.</p>';
+    html += '<p class="chasseur-message">Le but : passer du rôle de gendarme à celui de « prothèse exécutive » calme. Chez un enfant avec un TDAH, la maturation des fonctions exécutives a souvent un décalage d\'environ 2 à 3 ans : exiger qu\'il s\'autorégule seul face à ses devoirs, c\'est comme demander à un myope de forcer pour lire sans lunettes.</p>' +
+      srcLine('Imagerie de 446 enfants : le cortex atteint son épaisseur maximale vers 10 ans et demi avec un TDAH, contre 7 ans et demi sans. Le décalage est le plus net dans les zones de l\'attention et de la planification.', 'Shaw et coll., PNAS, 2007', 'https://pubmed.ncbi.nlm.nih.gov/18024590/');
     html += '<div class="settings-section-label">Face au refus : 4 étapes</div>';
-    html += '<div class="plan-bloc"><b>1. Désamorcer tout de suite</b><p>Valider la difficulté, pas l\'évitement. Ne jamais argumenter sur l\'utilité de l\'école ou le devoir moral.</p><p class="gd-say">« Je t\'entends. Ton cerveau est à sec après ta journée et il freine des quatre fers parce que cette tâche lui demande un effort énorme sans aucun plaisir immédiat. On ne va pas débattre de si tu en as envie : personne n\'a envie de faire des devoirs. »</p></div>';
-    html += '<div class="plan-bloc"><b>2. Une analyse flash</b><p>Repérer quel verrou bloque à cet instant : surcharge sensorielle, consigne floue, ampleur de la tâche.</p><p class="gd-say">« Qu\'est-ce qui bloque ton cerveau là, tout de suite ? Tu es trop saturé pour réfléchir, tu ne sais pas par quel bout commencer, ou la pile te paraît trop grosse ? »</p></div>';
-    html += '<div class="plan-bloc"><b>3. Le micro-engagement</b><p>Le cerveau TDAH est paralysé par la tâche vue en entier. On réduit l\'objectif à une unité ridicule pour contourner la résistance au démarrage.</p><p class="gd-say">« On laisse tomber l\'idée de finir les devoirs. On sort juste le cahier de maths, on lit l\'énoncé ensemble et tu fais uniquement la première ligne pendant 3 minutes. Après 3 minutes, on fait le point. »</p></div>';
-    html += '<div class="plan-bloc"><b>4. Rendre visible la fin de l\'effort</b><p>Le temps abstrait génère de l\'anxiété et de l\'opposition. Un minuteur visuel de 10 ou 15 minutes montre que l\'effort a une fin fixe.</p></div>';
+    html += '<div class="plan-bloc"><b>1. Désamorcer tout de suite</b><p>Valider la difficulté, pas l\'évitement. Ne jamais argumenter sur l\'utilité de l\'école ou le devoir moral.</p><p class="gd-say">« Je t\'entends. Ton cerveau est à sec après ta journée et il freine des quatre fers parce que cette tâche lui demande un effort énorme sans aucun plaisir immédiat. On ne va pas débattre de si tu en as envie : personne n\'a envie de faire des devoirs. »</p>' + srcLine('Reconnaître ce que ressent l\'enfant et montrer qu\'on le croit capable d\'y faire face : c\'est la base du programme SPACE, destiné aux parents. Dans un essai sur 124 enfants anxieux, il a fait aussi bien qu\'une TCC suivie par l\'enfant.', 'Lebowitz et coll., JAACAP, 2020', 'https://pubmed.ncbi.nlm.nih.gov/30851397/') + '</div>';
+    html += '<div class="plan-bloc"><b>2. Une analyse flash</b><p>Repérer quel verrou bloque à cet instant : surcharge sensorielle, consigne floue, ampleur de la tâche.</p><p class="gd-say">« Qu\'est-ce qui bloque ton cerveau là, tout de suite ? Tu es trop saturé pour réfléchir, tu ne sais pas par quel bout commencer, ou la pile te paraît trop grosse ? »</p>' + srcLine('Les pédiatres de l\'AFPA conseillent des consignes courtes, une seule à la fois, et de demander à l\'enfant de les redire avec ses mots.', 'AFPA, conseils TDAH', 'https://afpa.org/outil/conseils-pour-la-scolarite-des-enfants-presentant-un-trouble-deficit-de-lattention-tdah/') + '</div>';
+    html += '<div class="plan-bloc"><b>3. Le micro-engagement</b><p>Le cerveau TDAH est paralysé par la tâche vue en entier. On réduit l\'objectif à une unité ridicule pour contourner la résistance au démarrage.</p><p class="gd-say">« On laisse tomber l\'idée de finir les devoirs. On sort juste le cahier de maths, on lit l\'énoncé ensemble et tu fais uniquement la première ligne pendant 3 minutes. Après 3 minutes, on fait le point. »</p>' + srcLine('En TCC, cette technique s\'appelle la tâche graduée : on coupe une tâche trop lourde en petites parties pour réussir dès la première.', 'Fiche « Graded task assignment », Emory University', 'https://med.emory.edu/departments/psychiatry/_documents/graded_task_assignment.pdf') + '</div>';
+    html += '<div class="plan-bloc"><b>4. Rendre visible la fin de l\'effort</b><p>Le temps abstrait génère de l\'anxiété et de l\'opposition. Un minuteur visuel de 10 ou 15 minutes montre que l\'effort a une fin fixe.</p>' + srcLine('27 études réunies, 1 620 jeunes avec un TDAH : ils estiment le temps moins bien que les autres. L\'AFPA conseille une horloge visible et de prévenir 5 minutes avant la fin.', 'Zheng et coll., J. Atten. Disord.', 'https://hub.hku.hk/handle/10722/309307') + '</div>';
     html += '<div class="settings-section-label">Les 4 principes</div>';
-    html += '<div class="plan-bloc"><b>1. Séparer le cadre de l\'émotion</b><p>Le cadre ne se négocie pas : les devoirs font partie de la routine. Mais le ton reste plat. Dès que le parent s\'énerve, le cortex préfrontal de l\'enfant (la partie qui réfléchit) se déconnecte au profit du système d\'alerte : fuite ou attaque.</p></div>';
-    html += '<div class="plan-bloc"><b>2. Remplacer la menace par « Dès que… alors… »</b><p>C\'est le principe de Premack (contingence positive). Le cerveau TDAH ne réagit pas aux menaces lointaines (« tu auras une mauvaise note »), mais bien aux séquences courtes effort puis récompense. Dire « Dès que… alors… » plutôt que « Si tu ne fais pas… alors… ».</p></div>';
-    html += '<div class="plan-bloc"><b>3. Confier l\'autorité à un outil</b><p>Ce n\'est plus le parent qui répète dix fois la consigne, ce qui use la relation : c\'est une liste écrite ou un minuteur qui donne l\'étape suivante.</p></div>';
-    html += '<div class="plan-bloc"><b>4. Respecter la fenêtre du cerveau</b><p>Pas de devoirs dès le retour de l\'école : prévoir 30 à 45 minutes de décompression physique et une collation (protéines, glucides complexes). Si ' + who + ' prend un traitement, parlez avec son médecin d\'un éventuel effet rebond en fin de journée.</p></div>';
+    html += '<div class="plan-bloc"><b>1. Séparer le cadre de l\'émotion</b><p>Le cadre ne se négocie pas : les devoirs font partie de la routine. Mais le ton reste plat. Dès que le parent s\'énerve, le cortex préfrontal de l\'enfant (la partie qui réfléchit) se déconnecte au profit du système d\'alerte : fuite ou attaque.</p>' + srcLine('Même un stress assez léger, quand on ne le contrôle pas, peut faire chuter vite les capacités du cortex préfrontal.', 'Arnsten, Nature Reviews Neuroscience, 2009', 'https://pubmed.ncbi.nlm.nih.gov/19455173/') + '</div>';
+    html += '<div class="plan-bloc"><b>2. Remplacer la menace par « Dès que… alors… »</b><p>C\'est le principe de Premack (contingence positive). Le cerveau TDAH ne réagit pas aux menaces lointaines (« tu auras une mauvaise note »), mais bien aux séquences courtes effort puis récompense. Dire « Dès que… alors… » plutôt que « Si tu ne fais pas… alors… ».</p>' + srcLine('25 comparaisons, 3 913 personnes : avec un TDAH, une récompense proche l\'emporte plus souvent sur une récompense plus grande mais lointaine.', 'Jackson et MacKillop, 2016', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5049699') + '</div>';
+    html += '<div class="plan-bloc"><b>3. Confier l\'autorité à un outil</b><p>Ce n\'est plus le parent qui répète dix fois la consigne, ce qui use la relation : c\'est une liste écrite ou un minuteur qui donne l\'étape suivante.</p>' + srcLine('L\'AFPA recommande un support visuel pour les consignes, et de valoriser chaque jour les efforts et les réussites.', 'AFPA, conseils TDAH', 'https://afpa.org/outil/conseils-pour-la-scolarite-des-enfants-presentant-un-trouble-deficit-de-lattention-tdah/') + '</div>';
+    html += '<div class="plan-bloc"><b>4. Respecter la fenêtre du cerveau</b><p>Pas de devoirs dès le retour de l\'école : prévoir 30 à 45 minutes de décompression physique et une collation (protéines, glucides complexes). Si ' + who + ' prend un traitement, parlez avec son médecin d\'un éventuel effet rebond en fin de journée.</p>' + srcLine('Après 20 minutes d\'activité physique modérée, des enfants de 8 à 10 ans, avec ou sans TDAH, ont été plus précis et meilleurs en lecture et en calcul. La collation et la durée de 30 à 45 minutes sont des repères pratiques, sans étude précise.', 'Pontifex et coll., J. Pediatrics, 2013', 'https://pubmed.ncbi.nlm.nih.gov/23084704/') + '</div>';
+    html += '<div class="settings-section-label">Ce que disent les autorités de santé</div>';
+    html += '<div class="plan-bloc"><b>TDAH : former les parents, en premier</b><p>La Haute Autorité de santé recommande en première intention un programme d\'entraînement aux habiletés parentales, dès le diagnostic. Elle recommande aussi les TCC avec d\'autres aides, surtout en cas d\'anxiété.</p>' + srcLine('', 'HAS, recommandations TDAH de l\'enfant, 2024', 'https://www.has-sante.fr/jcms/p_3302482/fr/trouble-du-neurodeveloppement/tdah-diagnostic-et-interventions-therapeutiques-aupres-des-enfants-et-adolescents') + '</div>';
+    html += '<div class="plan-bloc"><b>Anxiété : ce que la TCC apporte</b><p>Après une TCC, environ la moitié des enfants (49 %) n\'ont plus leur trouble anxieux principal, contre 18 % sans traitement.</p>' + srcLine('39 études, 2 697 enfants et adolescents.', 'Cochrane, 2020', 'https://www.cochrane.org/evidence/CD013162_cognitive-behavioural-therapy-anxiety-children-and-young-people') + '</div>';
     html += '<div class="settings-section-label">Dans l\'appli</div>';
     html += '<div class="plan-bloc"><p>Le Chasseur de pensées, « Je ne veux pas faire mes devoirs », reprend ces 4 étapes avec les mêmes mots. « Découper mes devoirs » sert de liste écrite, et le minuteur visuel montre la fin de l\'effort.</p></div>';
     html += '<button class="planb-btn centered" data-action="settings-planning-edit">🗓️ Placer la décompression dans le planning</button>';
@@ -5275,30 +5675,36 @@
   function fireConfetti() {
     if (prefersReducedMotion()) return;
     try {
+      /* Deux jets partis des côtés, qui ralentissent dans l'air et tombent en tournant */
+      const W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
       const canvas = document.createElement('canvas');
-      canvas.style.position = 'fixed'; canvas.style.inset = '0'; canvas.style.zIndex = '1200'; canvas.style.pointerEvents = 'none';
-      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-      document.body.appendChild(canvas);
-      const ctx = canvas.getContext('2d');
-      const colors = ['#A8E6CF', '#FFD3B6', '#FFAAA5', '#FF8B94', '#4A90E2', '#EDE7F6'];
-      const particles = [];
-      for (let i = 0; i < 70; i++) {
-        particles.push({ x: Math.random() * canvas.width, y: -20 - Math.random() * canvas.height * 0.3, vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 3, size: 5 + Math.random() * 5, color: colors[Math.floor(Math.random() * colors.length)], rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 10 });
+      canvas.style.cssText = 'position:fixed; inset:0; width:100%; height:100%; z-index:1200; pointer-events:none;';
+      canvas.width = W * dpr; canvas.height = H * dpr; document.body.appendChild(canvas);
+      const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
+      const colors = ['#FFCB52', '#FF6FA8', '#7C5CFF', '#35D3C0', '#4F8DFF', '#FF8A5C'];
+      const parts = []; const power = Math.min(1.25, H / 760);
+      for (let i = 0; i < 90; i++) {
+        const left = i % 2 === 0, a = (52 + Math.random() * 32) * Math.PI / 180, v = (620 + Math.random() * 620) * power;
+        parts.push({ x: left ? -8 : W + 8, y: H * 0.74, vx: Math.cos(a) * v * (left ? 1 : -1) * Math.min(1.5, W / 420), vy: -Math.sin(a) * v, r: 4 + Math.random() * 4, k: i % 5 === 0 ? 1 : (i % 7 === 0 ? 2 : 0), c: colors[i % colors.length], rot: Math.random() * 6.3, vr: (Math.random() - 0.5) * 9, flip: Math.random() * 6.3, vf: 6 + Math.random() * 8, wait: Math.random() * 0.14 });
       }
-      let frame = 0;
-      function draw() {
-        frame++;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        let alive = false;
-        particles.forEach(function (p) {
-          p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
-          if (p.y < canvas.height + 20) alive = true;
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
-          ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size); ctx.restore();
+      let t0 = 0, last = 0;
+      const draw = function (now) {
+        if (!t0) { t0 = now; last = now; }
+        const dt = Math.min(0.034, (now - last) / 1000), t = (now - t0) / 1000; last = now;
+        ctx.clearRect(0, 0, W, H); ctx.globalAlpha = Math.max(0, Math.min(1, (2.7 - t) / 0.6));
+        parts.forEach(function (p) {
+          if (t < p.wait) return;
+          const drag = Math.pow(0.18, dt); p.vx *= drag; p.vy = p.vy * drag + 620 * dt; p.x += p.vx * dt + Math.sin(p.flip) * 0.6; p.y += p.vy * dt; p.rot += p.vr * dt; p.flip += p.vf * dt;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c;
+          if (p.k === 1) { ctx.beginPath(); ctx.arc(0, 0, p.r * 0.8, 0, 6.3); ctx.fill(); }
+          else if (p.k === 2) { ctx.strokeStyle = p.c; ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-10, 0); ctx.quadraticCurveTo(-4, -7, 0, 0); ctx.quadraticCurveTo(4, 7, 10, 0); ctx.stroke(); }
+          else { ctx.scale(1, Math.cos(p.flip)); ctx.fillRect(-p.r * 0.7, -p.r, p.r * 1.4, p.r * 2); }
+          ctx.restore();
         });
-        if (alive && frame < 200) { requestAnimationFrame(draw); } else { canvas.remove(); }
-      }
-      draw();
+        if (t < 2.7) requestAnimationFrame(draw); else canvas.remove();
+      };
+      requestAnimationFrame(draw);
+      setTimeout(function () { canvas.remove(); }, 4000);   /* sécurité si l'appli passe en arrière-plan */
     } catch (e) {}
   }
   function tryVibrate() { try { if (navigator.vibrate) navigator.vibrate(80); } catch (e) {} }
@@ -5502,11 +5908,7 @@
 
   function showPauseAnimation(mins, callback) {
     if (prefersReducedMotion()) { if (callback) callback(); return; }
-    const overlay = document.createElement('div');
-    overlay.className = 'mood-anim-overlay';
-    overlay.innerHTML = '<div style="text-align:center;"><span class="mood-anim-emoji anim-gentle-pulse" style="font-size:4.5rem; display:block;">⏸️</span><span style="font-family:var(--font-display); font-weight:700; font-size:2rem; color:var(--calme-ink);">' + mins + ' min</span></div>';
-    document.body.appendChild(overlay);
-    setTimeout(function () { overlay.remove(); if (callback) callback(); }, 1400);
+    showPop('pause', '#2FB6D3', 1400, (parseInt(mins, 10) || 0) + ' min', callback);
   }
 
   /* ---- Navigation entre écrans ---- */
@@ -5515,6 +5917,7 @@
     if (IS_PARENT_PROFILE && name !== 'parents' && name !== 'planning') name = 'parents';
     document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('active', s.dataset.screen === name); });
     document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.nav === name); });
+    if (name === 'planning' && currentScreen !== 'planning') { planDaysOpen = false; renderPlanHead(); }
     currentScreen = name; updateTheme();
     if (name === 'parents') renderParents();
     rememberScreen(name);
@@ -5547,7 +5950,7 @@
   }
   function withBackButton(html) {
     if (html.indexOf('data-action="overlay-back"') > -1) return html;
-    return html.replace(/(<div class="planb-card"[^>]*>)/, '$1<button class="overlay-back" data-action="overlay-back" aria-label="Retour">← Retour</button>' + (ttsOk() ? '<button class="overlay-speak" data-action="speak-overlay" aria-label="Écouter cette fenêtre">' + icon('volume', 20) + '</button>' : ''));
+    return html.replace(/(<div class="planb-card(?: guide-dev)?"[^>]*>)/, '$1<button class="overlay-back" data-action="overlay-back" aria-label="Retour">← Retour</button>' + (ttsOk() ? '<button class="overlay-speak" data-action="speak-overlay" aria-label="Écouter cette fenêtre">' + icon('volume', 20) + '</button>' : ''));
   }
   /* Une seule règle pour toutes les fenêtres : bleu plein = l'action conseillée, ou la seule sortie possible ;
      contour gris = quitter / annuler / revenir, dès qu'il y a autre chose à faire sur l'écran. */
@@ -5572,6 +5975,7 @@
       if (idx > -1) { overlayStack = overlayStack.slice(0, idx); }
       else if (key !== currentOverlayKey) { overlayStack.push({ key: currentOverlayKey, html: snapshotOverlay() }); }
     }
+    const wasOpen = overlayVisible(); overlayContent().classList.remove('nav-back'); overlayContent().classList.toggle('nav', wasOpen && key !== currentOverlayKey); overlayContent().classList.toggle('same', wasOpen && key === currentOverlayKey);
     currentOverlayKey = key;
     overlayContent().innerHTML = withBackButton(html);
     normalizeOverlayButtons();
@@ -5582,6 +5986,7 @@
     if (!overlayStack.length) { closeOverlay(); return; }
     const prev = overlayStack.pop();
     currentOverlayKey = prev.key;
+    overlayContent().classList.remove('nav', 'same'); overlayContent().classList.add('nav-back');
     overlayContent().innerHTML = prev.html;
     /* Réglages : on revient au niveau affiché (réglages de l'enfant, thèmes des parents ou un thème) */
     const sv = overlayContent().querySelector('[data-sv]'); if (sv) settingsView = sv.dataset.sv === 'child' ? null : sv.dataset.sv;
@@ -5661,11 +6066,11 @@
   let codeHandler = null;
   function closeCodeModal() {
     document.getElementById('code-overlay').style.display = 'none';
-    document.getElementById('code-input').value = ''; codeHandler = null;
+    document.getElementById('code-slot').innerHTML = ''; codeHandler = null;   /* aucun champ de code ne reste dans la page */
   }
   function submitCode() {
     const input = document.getElementById('code-input'); const err = document.getElementById('code-error');
-    const v = input.value.trim(); const onGranted = codeHandler;
+    const v = input ? input.value.trim() : ''; const onGranted = codeHandler;
     if (!v || !onGranted) return;
     sha256Hex(v).then(function (h) {
       const ref = parentCodeHash || (isGuestFamily() ? null : PARENT_CODE_HASH);
@@ -5678,13 +6083,15 @@
     if (parentMode) { onGranted(); return; }
     codeHandler = onGranted;
     document.getElementById('code-error').textContent = '';
-    const input = document.getElementById('code-input'); input.value = '';
+    /* « one-time-code » : le téléphone ne propose pas d'enregistrer ce code, ni de le suggérer ailleurs */
+    document.getElementById('code-slot').innerHTML = '<input id="code-input" name="one-time-code" class="edit-input" type="password" autocomplete="one-time-code" data-1p-ignore data-lpignore="true" data-bwignore="true" autocapitalize="off" spellcheck="false" aria-labelledby="code-title" style="text-align:center; letter-spacing:0.2em; min-height:48px;">';
+    const input = document.getElementById('code-input');
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitCode(); });
     document.getElementById('code-overlay').style.display = 'flex';
     setTimeout(function () { try { input.focus(); } catch (e) {} }, 50);
   }
   document.getElementById('code-ok').addEventListener('click', submitCode);
   document.getElementById('code-cancel').addEventListener('click', closeCodeModal);
-  document.getElementById('code-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitCode(); });
   document.getElementById('settings-gear-btn').addEventListener('click', function () { settingsView = null; openSettings(); });
 
   /* ---- Avatar ---- */
@@ -5796,8 +6203,10 @@
     EMOTIONS.forEach(function (e) {
       if (e.hidden) return;
       if (lastMoodValue === 3 && e.id === 'colere') return;
-      html += '<button class="planb-btn" data-action="pick-emotion" data-emotion="' + e.id + '">' + e.emoji + ' ' + esc(e.label) + '</button>';
+      html += '<button class="planb-btn" data-action="pick-emotion" data-emotion="' + e.id + '">' + artHtml(e.id === 'inconnu' ? 'jsp' : e.id, 'art-mini') + ' ' + esc(e.label) + '</button>';
     });
+    /* « Moyen » n'est pas un problème à résoudre : on peut refermer sans exercice */
+    if (lastMoodValue === 3) html += '<button class="planb-btn" data-action="emo-justok">' + artHtml('m3', 'art-mini') + ' Juste moyen, ça va</button>';
     html += adultLinkHtml() + '</div>';
     openOverlay(html);
   }
@@ -5917,8 +6326,9 @@
   function openStillThere() {
     emotionFlow = null;
     openOverlay('<div class="planb-card" style="text-align:center;"><p class="planb-title">C\'est OK. Tu as essayé, c\'est courageux.</p>' +
-      '<p class="chasseur-message">' + ageJ('Parfois, une émotion met du temps à redescendre. Tu n\'as pas besoin qu\'elle disparaisse pour continuer.', 'Parfois, une émotion met du temps à partir. Tu peux continuer, même si elle est encore un peu là.') + '<br><br>Si tu as besoin d\'un adulte, le bouton <strong>🙋 J\'ai besoin d\'aide</strong> est sur Mes Routines.</p>' +
-      '<button class="planb-btn planb-main" data-action="go-routines">🏃 Aller sur Mes Routines</button>' +
+      '<p class="chasseur-message">' + ageJ('Parfois, une émotion met du temps à redescendre. Tu n\'as pas besoin qu\'elle disparaisse pour continuer.', 'Parfois, une émotion met du temps à partir. Tu peux continuer, même si elle est encore un peu là.') + '<br><br>Si tu as besoin d\'un adulte, tu peux le dire ici.</p>' +
+      '<button class="planb-btn planb-main" data-action="adult-help">🙋 J\'ai besoin d\'aide</button>' +
+      '<button class="planb-btn centered" data-action="go-routines">🏃 Aller sur Mes Routines</button>' +
       '<button data-action="close-overlay" class="planb-close" style="margin-top:8px;">Fermer</button></div>', { final: true });
   }
 
@@ -6011,10 +6421,13 @@
      Un compteur montre où on en est : 6 respirations = environ 1 minute. */
   function startBreathing() {
     const label = document.getElementById('breath-label'); const bubble = document.querySelector('.breath-bubble'); const count = document.getElementById('breath-count');
-    let done = 0;
+    /* L'anneau autour de la bulle avance avec les 6 respirations (10 secondes chacune) */
+    const ring = document.getElementById('breath-ring'); const ringTo = function (n, sec) { if (ring) { ring.style.transition = 'stroke-dashoffset ' + sec + 's linear'; ring.style.strokeDashoffset = String(100 - 100 * Math.min(6, n) / 6); } };
+    let done = 0; ringTo(0, 0);
     clearTimeout(breathTimer);
     function cycle() {
       if (count) count.textContent = done < 6 ? ('Respiration ' + (done + 1) + ' sur 6') : '✓ 1 minute faite. Tu peux continuer si tu veux.';
+      ringTo(done + 1, 10);
       label.textContent = 'Inspire...'; if (bubble) { bubble.style.transitionDuration = '4s'; bubble.style.transform = 'scale(1)'; }
       breathTimer = setTimeout(function () {
         label.textContent = 'Souffle...'; if (bubble) { bubble.style.transitionDuration = '6s'; bubble.style.transform = 'scale(0.55)'; }
@@ -6034,7 +6447,7 @@
     let html = '<div class="planb-card"><p class="planb-title">🎯 Tu veux de l\'aide pour quoi ?</p><div class="cat-grid">';
     Object.keys(CHASSEUR_DATA).forEach(function (key) {
       const c = CHASSEUR_DATA[key];
-      html += '<button class="cat-btn" data-action="chasseur-cat" data-cat="' + key + '">' + c.icon + '<span>' + esc(c.label) + '</span></button>';
+      html += '<button class="cat-btn" data-action="chasseur-cat" data-cat="' + key + '">' + (artHtml(artFor(c.icon, '')) || c.icon) + '<span>' + esc(c.label) + '</span></button>';
     });
     html += '</div><button class="planb-btn" data-action="chasseur-cat" data-cat="perso" style="text-align:center; background:var(--chasseur-bg); color:var(--chasseur-ink);">✏️ J\'écris ma propre pensée</button>';
     html += '<button class="planb-btn" data-action="devoirs-refus" style="text-align:center; background:var(--chasseur-bg); color:var(--chasseur-ink); margin-top:8px;">📚 Je ne veux pas faire mes devoirs</button>';
@@ -6198,7 +6611,7 @@
   });
   function openAlternativePicker() {
     let html = '<div class="planb-card"><p class="planb-title">Tu préfères faire quoi ?</p>';
-    ALT_OPTIONS.forEach(function (a, idx) { html += '<button class="planb-btn" data-action="pick-alt" data-idx="' + idx + '">' + a.icon + ' ' + a.label + '</button>'; });
+    ALT_OPTIONS.forEach(function (a, idx) { html += '<button class="planb-btn" data-action="pick-alt" data-idx="' + idx + '">' + itmIc(a) + ' ' + a.label + '</button>'; });
     /* Une activité qui n'est pas dans la liste : l'enfant l'écrit lui-même */
     html += '<label class="edit-label alt-free-label" for="alt-free-input">Autre chose</label>';
     html += '<input class="edit-input alt-free-input" id="alt-free-input" maxlength="40" placeholder="Écris ce que tu vas faire" autocomplete="off">';
@@ -6268,12 +6681,12 @@
     const checked = !!checks[row.id];
     const info = isInfoRow(row);
     const checkBtn = (isTodayTab && !info) ? '<button class="row-check-btn' + (checked ? ' checked' : '') + '" aria-label="Étape faite" aria-pressed="' + (checked ? 'true' : 'false') + '" data-action="toggle-check" data-row="' + row.id + '">' + (checked ? '✓' : '') + '</button>' : '';
-    const rowClass = (isTodayTab && !info) ? 'row row--checkable' : 'row';
+    const rowClass = ((isTodayTab && !info) ? 'row row--checkable' : 'row') + (openToolsRowId === row.id ? ' touched' : '');
     const overrides = isTodayTab ? getRowOverrides() : {};
     const ov = overrides[row.id];
     let ovTag = '';
     if (ov && ov.type === 'cancelled') ovTag = '<span class="row-tag cancelled">🚫 Annulé aujourd\'hui</span>';
-    else if (ov && ov.type === 'replaced') ovTag = '<span class="row-tag replaced">🔁 Remplacé : ' + esc(ov.icon) + ' ' + esc(ov.label) + '</span>';
+    else if (ov && ov.type === 'replaced') ovTag = '<span class="row-tag replaced">🔁 Remplacé : ' + itmIc(ov) + ' ' + esc(ov.label) + '</span>';
     if (info) ovTag += '<span class="info-tag">📍 Repère : pas besoin de cocher</span>';
     else if (row.minuteur) ovTag += '<span class="info-tag">⏱️ Minuteur ' + row.minuteur + ' min' + (row.minuteurSignal ? ' · petit son toutes les 30 s' : '') + '</span>';
     if (!info && rowCountsForGames(row, section === 'afternoon')) ovTag += '<span class="info-tag">🎮 Compte pour les mini-jeux</span>';
@@ -6281,12 +6694,12 @@
     let html = '';
     if (isBedtime) {
       const itx = row.items[0];
-      html += '<div class="bedtime" data-row-id="' + row.id + '"><span class="time-inline">' + esc(row.time) + '</span>' + esc(itx.icon) + ' ' + esc(itx.label) + checkBtn + moreBtn + '</div>';
+      html += '<div class="bedtime' + (openToolsRowId === row.id ? ' touched' : '') + '" data-row-id="' + row.id + '"><span class="time-inline">' + esc(row.time) + '</span>' + itmIc(itx) + ' ' + esc(itx.label) + checkBtn + moreBtn + '</div>';
     } else {
       let contentHtml;
-      if (row.choice) { contentHtml = '<div class="choice-pill-group"><span class="choice-tag">🎲 Au choix</span>' + row.items.map(function (itm) { return '<span class="pill cat-' + itm.category + '"><span class="icon">' + esc(itm.icon) + '</span>' + esc(itm.label) + '</span>'; }).join('') + '</div>'; }
-      else if (row.items.length === 1) { contentHtml = '<div class="pill cat-' + row.items[0].category + '"><span class="icon">' + esc(row.items[0].icon) + '</span>' + esc(row.items[0].label) + '</div>'; }
-      else { contentHtml = '<div class="pill-group">' + row.items.map(function (itm) { return '<span class="pill cat-' + itm.category + '"><span class="icon">' + esc(itm.icon) + '</span>' + esc(itm.label) + '</span>'; }).join('') + '</div>'; }
+      if (row.choice) { contentHtml = '<div class="choice-pill-group"><span class="choice-tag">🎲 Au choix</span>' + row.items.map(function (itm) { return '<span class="pill cat-' + itm.category + '"><span class="icon">' + itmIc(itm, 'x') + '</span>' + esc(itm.label) + '</span>'; }).join('') + '</div>'; }
+      else if (row.items.length === 1) { contentHtml = '<div class="pill cat-' + row.items[0].category + '"><span class="icon">' + itmIc(row.items[0], 'x') + '</span>' + esc(row.items[0].label) + '</div>'; }
+      else { contentHtml = '<div class="pill-group">' + row.items.map(function (itm) { return '<span class="pill cat-' + itm.category + '"><span class="icon">' + itmIc(itm, 'x') + '</span>' + esc(itm.label) + '</span>'; }).join('') + '</div>'; }
       html += '<div class="' + rowClass + '" data-row-id="' + row.id + '"><div class="time">' + (row.time ? esc(row.time) : '<span class="time-free">à ton rythme</span>') + (row.end ? '<span class="time-end">→ ' + esc(row.end) + '</span>' : '') + '</div><div class="row-main">' + contentHtml + ovTag + '</div>' + checkBtn + moreBtn + '</div>';
     }
     if (openToolsRowId === row.id) { html += renderTools(day, section, row); }
@@ -6504,7 +6917,7 @@
         : '🎉 Bon week-end' + nmComma() + ' ! Profite pour faire des activités qui te plaisent.';
       note.style.display = 'block';
     }
-    showPanel(key);
+    showPanel(key); renderPlanHead();
     if (key === 'ven') { showFridayMorning(fridayVariant); }
     applyHighlight();
   }
@@ -6898,12 +7311,8 @@
       else if (!ok && !cached) openOverlay(escalierHtml('Pas de connexion pour le moment : ton escalier s\'affichera dès qu\'elle revient.', showHelp));
     });
   }
-  function askDifficulty(current) {
-    const v = prompt('Difficulté de 0 (facile) à 10 (très dur) ?', current != null ? String(current) : '');
-    if (v === null) return null;
-    const n = parseInt(v, 10);
-    if (isNaN(n) || n < 0 || n > 10) { alert('Donne un chiffre entre 0 et 10.'); return null; }
-    return n;
+  function askDifficulty(current, onPick) {
+    askInput({ title: 'Difficulté de cette marche', text: '0 = facile, 10 = très dur.', value: current != null ? current : '', choices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], ok: function (v) { closeAsk(); onPick(parseInt(v, 10)); } });
   }
   function courageTry(id) {
     /* L'essai est compté tout de suite (sans attendre le réseau) : un appui = un essai */
@@ -7070,7 +7479,7 @@
     if (handleProfileAction(action, btn)) return;   /* profils, espace parents, planning */
     if (handleNewAction(action, btn)) return;   /* actions ajoutées par la refonte */
     if (action === 'toggle-tools') { openToolsRowId = (openToolsRowId === rowId) ? null : rowId; renderDayPanel(day); }
-    else if (action === 'toggle-check') { toggleRoutineCheck(rowId); renderDayPanel(day); renderBadges(); maybeUnlockReward(); }
+    else if (action === 'toggle-check') { toggleRoutineCheck(rowId); renderDayPanel(day || todayKey()); renderBadges(); maybeUnlockReward(); }
     else if (action === 'toggle-prealert') {
       if (!parentMode) return;   /* cloches et pré-alertes : réservées aux parents */
       editSchedule(function () {
@@ -7201,11 +7610,12 @@
     }
     else if (action === 'settings-child-name') {
       requireParent(function () {
-        const v = prompt('Prénom affiché dans l\'appli (rangé dans la base, il n\'est plus écrit dans le programme).\nLaisser vide pour ne pas afficher de prénom.', childName);
-        if (v === null) return;
+        askInput({ title: 'Prénom affiché dans l\'appli', text: 'Il est rangé dans la base, pas dans le programme. Laisser vide pour ne pas afficher de prénom.', value: childName, max: 40, okLabel: 'Enregistrer', ok: function (v) {
         childName = v.trim().slice(0, 40); try { localStorage.setItem(pKey('child-name'), childName); } catch (e) {}
         if (childName) fbPut('profile/name.json', childName); else fbDelete('profile/name.json');
+        closeAsk();
         applyChildName(); if (currentScreen === 'routines') renderHome(); openSettings();
+        } });
       });
     }
     else if (action === 'pb-start') {
@@ -7225,7 +7635,7 @@
       const a = ALT_OPTIONS[parseInt(btn.dataset.idx, 10)];
       if (a.isPause) { openPausePicker(); return; }
       if (planBRow) { setRowOverride(planBRow.id, { type: 'replaced', icon: a.icon, label: a.label }); logEvent('change', planBRow); }
-      openOverlay('<div class="planb-card" style="text-align:center;"><p class="planb-title">' + a.icon + ' ' + esc(a.label) + '</p><p class="chasseur-message">' + esc(a.coach) + '</p><button data-action="close-and-home" class="planb-close">C\'est parti</button></div>', { final: true });
+      openOverlay('<div class="planb-card" style="text-align:center;"><p class="planb-title">' + itmIc(a) + ' ' + esc(a.label) + '</p><p class="chasseur-message">' + esc(a.coach) + '</p><button data-action="close-and-home" class="planb-close">C\'est parti</button></div>', { final: true });
     }
     else if (action === 'close-and-home') { closeOverlay(); renderHome(); }
     else if (action === 'pick-pause') {
@@ -7268,6 +7678,7 @@
     else if (action === 'emo-calm') { markTool('respiration'); openRelax(true); }
     else if (action === 'emo-chasseur') { markTool('chasseur'); emotionFlow = null; openChasseur(); }
     else if (action === 'emo-boite') { markTool('boite-a-soucis'); emotionFlow = null; openBoiteSoucis(); }
+    else if (action === 'emo-justok') { emotionFlow = null; closeOverlay(); document.getElementById('thermo-message').textContent = 'C\'est noté. Un jour moyen, ça arrive aussi.'; }
     else if (action === 'emo-better') { afterRelaxCheckinBetter(); }
     else if (action === 'emo-still') { onEmotionStill(); }
     else if (action === 'emo-end-check') { openEndCheck(); }
@@ -7367,18 +7778,23 @@
     else if (action === 'escalier-help') { escalierShowHelp = true; openEscalier(); }
     else if (action === 'courage-build') { requireParent(openEscalier); }
     else if (action === 'courage-add') {
-      const v = prompt('Nouvelle marche : une situation qui fait peur ou qu\'on évite (en quelques mots).');
-      if (!v || !v.trim()) return;
-      const d = askDifficulty(null); if (d === null) return;
-      const newId = 'c' + Date.now(); const step = { label: v.trim(), difficulte: d, order: Date.now() };
-      courageSteps[newId] = step; cacheCourage(); fbPut('courage/steps/' + newId + '.json', step); openEscalier();
+      askInput({ title: 'Nouvelle marche', text: 'Une situation qui fait peur ou qu\'on évite, en quelques mots.', okLabel: 'Continuer', ok: function (v) {
+        if (!v) return 'Écris la situation en quelques mots.';
+        askDifficulty(null, function (d) {
+          const newId = 'c' + Date.now(); const step = { label: v, difficulte: d, order: Date.now() };
+          courageSteps[newId] = step; cacheCourage(); fbPut('courage/steps/' + newId + '.json', step); openEscalier();
+        });
+      } });
     }
     else if (action === 'courage-edit') {
-      const cur = courageSteps[btn.dataset.id]; const v = prompt('Modifier la marche :', cur ? cur.label : '');
-      if (!v || !v.trim()) return;
-      const d = askDifficulty(cur ? cur.difficulte : null); if (d === null) return;
-      if (cur) { cur.label = v.trim(); cur.difficulte = d; cacheCourage(); }
-      fbPatch('courage/steps/' + btn.dataset.id + '.json', { label: v.trim(), difficulte: d }); openEscalier();
+      const editId = btn.dataset.id; const cur = courageSteps[editId];
+      askInput({ title: 'Modifier la marche', value: cur ? cur.label : '', okLabel: 'Continuer', ok: function (v) {
+        if (!v) return 'Écris la situation en quelques mots.';
+        askDifficulty(cur ? cur.difficulte : null, function (d) {
+          if (cur) { cur.label = v; cur.difficulte = d; cacheCourage(); }
+          fbPatch('courage/steps/' + editId + '.json', { label: v, difficulte: d }); openEscalier();
+        });
+      } });
     }
     else if (action === 'courage-delete') {
       if (!confirm('Supprimer cette marche ?')) return;
@@ -7416,11 +7832,12 @@
     else if (action === 'mot-maison-delete') { fbDelete('motsMaison/' + btn.dataset.key + '.json').then(loadParentMot).then(function () { renderHome(); openMotMaisonEditor(); }); }
     else if (action === 'settings-soucis-time') {
       requireParent(function () {
-        const v = prompt('Rendez-vous « boîte à soucis » : chaque jour à cette heure, un parent prend 10 minutes avec ' + nmOr('votre enfant') + ' pour lire ensemble ce qu\'il a rangé dans sa boîte.\n\nÀ quelle heure ? (format HH:MM, par exemple 18:45)\nLaisser vide pour ne pas fixer d\'heure.', settings.soucisTime || '');
-        if (v === null) return;
-        const val = v.trim();
-        if (val && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(val)) { alert('Format attendu : HH:MM, par exemple 18:45.'); return; }
-        settings.soucisTime = val; saveSettings(['soucisTime']); openSettings();
+        const t0 = /^\d:/.test(settings.soucisTime || '') ? '0' + settings.soucisTime : (settings.soucisTime || '');
+        const saveT = function (val) { settings.soucisTime = val; saveSettings(['soucisTime']); closeAsk(); openSettings(); };
+        askInput({ title: 'Rendez-vous « boîte à soucis »', text: 'Chaque jour à cette heure, un parent prend 10 minutes avec ' + nmOr('votre enfant') + ' pour lire ensemble ce qu\'il a rangé dans sa boîte.', type: 'time', value: t0, okLabel: 'Enregistrer', clearLabel: 'Ne pas fixer d\'heure', ok: function (v) {
+          if (v && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(v)) return 'Choisis une heure, par exemple 18:45.';
+          saveT(v);
+        } });
       });
     }
     else if (action === 'settings-ab') {
@@ -7435,17 +7852,19 @@
     }
     else if (action === 'settings-change-code') {
       requireParent(function () {
-        const c1 = prompt('Nouveau code parent (4 caractères minimum) :'); if (!c1) return;
-        if (c1.trim().length < 4) { alert('Le code doit faire au moins 4 caractères.'); return; }
-        const c2 = prompt('Confirme le nouveau code :'); if (c2 === null) return;
-        if (c2.trim() !== c1.trim()) { alert('Les deux codes ne correspondent pas.'); return; }
-        sha256Hex(c1.trim()).then(function (h) {
-          return fbRequest('PUT', 'security/parentCodeHash.json', h).then(function (r) {
-            if (!r.ok) throw new Error();
-            parentCodeHash = h; try { localStorage.setItem('parent-code-hash', h); } catch (e) {}
-            alert('Code parent changé sur tous les appareils.');
-          });
-        }).catch(function () { alert("Le nouveau code n'a pas pu être enregistré (connexion ?). L'ancien code reste valable."); });
+        askInput({ title: 'Nouveau code parent', text: '4 caractères au moins. Il sera demandé sur tous les appareils de la famille.', type: 'secret', max: 60, okLabel: 'Continuer', ok: function (c1) {
+          if (c1.length < 4) return 'Le code doit faire au moins 4 caractères.';
+          askInput({ title: 'Le même code, encore une fois', type: 'secret', max: 60, okLabel: 'Changer le code', ok: function (c2) {
+            if (c2 !== c1) return 'Les deux codes ne correspondent pas.';
+            return sha256Hex(c1).then(function (h) {
+              return fbRequest('PUT', 'security/parentCodeHash.json', h).then(function (r) {
+                if (!r.ok) throw new Error();
+                parentCodeHash = h; try { localStorage.setItem('parent-code-hash', h); } catch (e) {}
+                closeAsk(); alert('Code parent changé sur tous les appareils.');
+              });
+            }).catch(function () { return 'Le nouveau code n\'a pas pu être enregistré (connexion ?). L\'ancien code reste valable.'; });
+          } });
+        } });
       });
     }
     else if (action === 'settings-family-auth') { if (authToken) requireParent(openFamilyAuth); else openFamilyAuth(); }
@@ -7575,13 +7994,15 @@
     if (res.sectionDone) {
       fireConfetti(); playVoix('bravo');
       const doneText = res.section === 'morning' ? 'Routine du matin terminée !' : 'Routine du soir terminée !';
-      nowCard.innerHTML = '<div class="now-card bravo-pop">' + persoHtml('bravo', 'perso-bravo') + '<span class="bravo-emoji">🎉</span><p class="now-text" style="text-align:center;">' + esc(pick(BRAVO_MESSAGES)) + '<br>' + doneText + '</p></div>';
-      setTimeout(function () { if (!maybeUnlockReward()) { renderHome(); maybeOpenIdees(rowId); } }, 1400);
+      nowCard.innerHTML = '<div class="now-card bravo-pop">' + persoHtml('bravo', 'perso-bravo') + '<div class="bravo-art">' + artHtml('fierte') + '</div><p class="now-text" style="text-align:center;">' + esc(pick(BRAVO_MESSAGES)) + '<br>' + doneText + '</p></div>';
+      setTimeout(function () { if (!maybeUnlockReward()) { renderHome(); maybeOpenIdees(rowId); } }, 1700);
     } else {
       /* Interface 5-9 ans : un petit bravo et des confettis à chaque étape */
       if (isJunior()) fireConfetti();
-      nowCard.innerHTML = '<div class="now-card bravo-pop"><p class="now-text" style="text-align:center;">' + (isJunior() ? '⭐ ' + esc(pick(BRAVO_MESSAGES)) : '✓ C\'est noté') + '</p></div>';
-      setTimeout(function () { if (!maybeUnlockReward()) { renderHome(); maybeOpenIdees(rowId); } }, 700);
+      /* La carte garde sa hauteur : l'écran ne saute plus entre deux étapes */
+      const cardH = nowCard.offsetHeight;
+      nowCard.innerHTML = '<div class="now-card step-ok" style="min-height:' + Math.min(320, cardH) + 'px;"><svg class="ok-ring" viewBox="0 0 72 72" aria-hidden="true"><circle class="halo" cx="36" cy="36" r="30"/><circle class="ring" cx="36" cy="36" r="30"/><path class="tick" d="M23 37l9 9 18-19"/></svg><p class="now-text" style="text-align:center;">' + (isJunior() ? esc(pick(BRAVO_MESSAGES)) : 'C\'est noté') + '</p></div>';
+      setTimeout(function () { if (!maybeUnlockReward()) { renderHome(); maybeOpenIdees(rowId); } }, 950);
     }
   }
   function homeTopMessageHtml() {
@@ -7629,8 +8050,8 @@
         nextCard.innerHTML = ''; ensureTimerTick(); return;
       }
       const res0 = getHomeDisplayRows();
-      const resumeLabel = res0.current ? res0.current.items.map(function (itm) { return itm.icon + ' ' + itm.label; }).join(' → ') : '';
-      nowCard.innerHTML = '<div class="now-card"><p class="now-label">⏰ La pause est finie</p><p class="now-text">' + (resumeLabel ? 'On reprend par : ' + esc(resumeLabel) : 'On reprend doucement.') + '</p><div class="timer-actions"><button class="now-done-btn" data-action="timer-stop">▶️ Je reprends</button></div></div>';
+      const resumeLabel = res0.current ? itmsHtml(res0.current.items, ' → ') : '';
+      nowCard.innerHTML = '<div class="now-card"><p class="now-label">⏰ La pause est finie</p><p class="now-text">' + (resumeLabel ? 'On reprend par : ' + resumeLabel : 'On reprend doucement.') + '</p><div class="timer-actions"><button class="now-done-btn" data-action="timer-stop">▶️ Je reprends</button></div></div>';
       nextCard.innerHTML = ''; return;
     }
     const status = getDayStatus();
@@ -7647,11 +8068,11 @@
     else if (!current) { nowCard.innerHTML = '<div class="home-empty">🌅 La journée n\'a pas encore commencé.<br>Profite du calme !</div>'; }
     else if (current.choice) {
       nowCard.innerHTML = '<div class="now-card c-loisirs">' + nowTopHtml(current, 'Tu choisis') + stepEndHtml(current) + homeProgressHtml(res) + '<div class="choice-buttons" id="home-choice-buttons">' +
-        current.items.map(function (itm, idx) { return '<button class="choice-option-btn" data-idx="' + idx + '"><span class="choice-emoji">' + esc(itm.icon) + '</span>' + esc(itm.label) + '</button>'; }).join('') + '</div></div>';
+        current.items.map(function (itm, idx) { return '<button class="choice-option-btn" data-idx="' + idx + '"><span class="choice-emoji">' + itmIc(itm, 'x') + '</span>' + esc(itm.label) + '</button>'; }).join('') + '</div></div>';
       document.querySelectorAll('.choice-option-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const itm = current.items[parseInt(btn.dataset.idx, 10)];
-          document.getElementById('home-choice-buttons').innerHTML = '<p class="choice-confirm">' + esc(itm.icon) + ' ' + esc(itm.label) + ' — bonne idée, à toi de jouer !</p>';
+          document.getElementById('home-choice-buttons').innerHTML = '<p class="choice-confirm">' + itmIc(itm) + ' ' + esc(itm.label) + ' — bonne idée, à toi de jouer !</p>';
           setTimeout(function () { onStepValidated(current.id); }, 1300);
         });
       });
@@ -7690,11 +8111,11 @@
     }
     if (next) {
       const novr = overrides[next.id]; let nlabel;
-      if (next.choice) { nlabel = 'un temps libre (' + next.items.map(function (i) { return i.label; }).join(' / ') + ')'; }
-      else if (novr && novr.type === 'replaced') { nlabel = novr.icon + ' ' + novr.label + ' (changé)'; }
-      else { nlabel = next.items.map(function (itm) { return itm.icon + ' ' + itm.label; }).join(' → '); }
+      if (next.choice) { nlabel = esc('un temps libre (' + next.items.map(function (i) { return i.label; }).join(' / ') + ')'); }
+      else if (novr && novr.type === 'replaced') { nlabel = itmsHtml([novr], '') + ' (changé)'; }
+      else { nlabel = itmsHtml(next.items, ' → '); }
       /* Quand une étape est en cours, la suivante est déjà nommée dans sa carte : pas de deuxième encadré */
-      if (current) nextCard.innerHTML = ''; else nextCard.innerHTML = '<div class="next-card"><div><span class="next-label">' + (res.sectionDone || res.sectionPast || res.notStarted ? 'Plus tard' : 'Ensuite') + ' · ' + whenTxt(next) + '</span><span class="next-text">' + esc(nlabel) + '</span></div>' + nextDelayChip(next) + '</div>';
+      if (current) nextCard.innerHTML = ''; else nextCard.innerHTML = '<div class="next-card"><div><span class="next-label">' + (res.sectionDone || res.sectionPast || res.notStarted ? 'Plus tard' : 'Ensuite') + ' · ' + whenTxt(next) + '</span><span class="next-text">' + nlabel + '</span></div>' + nextDelayChip(next) + '</div>';
     } else if (current) { nextCard.innerHTML = ''; }
     else { nextCard.innerHTML = ''; }
   }
@@ -7825,7 +8246,7 @@
   /* ---- Mise à jour automatique : une appli laissée ouverte des jours finit quand même par prendre la nouvelle version.
      Au retour sur l'appli (au plus toutes les 30 minutes), on regarde si le site contient une version plus récente ;
      si oui, on recharge quand rien n'est en cours (ni fenêtre, ni jeu, ni saisie). ---- */
-  const APP_VERSION = '2026-12-18-vacances';
+  const APP_VERSION = '2026-12-30-paysage';
   let swReg = null, lastVersionCheck = Date.now(), updateTarget = null;
   function appIdle() {
     const a = document.activeElement; const typing = !!a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT');
