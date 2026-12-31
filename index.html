@@ -3142,30 +3142,64 @@ body.verre-b .tl-grid .tl:nth-child(8):last-child { grid-column: span 2; aspect-
   function voixEmpreinte(b) { return voixCle(b.k.join(' ')); }
   function voixPrete(id, v) { const e = voixEtat(id)[v]; return !e || !e.e ? '' : (e.c === voixEmpreinte(voixBesoin(id)) ? 'oui' : 'partie'); }
 
-  var VX = { h: true, f: false, file: [], cur: null, msg: '', w: null };
+  /* Le moteur (150 Mo) est trop lourd pour l'envoi sur GitHub : le parent choisit le fichier « moteur-voix.zip » sur son appareil, et l'appli en range le contenu ici */
+  const VX_CACHE = 'voix-moteur-1', VX_FICHIERS = { 'ort-calcul.wasm': 14848852, 'duration_predictor.1.bin': 3700147, 'text_encoder.1.bin': 20971520, 'text_encoder.2.bin': 15444630, 'vector_estimator.1.bin': 20971520, 'vector_estimator.2.bin': 20971520, 'vector_estimator.3.bin': 20971520, 'vector_estimator.4.bin': 15486273, 'vocoder.1.bin': 20971520, 'vocoder.2.bin': 5019553 };
+  function vxVerifier() {   /* le moteur est-il complet sur cet appareil ? */
+    if (!window.caches) return Promise.resolve(false);
+    return caches.open(VX_CACHE).then(function (c) { return Promise.all(Object.keys(VX_FICHIERS).map(function (f) { return c.match('voix/moteur/' + f); })); }).then(function (r) { return r.every(Boolean); }).catch(function () { return false; });
+  }
+  async function vxZip(f) {   /* table des matières du zip → [{ nom, prendre() }] */
+    const lire = function (a, b) { return voixOctets(f.slice(a, b)).then(function (x) { return new DataView(x); }); }, q = Math.max(0, f.size - 65557), d = await lire(q, f.size); let e = d.byteLength - 22; while (e >= 0 && d.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw new Error('zip illisible'); const n = d.getUint16(e + 10, true), t = d.getUint32(e + 12, true), o = d.getUint32(e + 16, true), c = await lire(o, o + t), R = []; let p = 0;
+    for (let i = 0; i < n; i++) {
+      const m = c.getUint16(p + 10, true), z = c.getUint32(p + 20, true), l = c.getUint16(p + 28, true), k = l + c.getUint16(p + 30, true) + c.getUint16(p + 32, true), h = c.getUint32(p + 42, true), nom = new TextDecoder().decode(new Uint8Array(c.buffer, p + 46, l)); p += 46 + k;
+      R.push({ nom: nom.split('/').pop(), prendre: async function () { const g = await lire(h, h + 30), a = h + 30 + g.getUint16(26, true) + g.getUint16(28, true), b = f.slice(a, a + z); return m ? new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob() : b; } });
+    }
+    return R;
+  }
+  async function vxInstaller(fichiers) {
+    if (VX.pose !== null || VX.cur) return; VX.pose = 0; VX.msg = ''; vxPeindre();
+    try {
+      let L = []; for (const f of fichiers) L = L.concat(/\.zip$/i.test(f.name) ? await vxZip(f) : [{ nom: f.name, prendre: function () { return Promise.resolve(f); } }]);
+      L = L.filter(function (x) { return VX_FICHIERS[x.nom]; }); if (!L.length) throw new Error('mauvais fichier');
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});   /* demande au navigateur de ne pas l'effacer */
+      const c = await caches.open(VX_CACHE), tout = Object.keys(VX_FICHIERS).reduce(function (a, k) { return a + VX_FICHIERS[k]; }, 0); let fait = 0;
+      for (const x of L) { const b = await x.prendre(); if (b.size !== VX_FICHIERS[x.nom]) throw new Error('zip illisible'); await c.put('voix/moteur/' + x.nom, new Response(b)); fait += b.size; VX.pose = Math.floor(100 * fait / tout); vxPeindre(); }
+      VX.moteur = await vxVerifier(); if (!VX.moteur) throw new Error('zip illisible'); VX.msg = '✓ Le moteur est installé sur cet appareil. Touche « Préparer » à côté d\'un cours.';
+    } catch (e) {
+      const m = String(e && (e.name + ' ' + e.message)); VX.msg = /mauvais fichier/.test(m) ? '⚠️ Ce n\'est pas le bon fichier. Choisis « moteur-voix.zip ».' : (/quota/i.test(m) ? '⚠️ Il n\'y a pas assez de place sur cet appareil : il faut environ 200 Mo libres.' : (typeof DecompressionStream === 'undefined' ? '⚠️ Ce navigateur est trop ancien pour ouvrir ce fichier. Essaie avec Chrome ou Edge à jour.' : '⚠️ Le fichier est incomplet ou abîmé. Télécharge à nouveau « moteur-voix.zip », puis recommence.'));
+    }
+    VX.pose = null; vxPeindre();
+  }
+  function vxChoisir() {
+    let i = document.getElementById('vx-fichier'); if (!i) { i = document.createElement('input'); i.type = 'file'; i.id = 'vx-fichier'; i.multiple = true; i.accept = '.zip,.bin,.wasm'; i.style.display = 'none'; document.body.appendChild(i); i.addEventListener('change', function () { const f = Array.from(i.files || []); i.value = ''; if (f.length) vxInstaller(f); }); }
+    i.click();
+  }
+  var VX = { h: true, f: false, file: [], cur: null, msg: '', w: null, moteur: null, pose: null };
   function vxVoix() { return ['h', 'f'].filter(function (v) { return VX[v]; }); }
   function vxManque(id) { return vxVoix().filter(function (v) { return voixPrete(id, v) !== 'oui'; }); }
   function vxNom(id) { const c = rvData.cours[id] || {}; return id === 'planning' ? 'Les étapes du planning' : rvIcon(c.matiere) + ' ' + (c.titre || c.theme || c.matiere); }
   function vxLigne(id) {
     const cur = VX.cur && VX.cur.id === id ? VX.cur : null, att = VX.file.indexOf(id) > -1, m = vxManque(id), deja = ['h', 'f'].filter(function (v) { return voixPrete(id, v); });
     let etat, bt = '', barre = '';
-    if (cur) { etat = cur.octets !== null ? 'Téléchargement du moteur : ' + cur.octets + ' %' : (cur.total ? VOIX_NOMS[cur.v] + ' : ' + cur.fait + ' phrase' + (cur.fait > 1 ? 's' : '') + ' sur ' + cur.total + (cur.reste ? ' · encore ' + cur.reste : '') : 'Je commence…'); barre = '<i class="vx-barre"><b style="width:' + (cur.octets !== null ? cur.octets : (cur.total ? Math.round(100 * cur.fait / cur.total) : 0)) + '%"></b></i>'; bt = '<button class="rv-del" data-action="vx-stop">Arrêter</button>'; }
+    if (cur) { etat = cur.octets !== null ? 'Démarrage du moteur : ' + cur.octets + ' %' : (cur.total ? VOIX_NOMS[cur.v] + ' : ' + cur.fait + ' phrase' + (cur.fait > 1 ? 's' : '') + ' sur ' + cur.total + (cur.reste ? ' · encore ' + cur.reste : '') : 'Je commence…'); barre = '<i class="vx-barre"><b style="width:' + (cur.octets !== null ? cur.octets : (cur.total ? Math.round(100 * cur.fait / cur.total) : 0)) + '%"></b></i>'; bt = '<button class="rv-del" data-action="vx-stop">Arrêter</button>'; }
     else if (att) { etat = 'En attente'; bt = '<button class="rv-del" data-action="vx-retirer" data-id="' + esc(id) + '">Retirer</button>'; }
     else if (!m.length && deja.length) etat = '✓ Prête : ' + deja.filter(function (v) { return voixPrete(id, v) === 'oui'; }).map(function (v) { return v === 'h' ? 'homme' : 'femme'; }).join(' et ');
-    else { const part = m.some(function (v) { return voixPrete(id, v) === 'partie'; }); etat = part ? 'À compléter' : 'À préparer'; bt = '<button class="rv-del vx-go" data-action="vx-go" data-id="' + esc(id) + '">' + (part ? 'Compléter' : 'Préparer') + '</button>'; }
+    else { const part = m.some(function (v) { return voixPrete(id, v) === 'partie'; }); etat = part ? 'À compléter' : 'À préparer'; if (VX.moteur) bt = '<button class="rv-del vx-go" data-action="vx-go" data-id="' + esc(id) + '">' + (part ? 'Compléter' : 'Préparer') + '</button>'; }
     if (deja.length && !cur) bt = '<button class="rv-del" data-action="vx-ecouter" data-id="' + esc(id) + '" aria-label="Écouter ' + esc(vxNom(id)) + '">▶️ Écouter</button>' + bt;
     return '<div class="rv-admin-row vx-row"><p><b>' + esc(vxNom(id)) + '</b><br><span>' + (id === 'planning' ? 'Pour « Maintenant » et les alertes' : esc((rvData.cours[id] || {}).matiere || '')) + ' · ' + etat + '</span></p>' + barre + (bt ? '<div class="rv-admin-actions">' + bt + '</div>' : '') + '</div>';
   }
   function vxCorps() {
     const ids = Object.keys(rvData.cours).filter(function (i) { return rvData.cours[i]; }).sort(function (a, b) { return String(rvData.cours[b].ajoute || '').localeCompare(String(rvData.cours[a].ajoute || '')); });
-    return sLabel('Voix à préparer') + sCard([sRow('volume', 'Voix d\'homme', '', 'data-action="vx-voix" data-voix="h"', VX.h), sRow('volume', 'Voix de femme', 'Avec les deux voix, compte le double de temps', 'data-action="vx-voix" data-voix="f"', VX.f)]) +
-      (VX.msg ? '<p class="rv-img-full" role="status">' + VX.msg + '</p>' : '') + sLabel('À lire avec cette voix') + vxLigne('planning') + ids.map(vxLigne).join('') + (ids.length ? '' : '<p class="settings-status">Aucun cours pour l\'instant.</p>') +
-      '<p class="settings-status">La première fois, le moteur de voix se télécharge sur cet appareil (150 Mo : préfère le Wi-Fi, et un ordinateur si possible). Compte plusieurs minutes par cours. Laisse l\'appli ouverte : tu peux changer de page, et si tu la fermes, le travail déjà fait est gardé.</p>' +
+    const pose = VX.moteur ? '' : sLabel('À faire une seule fois') + '<div class="rv-admin-row vx-row"><p><b>Installer le moteur de voix</b><br><span>' + (VX.pose !== null ? 'Installation : ' + VX.pose + ' %' : (VX.moteur === null ? 'Vérification…' : 'Choisis le fichier « moteur-voix.zip » sur cet appareil. Il ne va pas sur GitHub.')) + '</span></p>' + (VX.pose !== null ? '<i class="vx-barre"><b style="width:' + VX.pose + '%"></b></i>' : (VX.moteur === false ? '<div class="rv-admin-actions"><button class="rv-del vx-go" data-action="vx-moteur">📂 Choisir le fichier</button></div>' : '')) + '</div>';
+    return (VX.msg ? '<p class="rv-img-full" role="status">' + VX.msg + '</p>' : '') + pose + sLabel('Voix à préparer') + sCard([sRow('volume', 'Voix d\'homme', '', 'data-action="vx-voix" data-voix="h"', VX.h), sRow('volume', 'Voix de femme', 'Avec les deux voix, compte le double de temps', 'data-action="vx-voix" data-voix="f"', VX.f)]) +
+      sLabel('À lire avec cette voix') + vxLigne('planning') + ids.map(vxLigne).join('') + (ids.length ? '' : '<p class="settings-status">Aucun cours pour l\'instant.</p>') +
+      '<p class="settings-status">Compte plusieurs minutes par cours, de préférence sur un ordinateur. Laisse l\'appli ouverte : tu peux changer de page, et si tu la fermes, le travail déjà fait est gardé.</p>' +
       (VX.moteur && !VX.cur ? '<button class="settings-row" data-action="vx-vider">🧹 Retirer le moteur de cet appareil<span class="row-sub">Libère 150 Mo. Les voix déjà prêtes restent.</span></button>' : '') +
       '<p class="settings-status">Voix de synthèse : Supertonic 3 (Supertone), fabriquée sur cet appareil. Aucun texte n\'est envoyé ailleurs.</p>';
   }
   function openVoixPrepa(msg) {
-    rvCheckKey(); VX.msg = msg || ''; if (window.caches) caches.has('voix-moteur-1').then(function (y) { if (y !== !!VX.moteur) { VX.moteur = y; vxPeindre(); } }).catch(function () {});
+    rvCheckKey(); VX.msg = msg || ''; vxVerifier().then(function (y) { if (y !== VX.moteur && VX.pose === null) { VX.moteur = y; vxPeindre(); } });
     openOverlay('<div class="planb-card" data-sv="revisions"><p class="planb-title">Préparer la voix</p><p class="subtitle-soft s-sub">Les fiches et les questions, lues avec une voix naturelle. À faire une fois par cours.</p><div id="vx-corps">' + vxCorps() + '</div><button data-rv="admin" class="planb-btn" style="text-align:center;">Retour aux révisions</button></div>');
   }
   function vxPeindre() { const e = document.getElementById('vx-corps'); if (e && overlayVisible()) e.innerHTML = vxCorps(); }
@@ -3218,6 +3252,7 @@ body.verre-b .tl-grid .tl:nth-child(8):last-child { grid-column: span 2; aspect-
   function vxErreur(e) {
     const m = String(e && e.message || e);
     if (e && (e.base === 401 || e.base === 403)) return '⚠️ La base a refusé d\'enregistrer les sons (dossier « revimages »). Il faut autoriser ce dossier dans les règles Firebase.';
+    if (/moteur absent/.test(m)) { VX.moteur = false; return '⚠️ Le moteur n\'est plus sur cet appareil. Choisis à nouveau « moteur-voix.zip ».'; }
     if (/404|importScripts|NetworkError.*script/i.test(m)) return '⚠️ Le moteur de voix n\'est pas encore sur le site : il manque le dossier « voix/moteur » (voir le mode d\'emploi).';
     if (!navigator.onLine || /fetch|network|timeout|abort|base/i.test(m)) return '📶 La connexion s\'est coupée. Ce qui est déjà prêt est gardé : touche « Compléter » pour continuer.';
     return '⚠️ Cet appareil n\'a pas réussi à fabriquer la voix (souvent par manque de mémoire). Essaie sur un ordinateur. <span class="row-sub">' + esc(m.slice(0, 120)) + '</span>';
@@ -3239,6 +3274,7 @@ body.verre-b .tl-grid .tl:nth-child(8):last-child { grid-column: span 2; aspect-
     else if (action === 'vx-open') requireParent(function () { openVoixPrepa(); });
     else if (action === 'vx-voix') { const v = btn.dataset.voix; if (!VX.cur) { VX[v] = !VX[v]; if (!VX.h && !VX.f) VX[v] = true; } vxPeindre(); }
     else if (action === 'vx-go') { if (VX.base !== absPath('')) { VX.base = absPath(''); VX.file = []; } if (VX.file.indexOf(btn.dataset.id) < 0) VX.file.push(btn.dataset.id); vxTravail(); vxPeindre(); }
+    else if (action === 'vx-moteur') vxChoisir();
     else if (action === 'vx-retirer') { VX.file = VX.file.filter(function (i) { return i !== btn.dataset.id; }); vxPeindre(); }
     else if (action === 'vx-stop') { if (VX.cur) { VX.cur.stop = true; VX.file = []; if (VX.w && VX.cur.octets !== null) VX.w.arret('arrêt'); } vxPeindre(); }
     else if (action === 'vx-ecouter') {
@@ -9522,7 +9558,7 @@ body.verre-b .tl-grid .tl:nth-child(8):last-child { grid-column: span 2; aspect-
   /* ---- Mise à jour automatique : une appli laissée ouverte des jours finit quand même par prendre la nouvelle version.
      Au retour sur l'appli (au plus toutes les 30 minutes), on regarde si le site contient une version plus récente ;
      si oui, on recharge quand rien n'est en cours (ni fenêtre, ni jeu, ni saisie). ---- */
-  const APP_VERSION = '2027-01-03-voix';
+  const APP_VERSION = '2027-01-03-moteur';
   let swReg = null, lastVersionCheck = Date.now(), updateTarget = null;
   function appIdle() {
     const a = document.activeElement; const typing = !!a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT');
