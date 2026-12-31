@@ -406,6 +406,11 @@
   .rv-bloc h3, .rv-tip h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; margin: 0 0 8px; }
   .rv-bloc h3 { color: var(--devoirs); }
   .rv-bloc ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; font-size: 0.95rem; line-height: 1.45; }
+  /* Règle (⭐) encadrée, exemple (👉) sans puce */
+  .rv-bloc li.rv-regle { list-style: none; margin: 0 0 3px -20px; padding: 8px 12px; border: 2px solid var(--devoirs); border-radius: 14px; background: var(--devoirs-bg); }
+  .rv-bloc li + li.rv-regle { margin-top: 5px; }
+  .ui-dark .rv-bloc li.rv-regle { border-color: #CFC4FA; }
+  .rv-bloc li.rv-ex { list-style: none; margin-left: -8px; }
   .rv-bloc b, .rv-tip b, .rv-phrase b { font-weight: 600; }
   .rv-tips { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
   .rv-tip { border-radius: 16px; padding: 14px 16px; font-size: 0.95rem; line-height: 1.45; }
@@ -1449,10 +1454,10 @@ body.verre .home-side { border-radius: var(--r-zone); }
 .age-junior body.verre.sky-dawn #sky::before { background: linear-gradient(90deg, rgba(18, 18, 74, 0.5) 72%, rgba(18, 18, 74, 0)); }
 
 /* ===== Givre : verre sur ce qui flotte (barre, boutons, fenêtres), blocs pleins et lisibles ===== */
-body.verre-a { --bg: #EEF1F9; --nav: rgba(255, 255, 255, 0.62); --hi: rgba(255, 255, 255, 0.95); --lo: rgba(255, 255, 255, 0.3); --edge: rgba(255, 255, 255, 0.6); --edge-in: rgba(30, 42, 110, 0.07);
+body.verre-a { --bg: #EEF1F9; --nav: rgba(255, 255, 255, 0.86); --hi: rgba(255, 255, 255, 0.95); --lo: rgba(255, 255, 255, 0.3); --edge: rgba(255, 255, 255, 0.6); --edge-in: rgba(30, 42, 110, 0.07);
   --lens: rgba(42, 58, 140, 0.11); --ctl: rgba(255, 255, 255, 0.24); --ctl-ink: #FFFFFF; --fill: #FFFFFF; --banner: rgba(255, 255, 255, 0.82); --sheet: rgba(244, 246, 253, 0.86); --scrim: rgba(18, 24, 66, 0.3);
   --cta1: #3C50B4; --cta2: #28388A; --cta-ink: #FFFFFF; --cta-sh: rgba(40, 56, 138, 0.3); --ink-soft: #4C5680; }
-body.verre-a.ui-dark { --bg: #0E1230; --nav: rgba(44, 50, 104, 0.62); --hi: rgba(255, 255, 255, 0.2); --lo: rgba(255, 255, 255, 0.05); --edge: rgba(255, 255, 255, 0.13); --edge-in: rgba(255, 255, 255, 0.08);
+body.verre-a.ui-dark { --bg: #0E1230; --nav: rgba(36, 41, 90, 0.82); --hi: rgba(255, 255, 255, 0.2); --lo: rgba(255, 255, 255, 0.05); --edge: rgba(255, 255, 255, 0.13); --edge-in: rgba(255, 255, 255, 0.08);
   --lens: rgba(255, 255, 255, 0.14); --ctl: rgba(255, 255, 255, 0.14); --fill: rgba(255, 255, 255, 0.09); --banner: rgba(38, 44, 96, 0.78); --sheet: rgba(30, 35, 82, 0.88); --scrim: rgba(4, 6, 24, 0.5);
   --cta1: #FFD48E; --cta2: #FFBE5E; --cta-ink: #1B1D45; --cta-sh: rgba(255, 190, 94, 0.18); --ink-soft: #C2C8EE; }
 body.verre-a .back-btn { background: #FFFFFF; color: var(--ink); } body.verre-a.ui-dark .back-btn { background: rgba(255, 255, 255, 0.1); }
@@ -1528,6 +1533,16 @@ body.verre-a:not(.ui-dark) .rv-piege h3, body.verre-a:not(.ui-dark) .rv-fb.ko h3
 body.verre-a:not(.ui-dark) .rv-choice:not(.good):not(.bad) { background: #F4F6FD; }
 body.verre-b .rv-choice.good, body.verre-b .rv-fb.ok { background: rgba(30, 110, 74, 0.75); } body.verre-b .rv-choice.good { box-shadow: inset 0 0 0 2px #7FE3A9; } body.verre-b .rv-choice.bad { box-shadow: inset 0 0 0 2px #F2C56B; }
 body.verre-b .rv-fb.ok h3 { color: #C9F7DA; } body.verre .rv-fb, body.verre-b .rv-choice.good { border-radius: 20px; }
+/* Fiche de révision en Panorama : verre clair (le paysage flouté se devine à travers), texte foncé pour lire sans effort */
+body.verre-b .rv-bloc, body.verre-b .rv-tip, body.verre-b .rv-phrase, body.verre-b .rv-fig { --ink: #1B2350; --ink-soft: #353D6B; color: #1B2350; background: rgba(247, 245, 253, 0.76); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.32), 0 14px 34px rgba(6, 8, 40, 0.24); }
+body.verre-b .rv-bloc h3 { color: #41327A; }
+body.verre-b .rv-bloc li.rv-regle { background: rgba(214, 200, 250, 0.62); border-color: #5B4A8C; }
+body.verre-b .rv-astuce { background: rgba(214, 243, 224, 0.78); } body.verre-b .rv-astuce h3 { color: #17482A; }
+body.verre-b .rv-piege { background: rgba(255, 238, 196, 0.78); } body.verre-b .rv-piege h3 { color: #5C4000; }
+/* « Moins de transparence » : les mêmes blocs, pleins */
+body.verre-b.opaque .rv-bloc, body.verre-b.opaque .rv-phrase, body.verre-b.opaque .rv-fig { background: #EFECF8; } body.verre-b.opaque .rv-astuce { background: #DFF2E5; } body.verre-b.opaque .rv-piege { background: #FFF0CC; }
+/* Barre du bas un peu plus foncée dans Mes Révisions, pour rester lisible au-dessus des blocs clairs */
+body.verre-b.ecran-revisions:not(.opaque) { --nav: rgba(20, 22, 74, 0.8); }
 body.verre .rv-go { border-radius: 999px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px rgba(60, 40, 140, 0.28); }
 body.verre-b .zone-revisions .rv-defi-btn { border: 0; background: rgba(255, 255, 255, 0.13); color: #FFFFFF; box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge-in); }
 
@@ -2376,8 +2391,12 @@ body.verre-b .tl-grid .tl:nth-child(8):last-child { grid-column: span 2; aspect-
   function ttsClean(t) {
     return String(t || '').replace(/→/g, ', puis ').replace(/[\u{1F000}-\u{1FAFF}\u{2190}-\u{21FF}\u{2300}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu, ' ').replace(/\s+/g, ' ').trim();
   }
-  function ttsStop() { try { if (ttsOk()) window.speechSynthesis.cancel(); } catch (e) {} }
-  function speak(text) {
+  /* ttsDone : prévient le bouton « Arrêter » que la lecture est finie ou coupée */
+  let ttsDone = null;
+  function ttsEnded() { const f = ttsDone; ttsDone = null; if (f) f(); }
+  function ttsStop() { try { if (ttsOk()) window.speechSynthesis.cancel(); } catch (e) {} ttsEnded(); }
+  function speak(text, onDone) {
+    ttsEnded();
     if (!ttsOk()) return;
     const clean = ttsClean(text); if (!clean) return;
     try {
@@ -2385,6 +2404,7 @@ body.verre-b .tl-grid .tl:nth-child(8):last-child { grid-column: span 2; aspect-
       const u = new SpeechSynthesisUtterance(clean); u.lang = 'fr-FR'; u.rate = 0.95;
       const v = ttsChosenVoice();
       if (v) u.voice = v;
+      if (onDone) { ttsDone = onDone; u.onend = u.onerror = function () { if (ttsDone === onDone) ttsEnded(); }; }
       window.speechSynthesis.speak(u);
     } catch (e) {}
   }
@@ -3829,7 +3849,7 @@ body.verre-b .tl-grid .tl:nth-child(8):last-child { grid-column: span 2; aspect-
       '- {"type":"ordre","q":"…","items":["étape 1","étape 2","étape 3"]}  (dans le bon ordre)\n' +
       '- {"type":"libre","q":"…","keys":["mot-clé","mot-clé"],"need":1}\n\n' +
       'Règles :\n- Phrases courtes et simples, adaptées à son âge.\n- Uniquement ce qui est dans le cours : n\'invente rien.\n' +
-      '- 4 points au plus par partie de la fiche. Mets en **gras** les mots importants.\n- Explications courtes et encourageantes, jamais moqueuses.';
+      '- 4 points au plus par partie de la fiche. Mets en **gras** les mots importants.\n- Commence par ⭐ le point qui donne la règle à retenir (elle sera encadrée ; une seule par partie) et par 👉 un point qui donne un exemple.\n- Explications courtes et encourageantes, jamais moqueuses.';
   }
   function rvOpenAiHelp(msg) {
     let html = '<div class="planb-card"><p class="planb-title">🤖 Préparer un cours avec une IA</p>';
@@ -3857,7 +3877,7 @@ body.verre-b .tl-grid .tl:nth-child(8):last-child { grid-column: span 2; aspect-
       const t = l.trim(); if (!t) return;
       if (t.charAt(0) === '#') { cur = { titre: t.replace(/^#+\s*/, ''), points: [] }; blocs.push(cur); return; }
       if (!cur) { cur = { titre: '', points: [] }; blocs.push(cur); }
-      cur.points.push(t.replace(/^[-•*]\s*/, ''));
+      cur.points.push(t.replace(/^(?:•\s*|\*(?!\*)\s*|-(?!\d)\s*)/, ''));
     });
     return blocs.filter(function (b) { return b.titre || b.points.length; });
   }
@@ -3911,7 +3931,7 @@ body.verre-b .tl-grid .tl:nth-child(8):last-child { grid-column: span 2; aspect-
     h += '<label class="edit-label" for="rvf-blocs">Ce qu\'il faut savoir</label><textarea class="notes-textarea" id="rvf-blocs" placeholder="Une idée par ligne.\nPour un titre de partie, commencer la ligne par #">' + v('blocs') + '</textarea>';
     h += '<label class="edit-label" for="rvf-astuce">L\'astuce pour retenir</label><textarea class="notes-textarea rvf-short" id="rvf-astuce">' + v('astuce') + '</textarea>';
     h += '<label class="edit-label" for="rvf-piege">Le piège à éviter</label><textarea class="notes-textarea rvf-short" id="rvf-piege">' + v('piege') + '</textarea>';
-    h += '<p class="field-hint">Astuce : **mot** s\'affiche en gras.</p>';
+    h += '<p class="field-hint">Astuce : **mot** s\'affiche en gras. Une ligne qui commence par ⭐ est encadrée (la règle), par 👉 c\'est un exemple.</p>';
     h += '<div class="settings-section-label">🎮 Les questions du quiz (' + rvf.questions.length + ')</div>';
     rvf.questions.forEach(function (q, i) {
       const editable = ['qcm', 'vf', 'trou', 'ordre'].indexOf(q.type) > -1;
@@ -6893,7 +6913,8 @@ body.verre-b .tl-grid .tl:nth-child(8):last-child { grid-column: span 2; aspect-
     document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('active', s.dataset.screen === name); });
     document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.nav === name); });
     if (name === 'planning' && currentScreen !== 'planning') { planDaysOpen = false; renderPlanHead(); }
-    currentScreen = name; updateTheme();
+    if (name !== currentScreen) ttsStop();
+    currentScreen = name; updateTheme(); document.body.classList.toggle('ecran-revisions', name === 'revisions');
     if (name === 'parents') renderParents();
     rememberScreen(name);
     if (name === 'routines') { renderHome(); }
@@ -9227,7 +9248,7 @@ body.verre-b .tl-grid .tl:nth-child(8):last-child { grid-column: span 2; aspect-
   /* ---- Mise à jour automatique : une appli laissée ouverte des jours finit quand même par prendre la nouvelle version.
      Au retour sur l'appli (au plus toutes les 30 minutes), on regarde si le site contient une version plus récente ;
      si oui, on recharge quand rien n'est en cours (ni fenêtre, ni jeu, ni saisie). ---- */
-  const APP_VERSION = '2027-01-01-verre';
+  const APP_VERSION = '2027-01-02-fiches';
   let swReg = null, lastVersionCheck = Date.now(), updateTarget = null;
   function appIdle() {
     const a = document.activeElement; const typing = !!a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT');
@@ -9506,8 +9527,11 @@ body.verre-b .tl-grid .tl:nth-child(8):last-child { grid-column: span 2; aspect-
   function rvBusy() { return !!(rvRun && currentScreen === 'revisions' && rvRun.pos < rvRun.items.length); }
   function rvGo(v) { rvRun = null; rvView = v; rvRender(); rvScrollTop(); }
 
+  const RV_LIRE = '🔊 Écouter la fiche', RV_STOP = '⏹️ Arrêter la lecture'; let rvSeen = '', rvLit = false;
+  function rvLireLabel() { const b = document.getElementById('rv-lire'); if (b) b.textContent = rvLit ? RV_STOP : RV_LIRE; }
   function rvRender() {
     const root = rvRoot(); if (!root) return;
+    const seen = rvRun ? 'quiz' + rvRun.pos : JSON.stringify(rvView); if (seen !== rvSeen) { rvSeen = seen; ttsStop(); }
     if (!rvRun) { try { sessionStorage.setItem('rv-view', JSON.stringify(rvView)); } catch (e) {} }
     root.innerHTML = '';
     if (rvRun) { rvRenderQuiz(root); return; }
@@ -9579,14 +9603,14 @@ body.verre-b .tl-grid .tl:nth-child(8):last-child { grid-column: span 2; aspect-
       function () { rvGo(several ? { level: 'lecons', m: mk, t: tk } : { level: 'themes', m: mk }); }));
     if (rvCtlPassed([cid])) root.append(rvEl('p', { style: 'margin:-6px 0 12px;' }, rvEl('span', { class: 'rv-done' }, '✓ Contrôle passé')));
     const startQuiz = function () { rvRun = { mode: 'cours', c: cid, items: rvQs(c).map(function (q, i) { return { c: cid, i: i }; }), pos: 0, results: {}, answered: false }; rvRender(); rvScrollTop(); };
-    if (rvQs(c).length) root.append(rvEl('button', { class: 'rv-go', onclick: startQuiz }, '🎮 Je fais le quiz (' + rvQs(c).length + ' questions)'));
+    if (rvQs(c).length) root.append(rvEl('button', { class: 'rv-go', onclick: startQuiz }, '🎮 Je fais le quiz (' + rvQs(c).length + ' question' + (rvQs(c).length > 1 ? 's' : '') + ')'));
     if (c.photos) root.append(rvPhotosBlock(cid));
-    if (ttsOk()) root.append(rvEl('button', { class: 'soft-btn', style: 'margin-bottom:12px;', onclick: function () { speak(rvFicheText(c)); } }, '🔊 Écouter la fiche'));
+    if (ttsOk()) root.append(rvEl('button', { class: 'soft-btn', id: 'rv-lire', style: 'margin-bottom:12px;', onclick: function () { if (rvLit) { ttsStop(); return; } speak(rvFicheText(c), function () { rvLit = false; rvLireLabel(); }); rvLit = true; rvLireLabel(); } }, rvLit ? RV_STOP : RV_LIRE));
     const nbBlocs = rvArr(f.blocs).length;
     rvArr(f.blocs).forEach(function (b, k) {
       const card = rvEl('div', { class: 'rv-bloc' });
       if (b && b.titre) card.append(rvEl('h3', {}, b.titre));
-      const ul = rvEl('ul', {}); rvArr(b && b.points).forEach(function (p) { ul.append(rvEl('li', { html: rvMd(p) })); }); card.append(ul);
+      const ul = rvEl('ul', {}); rvArr(b && b.points).forEach(function (p) { const t = String(p).trim(); ul.append(rvEl('li', { class: t.indexOf('⭐') === 0 ? 'rv-regle' : (t.indexOf('👉') === 0 ? 'rv-ex' : ''), html: rvMd(p) })); }); card.append(ul);
       root.append(card);
       rvAppendImages(root, cid, k, nbBlocs);
     });
