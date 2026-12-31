@@ -1,0 +1,9 @@
+Voix de « Mon rythme » : d'où viennent les fichiers de ce dossier
+
+- Les voix sont des voix de synthèse. Elles sont fabriquées avec Supertonic 3, de Supertone Inc.
+  Modèle : licence OpenRAIL-M (à utiliser sans tromper personne : on dit que la voix est artificielle).
+  Programme d'exemple d'origine : licence MIT.
+- ort.js, ort-lien.js, ort-calcul.wasm : ONNX Runtime Web, de Microsoft, licence MIT (fichiers renommés, non modifiés).
+- lame.js : lamejs (paquet @breezystack/lamejs), qui fabrique les fichiers mp3, licence LGPL (non modifié).
+- langues.json : listes de mots courants tirées de wordfreq, de Robyn Speer, données sous licence CC BY-SA 4.0.
+- texte.js, moteur.js : écrits pour cette application.

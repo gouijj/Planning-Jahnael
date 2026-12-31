@@ -1,10 +1,10 @@
 /* Petit programme qui permet à l'appli de s'ouvrir sans internet et d'afficher les notifications.
    À chaque changement de ce fichier, augmenter le numéro de CACHE_NAME. */
-const CACHE_NAME = 'rythme-v57';
+const CACHE_NAME = 'rythme-v58';
 const PAGE_KEY = './index.html';
 const ASSETS = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 /* Fichiers facultatifs : gardés en copie s'ils existent, ignorés sinon (polices, images du personnage : ils peuvent être ajoutés plus tard) */
-const OPTIONAL_ASSETS = ['./fonts/Lexend-VariableFont_wght.ttf', './fonts/Fredoka-VariableFont_wdth,wght.ttf', './perso/salut.png', './perso/bravo.png', './perso/weekend.png', './perso/p2/salut.png', './perso/p2/bravo.png', './perso/p2/weekend.png'];
+const OPTIONAL_ASSETS = ['./fonts/Lexend-VariableFont_wght.ttf', './fonts/Fredoka-VariableFont_wdth,wght.ttf', './perso/salut.png', './perso/bravo.png', './perso/weekend.png', './perso/p2/salut.png', './perso/p2/bravo.png', './perso/p2/weekend.png', './voix/texte.js', './voix/langues.json'];
 const PAGE_TIMEOUT_MS = 3000;
 
 self.addEventListener('install', function (event) {
@@ -25,8 +25,9 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     Promise.all([
       caches.keys().then(function (keys) {
+        /* les voix (« voix-… ») sont gérées par l'appli : on ne les retélécharge pas à chaque version */
         return Promise.all(
-          keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); })
+          keys.filter(function (k) { return k !== CACHE_NAME && k.indexOf('voix-') !== 0; }).map(function (k) { return caches.delete(k); })
         );
       }),
       self.clients.claim()
@@ -91,6 +92,8 @@ self.addEventListener('fetch', function (event) {
   const url = new URL(req.url);
   if (FONT_HOSTS.indexOf(url.hostname) !== -1) { event.respondWith(fetchFont(event)); return; }
   if (url.origin !== self.location.origin) return;
+  /* Gros fichiers de voix : gardés par l'appli elle-même */
+  if (/\/voix\/(?:moteur\/|app-)/.test(url.pathname)) return;
   const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
   if (isPage) { event.respondWith(fetchPage(event)); return; }
   event.respondWith(
